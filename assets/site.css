@@ -3,9 +3,9 @@
 :root{
   color-scheme:light dark;
   --bg:light-dark(#ffffff,#0e1116);
-  --ink:light-dark(#14171c,#e8ecf2);
-  --mute:light-dark(#566070,#9ba6b5);
-  --line:light-dark(#e0e4ea,#29303b);
+  --ink:light-dark(#14171c,#f1f4f8);
+  --mute:light-dark(#444e5e,#b8c1ce);
+  --line:light-dark(#d6dbe3,#343c49);
   --panel:light-dark(#f1f3f6,#161b23);
   --card:light-dark(#ffffff,#121720);
   --red:light-dark(#e6261f,#ff5d55);
@@ -17,6 +17,8 @@
   --ease-out:cubic-bezier(0.23,1,0.32,1);
   --r:18px;
 }
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -54,7 +56,9 @@ sub{font-size:.72em}
 .top nav a{font-weight:700;font-size:16px;text-decoration:none;padding:8px 12px;border-radius:10px;color:var(--mute);transition:color .2s ease,background-color .2s ease}
 @media (hover:hover) and (pointer:fine){.top nav a:hover{color:var(--ink);background:var(--panel)}}
 .top .btn{padding:9px 16px;font-size:15px}
-@media (max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+.top .theme{margin-left:8px}
+@media (max-width:860px){.top nav{display:none}.top .theme{margin-left:auto}}
+@media (max-width:540px){.top .btn{display:none}}
 
 /* hero */
 .hero{padding-block:clamp(48px,7vw,96px) clamp(56px,8vw,104px)}
@@ -73,15 +77,15 @@ sub{font-size:.72em}
 .wv .sup{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 5;opacity:.7}
 .wv .p1{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
 .wv .p2{fill:none;stroke:var(--blue);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-.wv .neg{fill:var(--amber);opacity:.35}
+.wv .neg{fill:light-dark(rgb(255 180 0 / .35),rgb(255 180 0 / .5))}
 .wv .gate{stroke:var(--amber);stroke-width:2;stroke-dasharray:3 4}
 .wv .avg{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:7 5}
-.wv text{font:700 13px Figtree,system-ui,sans-serif;fill:var(--mute)}
+.wv text{font:700 15px Figtree,system-ui,sans-serif;fill:var(--mute)}
 .scope .ctl{display:flex;align-items:center;gap:14px}
 .scope .ctl label{font-weight:800;font-size:16px;white-space:nowrap}
 .scope input[type=range]{flex:1;accent-color:var(--red);height:28px}
 .scope .play{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--mute);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:15px;color:var(--mute);font-weight:600}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend em{font-style:normal}
 .legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
@@ -118,10 +122,10 @@ sub{font-size:.72em}
 .unit .uh p{color:var(--mute);font-size:15px;margin-top:8px}
 .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;list-style:none;margin:0;padding:0}
 .lesson{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;display:grid;gap:8px;align-content:start;background:var(--card)}
-.lesson .n{font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.04em}
+.lesson .n{font-size:14px;font-weight:800;color:var(--mute);letter-spacing:.04em}
 .lesson h4{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.01em}
 .lesson p{font-size:15px;color:var(--mute)}
-.chip{justify-self:start;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.chip{justify-self:start;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--panel);color:var(--mute)}
 .lesson.live{border:2px solid var(--ink);box-shadow:0 14px 36px -22px rgb(20 23 28 / .45)}
 .lesson.live .chip{background:var(--red);color:#fff}
 .lesson.live a{text-decoration:none}
@@ -167,3 +171,12 @@ footer nav a{text-decoration:none;font-weight:700}
 .solo h1{margin-inline:auto}
 .solo p{margin:18px auto 30px;color:var(--mute);max-width:46ch}
 .solo .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* theme switch */
+.theme{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel);flex:none}
+.theme button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;color:var(--mute);background:transparent;border:0;border-radius:999px;padding:6px 11px;min-height:34px;cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.theme button svg{width:18px;height:18px;flex:none}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.theme button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+@media (hover:hover) and (pointer:fine){.theme button:hover{color:var(--ink)}}
+@media (max-width:1180px){.theme span{display:none}.theme button{padding:6px 8px}}
