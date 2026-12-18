@@ -237,3 +237,41 @@ footer .wrap{padding-block:32px;gap:20px;font-size:14px}
  .unit-list button span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.library h1{font-size:clamp(36px,4vw,52px);margin:8px 0 0}
+.library .row{margin-bottom:14px}
+.library-resume{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-bottom:32px}
+.library-resume a{color:var(--red);font-weight:700}
+#saved{font-size:14px;color:var(--soft);font-weight:600}
+.libextras{display:flex;gap:12px 20px;flex-wrap:wrap;font-size:15px;color:var(--red);font-weight:700;padding:14px 0;border-bottom:1px solid var(--line)}
+.libextras a:hover,.library-resume a:hover{text-decoration:underline}
+.homeTopics{padding-block:48px 62px}
+.homeTopics .featured{grid-template-columns:25% 1fr;gap:4%;align-items:center}
+.homeTopics .art{min-height:182px}
+.homeTopics h3{font-size:clamp(25px,2.5vw,36px)}
+.homeTopics .featured p{font-size:17px;max-width:68ch}
+.homeTopics .meta{flex-wrap:wrap}
+.homeTopics #saved{margin-top:15px}
+.activities{display:grid;grid-template-columns:repeat(4,1fr);margin-top:38px;gap:18px}
+.activities a{border:1px solid var(--line);border-radius:15px;padding:22px;transition:background .15s,border-color .15s}
+.activities a:hover{background:var(--panel);border-color:var(--soft)}
+.activities svg{color:var(--red);width:26px;height:26px;margin-bottom:18px}
+.activities a:nth-child(even) svg{color:var(--blue)}
+.activities h3{font-size:21px}
+.activities p{font-size:15px}
+.brief{display:grid;grid-template-columns:1fr 1.5fr;gap:24px}
+.brief h2{font-size:30px;margin-bottom:10px}
+@media(max-width:1100px){.activities{grid-template-columns:1fr 1fr}.top .wrap{gap:12px}.top nav{gap:14px}}
+@media(max-width:660px){
+ .brief,.homeTopics .featured,.activities{grid-template-columns:1fr}
+ .homeTopics .featured{gap:20px}
+ .homeTopics .art{min-height:146px}
+ .activities{gap:12px;margin-top:24px}
+ .activities a{padding:18px}
+ .activities svg{float:left;margin:0 12px 0 0}
+ .activities h3{line-height:26px}
+ .hero .cta .btn{font-size:14px;padding:0 10px;gap:6px}
+ .hero .cta .btn svg{width:16px}
+ .top .wrap{gap:7px}
+}
+@media(max-width:360px){.hero .cta .btn svg{display:none}}

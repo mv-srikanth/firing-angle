@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firing Angle · Interactive power electronics</title>
-<meta name="description" content="Interactive power electronics lessons for EEE students and GATE, ESE and APPSC aspirants: animated circuits, live waveforms, step-by-step derivations, worked numericals and a practice test with a personal study plan.">
+<meta name="description" content="Interactive power electronics lessons for B.Tech EEE students preparing for semester exams: animated circuits, live waveforms, step-by-step derivations, worked numericals and a practice test with a personal study plan.">
 <meta name="theme-color" content="#ffffff">
 <script>try{var t=localStorage.getItem('fa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 </head>
 <body>
 
-<a class="skip" href="#lessons">Skip to course map</a>
+<a class="skip" href="/courses">Skip to course library</a>
 <header class="top">
  <div class="wrap">
   <a class="brand" href="/" aria-label="Firing Angle home">
@@ -29,14 +29,14 @@
    Firing Angle
   </a>
   <nav id="nav" aria-label="Main">
-   <a href="#lessons">Course map</a>
-   <a href="#inside">Inside a lesson</a>
-   <a href="#study">Study guide</a>
+   <a href="/courses">Course library</a>
+   <a href="/lessons/single-phase-full-converter#written">Written exams</a>
+   <a href="/lessons/single-phase-full-converter#check">Concept quiz</a>
    <a href="#about">About</a>
-   <a class="mobile-test" href="/lessons/single-phase-full-converter#test">Practice test</a>
+   <a class="mobile-test" href="/lessons/single-phase-full-converter#revision">Quick revision</a>
   </nav>
   <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-theme-set="system" aria-pressed="true" aria-label="System theme" title="Follow the device setting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
-  <a class="btn dark" href="/lessons/single-phase-full-converter#test">Practice test <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <a class="btn dark" href="/lessons/single-phase-full-converter#revision">Quick revision <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
 </header>
@@ -47,12 +47,12 @@
   <div class="intro">
    <p class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h5l3-9 5 18 3-9h6"/></svg> Interactive course</p>
    <h1>Power electronics<br><span>in motion.</span></h1>
-   <p class="lead">Adjust the firing angle, trace the current path and see the waveforms change. Work through the maths, then test yourself with exam questions.</p>
+   <p class="lead">Trace current through a converter, work through each derivation and practise writing answers for your semester exams.</p>
    <div class="cta">
-    <a class="btn pri" href="/lessons/single-phase-full-converter">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    <a class="btn" href="#lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Course map</a>
+    <a class="btn pri" data-resume href="/lessons/single-phase-full-converter">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="btn" href="/courses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Course library</a>
    </div>
-   <p class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></svg> B.Tech EEE <i></i> GATE EE <i></i> UPSC ESE <i></i> APPSC</p>
+   <p class="who"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v7"/></svg> B.Tech EEE <i></i> Theory <i></i> Simulation <i></i> Exam prep</p>
   </div>
   <figure class="scope">
    <figcaption>
@@ -72,27 +72,8 @@
   </figure>
  </div>
 </section>
-<section class="band map" id="lessons">
- <div class="wrap">
-  <div class="row"><h2>Course map</h2><p>5 units <i></i> 15 lessons <i></i> <b>1 available</b></p></div>
-  <div class="course">
-   <div class="unit-list" aria-label="Course units" role="group">
-    <button type="button" aria-pressed="false" aria-controls="u1"><span>01</span>Power semiconductor devices<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button type="button" aria-pressed="true" aria-controls="u2"><span>02</span>Phase-controlled rectifiers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button type="button" aria-pressed="false" aria-controls="u3"><span>03</span>DC-DC converters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button type="button" aria-pressed="false" aria-controls="u4"><span>04</span>Inverters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    <button type="button" aria-pressed="false" aria-controls="u5"><span>05</span>AC-AC converters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-   </div>
-   <div class="panels">
-    <section id="u1" aria-label="Power semiconductor devices">
-     <h3>Power semiconductor devices</h3><p>How an SCR turns on, and how it is made to turn off.</p>
-     <ol>
-      <li><span>1.1</span>SCR characteristics and triggering<small>Coming soon</small></li>
-      <li><span>1.2</span>Commutation and protection<small>Coming soon</small></li>
-     </ol>
-    </section>
-    <section id="u2" aria-label="Phase-controlled rectifiers">
-     <a class="featured" href="/lessons/single-phase-full-converter">
+<section class="band homeTopics" id="inside"><div class="wrap">
+<a class="featured" href="/lessons/single-phase-full-converter">
       <div class="art"><svg class="diagram" viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
  <defs><g id="scr"><path d="M0-29V-7M0 7V29M-9-7H9M3-2l9-9h6"/><path d="M0-7L8 7H-8Z" fill="currentColor"/></g></defs>
  <path d="M32 17H190V34l-6 4 12 6-12 6 12 6-6 4V77q16 6 0 12q16 6 0 12q16 6 0 12V133H32M32 75H62M92 75H122"/>
@@ -102,133 +83,30 @@
  <g fill="currentColor"><circle cx="32" cy="75" r="2.4"/><circle cx="122" cy="75" r="2.4"/><circle cx="122" cy="17" r="2.4"/><circle cx="122" cy="133" r="2.4"/></g>
 </svg></div>
       <div class="info">
-       <div class="meta">Lesson 2.1 <span>Available now</span></div>
+       <div class="meta">Featured lesson · 2.1 <span>Available now</span></div>
        <h3>Single-phase full converter</h3>
-       <p>Explore the fully controlled bridge rectifier with four load types, four worked examples and 16 practice questions.</p>
+       <p>Why does the average voltage change when an inductor is added? Compare the current paths, sketch both waveforms and derive the two results.</p>
        <strong>Open lesson <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong>
       </div>
      </a>
-     <div class="shortcuts">
-      <a href="/lessons/single-phase-full-converter#sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h5l3-9 5 18 3-9h6"/></svg> Simulator</a>
-      <a href="/lessons/single-phase-full-converter#derive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3C8 0 16 24 7 21M7 12h10"/></svg> Derivations</a>
-      <a href="/lessons/single-phase-full-converter#examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg> Numericals</a>
-      <a href="/lessons/single-phase-full-converter#test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM9 9h6m-6 4 2 2 4-4"/></svg> Practice</a>
-     </div>
-     <details><summary>4 upcoming lessons <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
-     <ol>
-      <li><span>2.2</span>Single-phase semiconverter<small>Coming soon</small></li>
-      <li><span>2.3</span>Three-phase full converter<small>Coming soon</small></li>
-      <li><span>2.4</span>Effect of source inductance<small>Coming soon</small></li>
-      <li><span>2.5</span>Dual converter<small>Coming soon</small></li>
-     </ol>
-     </details>
-    </section>
-    <section id="u3" aria-label="DC-DC converters">
-     <h3>DC-DC converters</h3><p>Choppers that step a DC voltage down or up.</p>
-     <ol>
-      <li><span>3.1</span>Step-down (buck) chopper<small>Coming soon</small></li>
-      <li><span>3.2</span>Step-up (boost) chopper<small>Coming soon</small></li>
-      <li><span>3.3</span>Buck-boost converter<small>Coming soon</small></li>
-     </ol>
-    </section>
-    <section id="u4" aria-label="Inverters">
-     <h3>Inverters</h3><p>DC to AC, and how PWM shapes the output.</p>
-     <ol>
-      <li><span>4.1</span>Single-phase voltage source inverter<small>Coming soon</small></li>
-      <li><span>4.2</span>PWM techniques<small>Coming soon</small></li>
-      <li><span>4.3</span>Three-phase inverter<small>Coming soon</small></li>
-     </ol>
-    </section>
-    <section id="u5" aria-label="AC-AC converters">
-     <h3>AC-AC converters</h3><p>Controlling AC directly, at the same or a new frequency.</p>
-     <ol>
-      <li><span>5.1</span>AC voltage controller<small>Coming soon</small></li>
-      <li><span>5.2</span>Cycloconverter<small>Coming soon</small></li>
-     </ol>
-    </section>
-   </div>
-  </div>
- </div>
-</section>
-<section class="band alt" id="inside">
- <div class="wrap">
-  <h2>Inside a lesson</h2>
-  <div class="feat">
-   <article class="fcard">
-    <div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M12 16v6M6 7h12l-6 9zM6 16h12M14 15l4 4"/></svg></div>
-    <h3>Animated circuit</h3>
-    <p>The conducting pair lights up and the current path flows in its colour, in step with the waveforms.</p>
-   </article>
-   <article class="fcard">
-    <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-8 5.5-8 8 0s5.5 8 8 0 2.5-4 4-4"/><path d="M2 21h20" opacity=".5"/></svg></div>
-    <h3>Live waveforms</h3>
-    <p>v<sub>s</sub>, v<sub>o</sub>, i<sub>o</sub>, i<sub>s</sub> and the SCR voltage over two cycles. Drag across them to move through time.</p>
-   </article>
-   <article class="fcard">
-    <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3c-2.5 0-3 2-3 4v10c0 2-.5 4-3 4"/><path d="M17 9h4M17 14h4"/></svg></div>
-    <h3>Step-by-step derivations</h3>
-    <p>No skipped lines. Each step says which rule or identity it uses, and ends with a check on real numbers.</p>
-   </article>
-   <article class="fcard">
-    <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></div>
-    <h3>Worked numericals</h3>
-    <p>Solved step by step. Every answer opens in the simulator with one click, so you can see the number you just calculated.</p>
-   </article>
-   <article class="fcard">
-    <div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg></div>
-    <h3>Previous-year questions</h3>
-    <p>Real UPSC ESE and APPSC questions with their official keys, and a note wherever a key quietly relies on an assumption.</p>
-   </article>
-   <article class="fcard">
-    <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
-    <h3>Personal study plan</h3>
-    <p>Fresh numbers on every attempt. Wrong answers are matched to the usual slips, and you get a plan of exactly what to revise.</p>
-   </article>
-  </div>
- </div>
-</section>
-
-<section class="band" id="study">
- <div class="wrap">
-  <div class="sechd">
-   <p class="eyebrow">Study guide</p>
-   <h2>How to study a converter</h2>
-   <p>About an hour per lesson. Start with the circuit and finish with a practice test.</p>
-  </div>
-  <ol class="steps">
-   <li><span class="dot">1</span><h3>Play</h3><p>Watch one full cycle in the simulator. Follow the colours: red for T1, T2 and blue for T3, T4.</p></li>
-   <li><span class="dot">2</span><h3>Pause</h3><p>Step through the switching sequence. Predict what will happen when you change α or the load.</p></li>
-   <li><span class="dot">3</span><h3>Derive</h3><p>Work through the derivations on paper, then check your result against the simulator's numbers.</p></li>
-   <li><span class="dot">4</span><h3>Test</h3><p>Take the practice test, follow your study plan, then try a fresh set of numbers.</p></li>
-  </ol>
- </div>
-</section>
-
-<section class="band alt" id="about">
- <div class="wrap about">
-  <div>
-   <p class="eyebrow">About</p>
-   <h2>Why Firing Angle?</h2>
-   <div class="txt" style="margin-top:22px">
-    <p>Power electronics is usually taught with a fixed waveform on a slide. Here the waveform is alive: change the firing angle or the load and the circuit, the waveforms and the formulas update together, so the reason behind each result is in front of you.</p>
-    <p><b>Designed by Dr M V Srikanth, EEE, VWU.</b></p>
-   </div>
-  </div>
-  <dl class="facts">
-   <div><dt>For</dt><dd>B.Tech EEE, GATE EE, UPSC ESE, APPSC</dd></div>
-   <div><dt>Assumptions</dt><dd>Ideal SCRs and supply, steady state, unless a lesson says otherwise</dd></div>
-   <div><dt>Your progress</dt><dd>Practice answers are saved in your own browser only</dd></div>
-   <div><dt>Works on</dt><dd>Phone, tablet and laptop, light or dark mode</dd></div>
-  </dl>
- </div>
-</section>
+     
+<p id="saved" hidden></p>
+<div class="activities"><a href="/lessons/single-phase-full-converter#derive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3C8 0 16 24 7 21M7 12h10"/></svg><h3>Derivations</h3><p>Review the maths at the exact step where you need it.</p></a>
+<a href="/lessons/single-phase-full-converter#written"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4-12 12-5 1zM14 6l4 4M13 21h8"/></svg><h3>Written exams</h3><p>Compare your circuit and solution with model answers.</p></a>
+<a href="/lessons/single-phase-full-converter#revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-8z"/></svg><h3>Quick revision</h3><p>Print the key waveforms, formulas and conditions.</p></a>
+<a href="/lessons/single-phase-full-converter#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><h3>Concept quiz</h3><p>Test ten concepts and review each explanation.</p></a></div>
+</div></section>
+<section class="band alt" id="about"><div class="wrap brief">
+<div><h2>About Firing Angle</h2><p>Designed by Dr M V Srikanth, EEE, VWU</p></div>
+<p>Connect each circuit to its waveforms and equations. Assume ideal SCRs and steady state unless stated otherwise. Progress is saved in this browser.</p>
+</div></section>
 </main>
 
 <footer>
  <div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e6261f"/><path d="M32 7v14M32 43v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 21h26L32 41z" fill="#fff"/><path d="M19 43h26" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M37 41l10 10" stroke="#ffb400" stroke-width="4.5" stroke-linecap="round"/></svg>Firing Angle</a>
   <nav aria-label="Footer">
-   <a href="#lessons">Lessons</a>
+   <a href="/courses">Lessons</a>
    <a href="/lessons/single-phase-full-converter">Lesson 2.1</a>
    <a href="https://github.com/mv-srikanth/firing-angle">Source on GitHub</a>
   </nav>

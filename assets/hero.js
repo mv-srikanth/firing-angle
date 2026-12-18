@@ -9,10 +9,34 @@
       document.getElementById(button.getAttribute('aria-controls')).hidden = button !== unit;
     }
   }
-  units.forEach(button => button.addEventListener('click', () => select(button)));
-  select(units.find(button => button.getAttribute('aria-pressed') === 'true'));
-  document.querySelector('.course').classList.add('enhanced');
-
+  if (units.length) {
+    const fromHash = () => select(units.find(b => b.getAttribute('aria-controls') === location.hash.slice(1)) || units[1]);
+    units.forEach(button => button.addEventListener('click', () => {
+      select(button);
+      history.replaceState(null,'','#' + button.getAttribute('aria-controls'));
+    }));
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    document.querySelector('.course').classList.add('enhanced');
+  } else if (location.hash === '#lessons') {
+    location.replace('/courses');
+  }
+  function showProgress() {
+  try {
+    const state = JSON.parse(localStorage.getItem('firing-angle:l2.1:study-v1'));
+    const views = {"sim":"Simulator","ideas":"Theory","derive":"Derivations","examples":"Numericals","written":"Written exams","revision":"Quick revision","check":"Concept quiz","test":"Extra practice","glossary":"Glossary"};
+    if (state && Object.hasOwn(views,state.view)) {
+      const resume = document.querySelector('[data-resume]');
+      resume.hash = state.view;
+      resume.firstChild.nodeValue = 'Resume learning ';
+      const details = document.getElementById('saved');
+      details.textContent = 'Last opened · ' + views[state.view] + ' · ' + (state.done?.length || 0) + ' of ' + Object.keys(views).length + ' sections complete';
+      details.hidden = false;
+    }
+  } catch {}
+  }
+  showProgress();
+  window.addEventListener('pageshow', showProgress);
   function toggle(open) {
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
@@ -47,6 +71,7 @@
 // Ideal single-phase bridge with continuous current. Angles are in degrees.
 (() => {
   const $ = id => document.getElementById(id);
+  if (!$('heroWave')) return;
   const svg = $('heroWave'), slider = $('heroA'), play = $('heroPlay');
   const rad = Math.PI / 180;
   const x = deg => +(48 + deg * 494 / 720).toFixed(2);

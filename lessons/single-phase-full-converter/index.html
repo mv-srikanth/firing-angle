@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single-phase full converter · Firing Angle</title>
-<meta name="description" content="Interactive lesson on the single-phase fully controlled bridge rectifier: animated SCR conduction and current flow, live waveforms, step-by-step derivations, worked numericals, UPSC ESE and APPSC questions, and a practice test with a personal study plan.">
+<meta name="description" content="Interactive lesson on the single-phase fully controlled bridge rectifier: animated SCR conduction and current flow, live waveforms, step-by-step derivations, worked numericals, written exam answers, a printable revision sheet and concept checks.">
 <meta name="theme-color" content="#ffffff">
 <script>try{var t=localStorage.getItem('fa-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta property="og:type" content="article">
@@ -319,6 +319,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 @media(max-width:370px){.seg{display:grid;grid-template-columns:auto auto auto}.seg label{justify-content:center}.seg label:last-child{grid-column:1/-1}}
 
 </style>
+<link rel="stylesheet" href="/assets/lesson.css">
 </head>
 <body>
 
@@ -326,28 +327,38 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
  <div class="in">
   <a class="brand" href="/" aria-label="Firing Angle home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e6261f"/><path d="M32 7v14M32 43v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 21h26L32 41z" fill="#fff"/><path d="M19 43h26" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M37 41l10 10" stroke="#ffb400" stroke-width="4.5" stroke-linecap="round"/></svg><span class="bt">Firing Angle</span></a>
   <nav aria-label="Site">
-   <a href="/#lessons">All lessons</a>
-   <a class="opt" href="#test">Practice test</a>
+   <a href="/courses">Course library</a>
+   <a class="opt" href="#revision">Quick revision</a>
   </nav>
   <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Light</span></button><button type="button" data-theme-set="system" aria-pressed="true" aria-label="System theme" title="Follow the device setting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>System</span></button><button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Dark</span></button></div>
  </div>
 </div>
 
+<div class="workspace">
+<aside id="sidebar">
+ <button type="button" id="chapterToggle" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Lesson menu <span id="currentPart"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="drawer" id="drawer">
+  <p class="chapterHead">Lesson 2.1</p>
+  <nav id="chapters" aria-label="Lesson sections"><a href="#sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg>Simulator</a>
+<a href="#ideas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>Theory</a>
+<a href="#derive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3C8 0 16 24 7 21M7 12h10"/></svg>Derivations</a>
+<a href="#examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M9 12h1m4 0h1M9 16h1m4 0h1"/></svg>Numericals</a>
+<a href="#written"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L17 3l4 4-12 12-5 1zM14 6l4 4M13 21h8"/></svg>Written exams</a>
+<a href="#revision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 10-13h-8z"/></svg>Quick revision</a>
+<a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg>Concept quiz</a>
+<a href="#test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zM9 11h6M9 15h4"/></svg>Extra practice</a>
+<a href="#glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM7 16l4-8 4 8M9 13h4M17 9v6"/></svg>Glossary</a></nav>
+  <div class="progressBox"><span id="progressText"></span><progress id="completion" aria-label="Completed sections" max="9" value="0"></progress></div>
+ </div>
+</aside>
+<main id="reader" tabindex="-1">
 <header class="band">
-<div class="wrap">
-<div class="hd">
-<div><p class="crumb"><a href="/">Power electronics</a> · <a href="/#lessons">Phase-controlled rectifiers</a> · Lesson 2.1</p>
-<h1>Single-phase fully controlled bridge rectifier</h1>
-<p class="credit">Designed by Dr M V Srikanth, EEE, VWU</p></div>
-<p class="lead">Change the firing angle α to see how the two SCR pairs control the average output voltage. Switch loads to explore continuous conduction and see when a DC source can send power back to the AC supply.</p>
-</div>
-<nav class="metro" aria-label="Lesson sections">
-<a href="#sim">Simulator</a><a href="#ideas">Key ideas</a><a href="#intervals">Intervals</a><a href="#derive">Derivations</a><a href="#cond">Continuity</a><a href="#supply">Supply side</a><a href="#ratings">SCR ratings</a><a href="#compare">Compare</a><a href="#examples">Numericals</a><a href="#test">Practice test</a><a href="#glossary">Glossary</a>
-</nav>
-</div>
+ <p class="crumb"><a href="/">Home</a> / <a href="/courses#u2">Phase-controlled rectifiers</a> / <b>Lesson 2.1</b></p>
+ <h1>Single-phase fully controlled bridge rectifier</h1>
 </header>
 
-<section id="sim" class="band alt">
+
+<section data-view="sim" id="sim" class="band alt">
 <div class="wrap">
 <div class="ctl">
  <div class="alpha"><b><label for="a">Firing angle α</label></b><input type="range" id="a" min="0" max="180" step="1" value="45"><output id="aOut" for="a">45°</output></div>
@@ -463,18 +474,20 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="ideas" class="band">
+<section data-view="ideas" id="ideas" class="band">
 <div class="wrap">
-<h2>Three ideas explain the whole converter</h2>
+<h2>How the bridge works</h2>
+<p class="lead">Follow the current path through each SCR pair. Select a blue question to review a fundamental without losing your place.</p>
+<div class="quicklinks"><a href="#intervals">Conduction intervals ↓</a><a href="#compare">Compare loads ↓</a><a href="#glossary">Glossary →</a></div>
 <div class="ideas">
- <div><h3>An SCR is a one-way door that opens on a gate pulse</h3><p>It turns on only when it is forward-biased and receives a gate pulse. It turns off only when its current falls to zero and it then stays reverse-biased long enough to recover (its turn-off time t<sub>q</sub>); the gate cannot switch it off. In this circuit that happens either because the current dies out (R load) or because the incoming pair puts negative supply voltage across it (line commutation).</p></div>
- <div><h3>The pairs take turns, and α decides when</h3><p>T1, T2 connect the load straight across the supply (v<sub>o</sub> = +v<sub>s</sub>). T3, T4 connect it crossed (v<sub>o</sub> = −v<sub>s</sub>). Each pair is fired α after its supply half-cycle begins. A later α hands over later and cuts more off each pulse, so the average falls.</p></div>
- <div><h3>Inductance is a flywheel for current</h3><p>An inductor resists any change in current, so i<sub>o</sub> keeps flowing after v<sub>s</sub> reverses. The load then briefly sees negative voltage, which lowers V<sub>o</sub> to 0.9 V<sub>s</sub> cos α. With a DC source on the load side, α &gt; 90° makes V<sub>o</sub> negative and power flows back to the AC supply: the converter becomes an inverter.</p></div>
+ <div><h3>An SCR is a one-way door that opens on a gate pulse</h3><p>It turns on only when it is forward-biased and receives a gate pulse. It turns off only when its current falls to zero and it then stays reverse-biased long enough to recover (its turn-off time t<sub>q</sub>); the gate cannot switch it off. In this circuit that happens either because the current dies out (R load) or because the incoming pair puts negative supply voltage across it (line commutation). <button class="tip" type="button" data-fund="gate" aria-haspopup="dialog">How does an SCR turn off?</button></p></div>
+ <div><h3>The pairs take turns, and α decides when</h3><p>T1, T2 connect the load straight across the supply (v<sub>o</sub> = +v<sub>s</sub>). T3, T4 connect it crossed (v<sub>o</sub> = −v<sub>s</sub>). Each pair is fired α after its supply half-cycle begins. A later α hands over later and cuts more off each pulse, so the average falls. <button class="tip" type="button" data-fund="angle" aria-haspopup="dialog">How is α measured?</button></p></div>
+ <div><h3>Inductance keeps current flowing</h3><p>An inductor resists any change in current, so i<sub>o</sub> keeps flowing after v<sub>s</sub> reverses. If conduction is continuous, the negative interval gives an average of approximately 0.9 V<sub>s</sub> cos α. Above 90°, inversion requires a suitable DC source to sustain current and enough time for the SCRs to turn off. <button class="tip" type="button" data-fund="energy" aria-haspopup="dialog">Why can current continue?</button></p></div>
 </div>
 </div>
 </section>
 
-<section id="intervals" class="band alt">
+<section data-view="ideas" id="intervals" class="band alt">
 <div class="wrap">
 <h2>What conducts when</h2>
 <p class="lead">One full cycle, starting at the gate pulse of T1, T2. This table is built from the simulator, so it changes with α and the load. <span id="gam"></span></p>
@@ -482,10 +495,12 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="derive" class="band">
+<section data-view="derive" id="derive" class="band">
 <div class="wrap">
-<h2>Derivations: the same integral with a different end point</h2>
-<p class="lead">Both cases average one output pulse over π, because v<sub>o</sub> repeats twice per supply cycle. The only difference is where the pulse ends: at π when the current dies (R load), or at π + α when the inductor keeps it going.</p>
+<h2>Derive the output voltage</h2>
+<p class="lead">Let θ = ωt and v<sub>s</sub> = V<sub>m</sub> sin θ. Use the blue questions to review a rule or see an example at any step.</p>
+<div class="quicklinks"><a href="#rload">R load</a><a href="#lload">Continuous current</a><a href="#cond">R–L continuity</a><a href="#supply">Power factor</a><a href="#ratings">SCR ratings</a></div>
+<p class="lead"><button class="tip" type="button" data-fund="peak" aria-haspopup="dialog">Why use the peak voltage?</button> Both cases average one output pulse over π, because v<sub>o</sub> repeats twice per supply cycle. For the R load the pulse ends at π. With continuous current it ends at π + α.</p>
 <div class="two">
 <article id="rload">
 <h3>R load: the current stops at π</h3>
@@ -493,8 +508,8 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <p>With only R, \(i_o=v_o/R\). When \(v_s\) reaches zero at π, the current reaches zero too, so T1 and T2 turn off. From π to π + α nothing conducts and \(v_o=0\).</p>
 <p class="sub">Average output voltage</p>
 <ol class="st">
-<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">Average over one pulse (π). The interval π to π + α adds nothing because v<sub>o</sub> = 0 there.</span></li>
-<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\Big[-\cos\omega t\Big]_{\alpha}^{\pi}\)</span><span class="w">V<sub>m</sub> is a constant, so take it outside. The integral of sin is −cos.</span></li>
+<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">Average over one pulse (π). The interval π to π + α adds nothing because v<sub>o</sub> = 0 there.<br><button class="tip" type="button" data-fund="period" aria-haspopup="dialog">Why divide by π?</button></span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\Big[-\cos\omega t\Big]_{\alpha}^{\pi}\)</span><span class="w">V<sub>m</sub> is a constant, so take it outside. The integral of sin is −cos.<br><button class="tip" type="button" data-fund="integrate" aria-haspopup="dialog">Why is it −cos θ?</button></span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big(-\cos\pi+\cos\alpha\big)\)</span><span class="w">Upper limit minus lower limit: (−cos π) − (−cos α).</span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big(1+\cos\alpha\big)\)</span><span class="w">cos π = −1.</span></li>
 </ol>
@@ -503,7 +518,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <p class="sub">RMS output voltage</p>
 <ol class="st">
 <li><span class="m">\(\displaystyle V_{or}^2=\frac{1}{\pi}\int_{\alpha}^{\pi}V_m^2\sin^2\omega t\;d(\omega t)\)</span><span class="w">rms means: square, average over π, then take the root.</span></li>
-<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\int_{\alpha}^{\pi}\big(1-\cos2\omega t\big)\,d(\omega t)\)</span><span class="w">Identity sin²x = (1 − cos 2x)/2; the ½ joins the constant in front.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\int_{\alpha}^{\pi}\big(1-\cos2\omega t\big)\,d(\omega t)\)</span><span class="w">Identity sin²x = (1 − cos 2x)/2; the ½ joins the constant in front.<br><button class="tip" type="button" data-fund="rms" aria-haspopup="dialog">How do we integrate sin² θ?</button></span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[\omega t-\frac{\sin2\omega t}{2}\Big]_{\alpha}^{\pi}\)</span><span class="w">Integrate term by term: ∫1 = ωt and ∫cos 2ωt = (sin 2ωt)/2.</span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[(\pi-\alpha)+\frac{\sin2\alpha}{2}\Big]\)</span><span class="w">sin 2π = 0. Subtracting the lower limit turns −(sin 2α)/2 into +(sin 2α)/2.</span></li>
 <li><span class="m">\(\displaystyle V_{or}=\frac{V_m}{\sqrt{2\pi}}\Big[(\pi-\alpha)+\tfrac12\sin2\alpha\Big]^{1/2}\)</span><span class="w">Take the square root: √(V<sub>m</sub>²/2π) = V<sub>m</sub>/√(2π).</span></li>
@@ -512,32 +527,33 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </article>
 
 <article id="lload">
-<h3>Large L: the current never stops</h3>
+<h3>Continuous current with large L</h3>
 <p class="pt"><b>Point.</b> \(V_o=\dfrac{2V_m}{\pi}\cos\alpha\). It is positive for α &lt; 90° (rectifier) and negative for α &gt; 90° (inverter).</p>
 <p>After π, \(v_s\) is negative, but the inductor keeps \(i_o\) flowing, so T1 and T2 stay on until T3 and T4 are fired at π + α. Each pair conducts for exactly π, and \(v_o\) follows \(v_s\) below zero for α of every pulse.</p>
 <p class="sub">Average output voltage</p>
 <ol class="st">
-<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi+\alpha}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">T1 and T2 conduct from α to π + α, and that window repeats every π.</span></li>
+<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi+\alpha}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">T1 and T2 conduct from α to π + α, and that window repeats every π.<br><button class="tip" type="button" data-fund="energy" aria-haspopup="dialog">Why go past π?</button></span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\Big[-\cos\omega t\Big]_{\alpha}^{\pi+\alpha}\)</span><span class="w">Same antiderivative as before; only the upper limit has changed.</span></li>
-<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[-\cos(\pi+\alpha)+\cos\alpha\big]\)</span><span class="w">Upper limit minus lower limit.</span></li>
-<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[\cos\alpha+\cos\alpha\big]\)</span><span class="w">cos(π + α) = −cos α.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[-\cos(\pi+\alpha)+\cos\alpha\big]\)</span><span class="w">Upper limit minus lower limit.<br><button class="tip" type="button" data-fund="integrate" aria-haspopup="dialog">How do the signs change?</button></span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[\cos\alpha+\cos\alpha\big]\)</span><span class="w">cos(π + α) = −cos α.<br><button class="tip" type="button" data-fund="shift" aria-haspopup="dialog">Why does cosine change sign?</button></span></li>
 <li><span class="m">\(\displaystyle =\frac{2V_m}{\pi}\cos\alpha\)</span><span class="w">Collect the two equal terms.</span></li>
 </ol>
 <div class="res">\(\displaystyle V_o=\frac{2V_m}{\pi}\cos\alpha=0.9\,V_s\cos\alpha,\qquad I_o=\frac{V_o-E}{R}\)</div>
+<p><button class="tip" type="button" data-fund="balance" aria-haspopup="dialog">Why is average inductor voltage zero?</button></p>
 <p><b>Why L drops out of I<sub>o</sub>.</b> In steady state the inductor current ends each period where it started, so the average voltage across L is zero. Taking averages round the load gives \(V_o=E+I_oR\).</p>
 <p class="sub">RMS output voltage</p>
 <ol class="st">
 <li><span class="m">\(\displaystyle V_{or}^2=\frac{V_m^2}{2\pi}\Big[\omega t-\frac{\sin2\omega t}{2}\Big]_{\alpha}^{\pi+\alpha}\)</span><span class="w">Same two moves as the R-load case: the sin² identity, then integrate term by term.</span></li>
 <li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[\pi-\frac{\sin(2\pi+2\alpha)-\sin2\alpha}{2}\Big]=\frac{V_m^2}{2}\)</span><span class="w">sin(2π + 2α) = sin 2α, so the sine terms cancel.</span></li>
-<li><span class="m">\(\displaystyle V_{or}=\frac{V_m}{\sqrt2}=V_s\)</span><span class="w">This does not depend on α: v<sub>o</sub> is the supply sine with some pieces flipped, so v<sub>o</sub>² = v<sub>s</sub>² at every instant.</span></li>
+<li><span class="m">\(\displaystyle V_{or}=\frac{V_m}{\sqrt2}=V_s\)</span><span class="w">This does not depend on α: v<sub>o</sub> is the supply sine with some pieces flipped, so v<sub>o</sub>² = v<sub>s</sub>² at every instant.<br><button class="tip" type="button" data-fund="rms" aria-haspopup="dialog">Why is the RMS unchanged?</button></span></li>
 </ol>
-<div class="note"><b>Inverter mode.</b> For α &gt; 90°, V<sub>o</sub> &lt; 0 while i<sub>o</sub> &gt; 0, so the average power V<sub>o</sub>I<sub>o</sub> is negative: energy flows from the DC side to the AC supply. That needs a DC source on the load side (a battery, or a DC motor in regenerative braking) with E negative for the polarity marked on the circuit. In practice α stays a margin below 180° so that the outgoing SCRs get enough reverse-bias time to turn off. <button data-p='{"a":150,"load":"LL","Vs":230,"f":50,"R":2,"L":100,"E":-199}'>Inverter preset</button></div>
+<button class="tip" type="button" data-fund="inv" aria-haspopup="dialog">Is α above 90° sufficient?</button><div class="note"><b>Inverter mode.</b> For α &gt; 90°, V<sub>o</sub> &lt; 0 while i<sub>o</sub> &gt; 0, so the average power V<sub>o</sub>I<sub>o</sub> is negative: energy flows from the DC side to the AC supply. That needs a DC source on the load side (a battery, or a DC motor in regenerative braking) with E negative for the polarity marked on the circuit. In practice α stays a margin below 180° so that the outgoing SCRs get enough reverse-bias time to turn off. <button data-p='{"a":150,"load":"LL","Vs":230,"f":50,"R":2,"L":100,"E":-199}'>Inverter preset</button></div>
 </article>
 </div>
 </div>
 </section>
 
-<section id="cond" class="band alt">
+<section data-view="derive" id="cond" class="band alt">
 <div class="wrap">
 <h2>R-L load: continuous only while α ≤ φ</h2>
 <div class="two">
@@ -545,11 +561,11 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <p class="pt"><b>Point.</b> With R and a finite L (no battery), the current is continuous for α ≤ φ = tan⁻¹(ωL/R) and discontinuous for α &gt; φ.</p>
 <ol class="st">
 <li><span class="m">\(\displaystyle L\frac{di_o}{dt}+Ri_o=V_m\sin\omega t\)</span><span class="w">KVL while T1, T2 conduct: the load sees v<sub>o</sub> = v<sub>s</sub>.</span></li>
-<li><span class="m">\(\displaystyle i_f=\frac{V_m}{Z}\sin(\omega t-\phi),\quad Z=\sqrt{R^2+(\omega L)^2},\ \ \phi=\tan^{-1}\frac{\omega L}{R}\)</span><span class="w">Forced part: the ordinary AC answer, with amplitude V<sub>m</sub>/Z, lagging by φ.</span></li>
-<li><span class="m">\(\displaystyle i_n=A\,e^{-(R/L)t}=A\,e^{-\omega t/\tan\phi}\)</span><span class="w">Natural part: the solution of L di/dt + Ri = 0. Since tan φ = ωL/R, R/L = ω/tan φ.</span></li>
+<li><span class="m">\(\displaystyle i_f=\frac{V_m}{Z}\sin(\omega t-\phi),\quad Z=\sqrt{R^2+(\omega L)^2},\ \ \phi=\tan^{-1}\frac{\omega L}{R}\)</span><span class="w">Forced part: the ordinary AC answer, with amplitude V<sub>m</sub>/Z, lagging by φ.<br><button class="tip" type="button" data-fund="phase" aria-haspopup="dialog">How do we find φ?</button></span></li>
+<li><span class="m">\(\displaystyle i_n=A\,e^{-(R/L)t}=A\,e^{-\omega t/\tan\phi}\)</span><span class="w">Natural part: the solution of L di/dt + Ri = 0. Since tan φ = ωL/R, R/L = ω/tan φ.<br><button class="tip" type="button" data-fund="natural" aria-haspopup="dialog">Why add an exponential?</button></span></li>
 <li><span class="m">\(\displaystyle 0=\frac{V_m}{Z}\sin(\alpha-\phi)+A\,e^{-\alpha/\tan\phi}\)</span><span class="w">Start of a discontinuous pulse: i<sub>o</sub>(α) = 0. Solve this for A.</span></li>
 <li><span class="m">\(\displaystyle i_o=\frac{V_m}{Z}\Big[\sin(\omega t-\phi)-\sin(\alpha-\phi)\,e^{-(\omega t-\alpha)/\tan\phi}\Big]\)</span><span class="w">Substitute A back into i<sub>f</sub> + i<sub>n</sub>.</span></li>
-<li><span class="m">\(\displaystyle \alpha=\phi\ \Rightarrow\ i_o=\frac{V_m}{Z}\sin(\omega t-\phi)\)</span><span class="w">At α = φ the exponential term vanishes. This current reaches zero at ωt = π + φ = π + α: exactly when T3, T4 are fired. That is the boundary.</span></li>
+<li><span class="m">\(\displaystyle \alpha=\phi\ \Rightarrow\ i_o=\frac{V_m}{Z}\sin(\omega t-\phi)\)</span><span class="w">At α = φ the exponential term vanishes. This current reaches zero at ωt = π + φ = π + α: exactly when T3, T4 are fired. That is the boundary.<br><button class="tip" type="button" data-fund="beta" aria-haspopup="dialog">When does current reach zero?</button></span></li>
 </ol>
 <div class="res">α ≤ φ: continuous, \(V_o=\dfrac{2V_m}{\pi}\cos\alpha\), γ = π.<br>α &gt; φ: current dies at β &lt; π + α, \(V_o=\dfrac{V_m}{\pi}(\cos\alpha-\cos\beta)\), γ = β − α.</div>
 </div>
@@ -558,7 +574,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <p>ωL = 2π × 50 × 0.1 = 31.42 Ω, so φ = tan⁻¹(31.42/10) = <b>72.3°</b>. Below 72° the top strip on the graph has no grey gaps; above it, grey "none" intervals appear and β shows in the Conduction figure.</p>
 <div class="pre">
  <button data-p='{"a":45,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 45° (continuous)</button>
- <button data-p='{"a":72,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 72° (boundary)</button>
+ <button data-p='{"a":72,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 72° (near boundary)</button>
  <button data-p='{"a":110,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 110° (discontinuous)</button>
 </div>
 <div class="note"><b>With a battery (R-L-E)</b> the boundary moves: E opposes the current, so the current dies sooner and discontinuous conduction comes earlier. The SCRs also need v<sub>s</sub> &gt; E at the gate pulse to turn on at all. Exam questions with "large L" or "ripple-free current" mean continuous conduction; use \(V_o=E+I_oR\) with \(V_o=0.9V_s\cos\alpha\).</div>
@@ -569,7 +585,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="supply" class="band">
+<section data-view="derive" id="supply" class="band">
 <div class="wrap">
 <h2>The supply sees a square wave: PF = 0.9 cos α</h2>
 <div class="two">
@@ -579,7 +595,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <li><span class="m">\(\displaystyle i_s(\omega t)=\sum_{n=1,3,5,\dots}\frac{4I_o}{n\pi}\sin n(\omega t-\alpha)\)</span><span class="w">A square wave of height I<sub>o</sub> has only odd harmonics (half-wave symmetry), with peaks 4I<sub>o</sub>/nπ, all shifted by α.</span></li>
 <li><span class="m">\(\displaystyle I_{s1}=\frac{4I_o}{\pi\sqrt2}=\frac{2\sqrt2}{\pi}I_o=0.9\,I_o\)</span><span class="w">rms of the fundamental: its peak divided by √2.</span></li>
 <li><span class="m">\(\displaystyle I_s=I_o\)</span><span class="w">Total rms: i<sub>s</sub>² = I<sub>o</sub>² at every instant.</span></li>
-<li><span class="m">\(\displaystyle g=\frac{I_{s1}}{I_s}=\frac{2\sqrt2}{\pi}=0.9,\qquad \cos\phi_1=\cos\alpha\)</span><span class="w">Current distortion factor g, and displacement factor (the fundamental lags v<sub>s</sub> by α).</span></li>
+<li><span class="m">\(\displaystyle g=\frac{I_{s1}}{I_s}=\frac{2\sqrt2}{\pi}=0.9,\qquad \cos\phi_1=\cos\alpha\)</span><span class="w">Current distortion factor g, and displacement factor (the fundamental lags v<sub>s</sub> by α).<br><button class="tip" type="button" data-fund="pf" aria-haspopup="dialog">Why is PF different from cos α?</button></span></li>
 <li><span class="m">\(\displaystyle \mathrm{PF}=g\cos\phi_1=\frac{2\sqrt2}{\pi}\cos\alpha=0.9\cos\alpha\)</span><span class="w">Power factor = distortion factor × displacement factor.</span></li>
 </ol>
 <div class="res">\(\displaystyle \mathrm{PF}=0.9\cos\alpha\ \text{(lagging)},\qquad \mathrm{THD}=\sqrt{\frac{\pi^2}{8}-1}=48.3\%\)</div>
@@ -588,15 +604,15 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <div>
 <p class="sub">Harmonics in i<sub>s</sub>, as % of the fundamental (1/n)</p>
 <div id="harm"></div>
-<p class="mute">The lowest harmonic is the 3rd (150 Hz on a 50 Hz supply), which is why phase-controlled rectifiers need line filters. The reactive power \(Q=V_sI_{s1}\sin\alpha\) grows with α: a late-fired converter draws lagging VArs from the supply although the DC side uses only real power. Firing late is what delays the current, not any inductance on the AC side.</p>
+<p class="mute">The lowest harmonic is the 3rd (150 Hz on a 50 Hz supply), which is why phase-controlled rectifiers need line filters. The reactive power \(Q=V_sI_{s1}\sin\alpha\) peaks at 90° for fixed current. A late-fired converter draws lagging VArs from the supply although the DC side uses only real power. Firing late is what delays the current, not any inductance on the AC side.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section id="ratings" class="band alt">
+<section data-view="derive" id="ratings" class="band alt">
 <div class="wrap">
-<h2>Each SCR carries half the current but blocks the full peak voltage</h2>
+<h2>SCR ratings for ripple-free current</h2>
 <div class="big3">
  <div><b>V<sub>m</sub></b><span>Peak inverse voltage (2V<sub>m</sub> in a midpoint converter)</span></div>
  <div><b>I<sub>o</sub>/2</b><span>Average SCR current</span></div>
@@ -608,7 +624,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 <div>
 <ol class="st">
 <li><span class="m">\(\displaystyle I_{T,avg}=\frac{1}{2\pi}\int_{\alpha}^{\pi+\alpha}I_o\,d(\omega t)=\frac{I_o\,\pi}{2\pi}=\frac{I_o}{2}\)</span><span class="w">Each SCR conducts for π out of every 2π.</span></li>
-<li><span class="m">\(\displaystyle I_{T,rms}=\sqrt{\frac{1}{2\pi}\int_{\alpha}^{\pi+\alpha}I_o^2\,d(\omega t)}=\sqrt{\frac{I_o^2}{2}}=\frac{I_o}{\sqrt2}\)</span><span class="w">Same window; square, average, root.</span></li>
+<li><span class="m">\(\displaystyle I_{T,rms}=\sqrt{\frac{1}{2\pi}\int_{\alpha}^{\pi+\alpha}I_o^2\,d(\omega t)}=\sqrt{\frac{I_o^2}{2}}=\frac{I_o}{\sqrt2}\)</span><span class="w">Same window; square, average, root.<br><button class="tip" type="button" data-fund="duty" aria-haspopup="dialog">Why divide by √2?</button></span></li>
 </ol>
 </div>
 <div>
@@ -619,7 +635,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="compare" class="band">
+<section data-view="ideas" id="compare" class="band">
 <div class="wrap">
 <h2>R load or large L: decide the load before you pick the formula</h2>
 <div class="two">
@@ -646,7 +662,7 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="examples" class="band alt">
+<section data-view="examples" id="examples" class="band alt">
 <div class="wrap">
 <h2>Worked numericals</h2>
 <p class="lead">Every answer below can be checked in the simulator with one click.</p>
@@ -698,9 +714,179 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="test" class="band">
+<section data-view="written" class="band studyPage" id="written"><div class="wrap">
+<p class="kicker">Written exam practice</p>
+<h2>Write a complete answer</h2>
+<p class="lead">Attempt each question on paper before revealing the model answer. Use the checklist to spot a missing diagram, assumption or step.</p>
+<div class="answerCard">
+<p class="kicker">Short answer</p><h3>1. Define firing angle and extinction angle. How are they related to the conduction angle?</h3>
+<details><summary>Compare with the model answer</summary>
+<p>The firing angle α is the delay from the relevant supply zero crossing to the gate pulse. The extinction angle β is where the device current reaches zero. Measure both from the same origin. If conduction begins at α, its duration in electrical angle is \(\gamma=\beta-\alpha\).</p>
+<p>For an R load with α = 60°, β = 180° and γ = 120°. With continuous load current and ideal commutation, the outgoing pair stops at 240° and γ = 180°.</p>
+<button class="tip" type="button" data-fund="angle" aria-haspopup="dialog">Firing angle</button> <button class="tip" type="button" data-fund="beta" aria-haspopup="dialog">Extinction angle</button>
+</details></div>
+<div class="answerCard">
+<p class="kicker">Long answer</p><h3>2. Draw a single-phase full converter. Explain its operation and derive the mean output voltage for R and continuous-current loads.</h3>
+<details><summary>Compare with the model answer</summary>
+<h4>1 / Draw and label</h4>
+<p>Assume a sinusoidal supply \(v_s=V_m\sin\theta\), \(\theta=\omega t\), ideal SCRs, steady state and negligible source inductance. There is no freewheeling diode. Let \(v_s=v_a-v_b\).</p>
+<div class="illustrations"><figure class="sketch"><svg viewBox="0 0 310 202" role="img" aria-label="Full bridge. T1 and T4 form the left leg, T3 and T2 the right. AC source between a and b, load across the positive and negative DC rails.">
+<defs><g id="device" stroke="currentColor" stroke-width="2"><path d="M0-40V-8M0 8V40M-10-8H10M4-2l10-11h6" fill="none"/><path d="M0-8L9 8H-9Z" fill="currentColor"/></g></defs>
+<g stroke="var(--ink)" stroke-width="2" fill="none">
+<path d="M42 20H251V66M251 134V180H42M42 100H83M119 100H160"/><circle cx="101" cy="100" r="18"/><path d="M89 100q6-14 12 0t12 0"/><rect x="222" y="66" width="58" height="68" rx="5"/><path d="M251 30v23m-4-5 4 5 4-5"/></g>
+<g color="var(--red)"><use href="#device" x="42" y="60"/><use href="#device" x="160" y="140"/></g>
+<g color="var(--blue)"><use href="#device" x="42" y="140"/><use href="#device" x="160" y="60"/></g>
+<g fill="var(--ink)" font-size="14" font-weight="600" text-anchor="middle">
+<circle cx="42" cy="100" r="3"/><circle cx="160" cy="100" r="3"/><circle cx="160" cy="20" r="3"/><circle cx="160" cy="180" r="3"/>
+<text x="16" y="65">T₁</text><text x="16" y="145">T₄</text><text x="133" y="65">T₃</text><text x="133" y="145">T₂</text><text x="56" y="94">a</text><text x="148" y="94">b</text><text x="101" y="76">vₛ</text><text x="251" y="105">Load</text><text x="270" y="45">iₒ</text><text x="292" y="70">+</text><text x="292" y="105">vₒ</text><text x="292" y="139">−</text></g></svg>
+<figcaption>Draw the two SCR legs first. Place the AC source between their midpoints and mark the positive load terminal on top.</figcaption></figure> <figure class="sketch">
+<svg viewBox="0 0 450 221" role="img" aria-label="At 60 degrees the R waveform has zero voltage from 180 to 240 degrees. The continuous waveform is negative in that interval.">
+<rect x="240" y="9" width="60" height="180" fill="var(--amber)" opacity=".17"/>
+<g stroke="var(--off)" stroke-dasharray="3 4"><path d="M60 9V190M120 9V190M240 9V190M300 9V190M420 9V190"/></g>
+<path d="M60 52H430" stroke="var(--off)"/><polyline points="120,52 120,22.6 123,21.7 126,20.9 129,20.3 132,19.7 135,19.2 138,18.7 141,18.4 144,18.2 147,18 150,18 153,18 156,18.2 159,18.4 162,18.7 165,19.2 168,19.7 171,20.3 174,20.9 177,21.7 180,22.6 183,23.5 186,24.5 189,25.6 192,26.7 195,28 198,29.2 201,30.6 204,32 207,33.5 210,35 213,36.6 216,38.2 219,39.8 222,41.5 225,43.2 228,44.9 231,46.7 234,48.4 237,50.2 240,52" stroke="var(--red)" stroke-width="2.4" fill="none"/><path d="M60 52h60" stroke="var(--ink)" stroke-width="2.2"/><polyline points="300,52 300,22.6 303,21.7 306,20.9 309,20.3 312,19.7 315,19.2 318,18.7 321,18.4 324,18.2 327,18 330,18 333,18 336,18.2 339,18.4 342,18.7 345,19.2 348,19.7 351,20.3 354,20.9 357,21.7 360,22.6 363,23.5 366,24.5 369,25.6 372,26.7 375,28 378,29.2 381,30.6 384,32 387,33.5 390,35 393,36.6 396,38.2 399,39.8 402,41.5 405,43.2 408,44.9 411,46.7 414,48.4 417,50.2 420,52" stroke="var(--blue)" stroke-width="2.4" fill="none"/><path d="M240 52h60" stroke="var(--ink)" stroke-width="2.2"/><path d="M60 147H430" stroke="var(--off)"/><polyline points="60,147 63,148.8 66,150.6 69,152.3 72,154.1 75,155.8 78,157.5 81,159.2 84,160.8 87,162.4 90,164 93,165.5 96,167 99,168.4 102,169.8 105,171 108,172.3 111,173.4 114,174.5 117,175.5 120,176.4" stroke="var(--blue)" stroke-width="2.4" fill="none"/><polyline points="120,176.4 120,117.6 123,116.7 126,115.9 129,115.3 132,114.7 135,114.2 138,113.7 141,113.4 144,113.2 147,113 150,113 153,113 156,113.2 159,113.4 162,113.7 165,114.2 168,114.7 171,115.3 174,115.9 177,116.7 180,117.6 183,118.5 186,119.5 189,120.6 192,121.7 195,123 198,124.2 201,125.6 204,127 207,128.5 210,130 213,131.6 216,133.2 219,134.8 222,136.5 225,138.2 228,139.9 231,141.7 234,143.4 237,145.2 240,147 243,148.8 246,150.6 249,152.3 252,154.1 255,155.8 258,157.5 261,159.2 264,160.8 267,162.4 270,164 273,165.5 276,167 279,168.4 282,169.8 285,171 288,172.3 291,173.4 294,174.5 297,175.5 300,176.4" stroke="var(--red)" stroke-width="2.4" fill="none"/><polyline points="300,176.4 300,117.6 303,116.7 306,115.9 309,115.3 312,114.7 315,114.2 318,113.7 321,113.4 324,113.2 327,113 330,113 333,113 336,113.2 339,113.4 342,113.7 345,114.2 348,114.7 351,115.3 354,115.9 357,116.7 360,117.6 363,118.5 366,119.5 369,120.6 372,121.7 375,123 378,124.2 381,125.6 384,127 387,128.5 390,130 393,131.6 396,133.2 399,134.8 402,136.5 405,138.2 408,139.9 411,141.7 414,143.4 417,145.2 420,147" stroke="var(--blue)" stroke-width="2.4" fill="none"/>
+<g fill="var(--ink)" font-size="14" font-weight="600" text-anchor="middle">
+<text x="26" y="56">R</text><text x="26" y="151">CCM</text>
+<text x="60" y="210">0</text><text x="120" y="210">60°</text><text x="240" y="210">180°</text><text x="300" y="210">240°</text><text x="420" y="210">360°</text></g>
+</svg><figcaption>Output voltage at α = 60°. In the shaded interval the R load has zero voltage. In continuous conduction (CCM) the voltage is negative.</figcaption></figure></div>
+<h4>2 / Explain both current paths</h4>
+<p>At α, T₁ and T₂ carry current from a through T₁, the load and T₂ to b. Hence \(v_o=v_s\). At \(\pi+\alpha\), T₃ and T₄ carry current from b through T₃, the load and T₄ to a. Then \(v_o=-v_s\). Load current keeps the same direction.</p>
+<h4>3 / Choose the limits and integrate</h4>
+<p>For R, current reaches zero at π. The zero interval up to \(\pi+\alpha\) contributes no area. The output repeats every π.</p>
+<div class="eq">\[V_o=\frac{V_m}{\pi}\int_\alpha^\pi\sin\theta\,d\theta
+=\frac{V_m}{\pi}[-\cos\theta]_\alpha^\pi\]</div>
+<p>Since \(\cos\pi=-1\), <b>\(V_o=(V_m/\pi)(1+\cos\alpha)\)</b>.</p>
+<p>With continuous current, T₁ and T₂ remain on after π until the next gate pulse. Include the negative area.</p>
+<div class="eq">\[V_o=\frac{V_m}{\pi}\int_\alpha^{\pi+\alpha}\sin\theta\,d\theta
+=\frac{V_m}{\pi}[-\cos(\pi+\alpha)+\cos\alpha]\]</div>
+<p>Using \(\cos(\pi+\alpha)=-\cos\alpha\), <b>\(V_o=(2V_m/\pi)\cos\alpha\)</b>.</p>
+<button class="tip" type="button" data-fund="period" aria-haspopup="dialog">Averaging interval</button> <button class="tip" type="button" data-fund="integrate" aria-haspopup="dialog">Integrating sine</button> <button class="tip" type="button" data-fund="shift" aria-haspopup="dialog">Cosine identity</button>
+<h4>4 / Check and interpret</h4>
+<p>At α = 0 both results give \(2V_m/\pi\). At α = 60° and 230 V RMS the R load gives 155.30 V and the continuous case gives 103.54 V. The negative interval accounts for the difference.</p>
+<a href="#derive">Review the RMS derivations →</a>
+</details></div>
+<div class="answerCard"><p class="kicker">Reasoning question</p><h3>3. Does a firing angle of 120° guarantee inverter operation? Justify your answer.</h3>
+<details><summary>Compare with the model answer</summary>
+<p>No. For ideal continuous current, \(\cos120^\circ=-1/2\) gives \(V_o=-V_m/\pi\). If positive DC current is sustained, power flows back to the AC side. This requires an active DC source of suitable polarity and magnitude, and enough commutation margin.</p>
+<p>For a passive R load at the same angle, \(V_o=V_m/(2\pi)>0\). A passive R–L load cannot supply sustained power either. Specify the load before inferring power direction.</p><button class="tip" type="button" data-fund="inv" aria-haspopup="dialog">Power direction</button>
+</details></div>
+<div class="answerCard"><p class="kicker">Self-check for question 2</p><h3>Did I include all five parts?</h3>
+<div class="checklist"><label><input type="checkbox">Circuit, SCR labels and reference directions</label><label><input type="checkbox">Supply definition and ideal assumptions</label><label><input type="checkbox">Both current paths and gate timings</label><label><input type="checkbox">Aligned waveforms and correct integration limits</label><label><input type="checkbox">Final expressions and a limiting case</label></div>
+<output id="listResult" aria-live="polite"></output></div>
+</div></section><section data-view="revision" class="band studyPage" id="revision"><div class="wrap">
+<div class="printRow"><p class="kicker">Lesson 2.1 · Quick revision</p><button id="printNotes" type="button">Print revision sheet</button></div>
+<h2>Single-phase full converter</h2>
+<p>Assume ideal SCRs, a sinusoidal source and no commutation overlap. Use \(V_m=\sqrt{2}V_s\), where \(V_s\) is RMS. Set \(\theta=\omega t\) and use radians in integrals. <button class="tip" type="button" data-fund="peak" aria-haspopup="dialog">Peak and RMS</button></p>
+<div class="revisionGrid">
+<article><h3>01 &nbsp; Select the load</h3>
+<p><b>R load</b> · Current stops at π. Voltage is zero until the next firing.</p>
+<div class="eq">\[V_o=\frac{V_m}{\pi}(1+\cos\alpha)\]</div>
+<p><b>Continuous current</b> · Each pair conducts for π. Include the negative interval.</p>
+<div class="eq">\[V_o=\frac{2V_m}{\pi}\cos\alpha\]</div>
+<p>At 90° the R result is \(V_m/\pi\). The continuous result is zero. <button class="tip" type="button" data-fund="period" aria-haspopup="dialog">Averaging interval</button></p></article>
+<article><h3>02 &nbsp; Sketch the waveform</h3><figure class="sketch">
+<svg viewBox="0 0 450 221" role="img" aria-label="At 60 degrees the R waveform has zero voltage from 180 to 240 degrees. The continuous waveform is negative in that interval.">
+<rect x="240" y="9" width="60" height="180" fill="var(--amber)" opacity=".17"/>
+<g stroke="var(--off)" stroke-dasharray="3 4"><path d="M60 9V190M120 9V190M240 9V190M300 9V190M420 9V190"/></g>
+<path d="M60 52H430" stroke="var(--off)"/><polyline points="120,52 120,22.6 123,21.7 126,20.9 129,20.3 132,19.7 135,19.2 138,18.7 141,18.4 144,18.2 147,18 150,18 153,18 156,18.2 159,18.4 162,18.7 165,19.2 168,19.7 171,20.3 174,20.9 177,21.7 180,22.6 183,23.5 186,24.5 189,25.6 192,26.7 195,28 198,29.2 201,30.6 204,32 207,33.5 210,35 213,36.6 216,38.2 219,39.8 222,41.5 225,43.2 228,44.9 231,46.7 234,48.4 237,50.2 240,52" stroke="var(--red)" stroke-width="2.4" fill="none"/><path d="M60 52h60" stroke="var(--ink)" stroke-width="2.2"/><polyline points="300,52 300,22.6 303,21.7 306,20.9 309,20.3 312,19.7 315,19.2 318,18.7 321,18.4 324,18.2 327,18 330,18 333,18 336,18.2 339,18.4 342,18.7 345,19.2 348,19.7 351,20.3 354,20.9 357,21.7 360,22.6 363,23.5 366,24.5 369,25.6 372,26.7 375,28 378,29.2 381,30.6 384,32 387,33.5 390,35 393,36.6 396,38.2 399,39.8 402,41.5 405,43.2 408,44.9 411,46.7 414,48.4 417,50.2 420,52" stroke="var(--blue)" stroke-width="2.4" fill="none"/><path d="M240 52h60" stroke="var(--ink)" stroke-width="2.2"/><path d="M60 147H430" stroke="var(--off)"/><polyline points="60,147 63,148.8 66,150.6 69,152.3 72,154.1 75,155.8 78,157.5 81,159.2 84,160.8 87,162.4 90,164 93,165.5 96,167 99,168.4 102,169.8 105,171 108,172.3 111,173.4 114,174.5 117,175.5 120,176.4" stroke="var(--blue)" stroke-width="2.4" fill="none"/><polyline points="120,176.4 120,117.6 123,116.7 126,115.9 129,115.3 132,114.7 135,114.2 138,113.7 141,113.4 144,113.2 147,113 150,113 153,113 156,113.2 159,113.4 162,113.7 165,114.2 168,114.7 171,115.3 174,115.9 177,116.7 180,117.6 183,118.5 186,119.5 189,120.6 192,121.7 195,123 198,124.2 201,125.6 204,127 207,128.5 210,130 213,131.6 216,133.2 219,134.8 222,136.5 225,138.2 228,139.9 231,141.7 234,143.4 237,145.2 240,147 243,148.8 246,150.6 249,152.3 252,154.1 255,155.8 258,157.5 261,159.2 264,160.8 267,162.4 270,164 273,165.5 276,167 279,168.4 282,169.8 285,171 288,172.3 291,173.4 294,174.5 297,175.5 300,176.4" stroke="var(--red)" stroke-width="2.4" fill="none"/><polyline points="300,176.4 300,117.6 303,116.7 306,115.9 309,115.3 312,114.7 315,114.2 318,113.7 321,113.4 324,113.2 327,113 330,113 333,113 336,113.2 339,113.4 342,113.7 345,114.2 348,114.7 351,115.3 354,115.9 357,116.7 360,117.6 363,118.5 366,119.5 369,120.6 372,121.7 375,123 378,124.2 381,125.6 384,127 387,128.5 390,130 393,131.6 396,133.2 399,134.8 402,136.5 405,138.2 408,139.9 411,141.7 414,143.4 417,145.2 420,147" stroke="var(--blue)" stroke-width="2.4" fill="none"/>
+<g fill="var(--ink)" font-size="14" font-weight="600" text-anchor="middle">
+<text x="26" y="56">R</text><text x="26" y="151">CCM</text>
+<text x="60" y="210">0</text><text x="120" y="210">60°</text><text x="240" y="210">180°</text><text x="300" y="210">240°</text><text x="420" y="210">360°</text></g>
+</svg><figcaption>Output voltage at α = 60°. In the shaded interval the R load has zero voltage. In continuous conduction (CCM) the voltage is negative.</figcaption></figure>
+<p>T₁, T₂ fire at α. T₃, T₄ fire at π + α. The output repeats at twice the supply frequency.</p></article>
+<article><h3>03 &nbsp; Check continuity</h3>
+<p>For a passive R–L load, \(\phi=\tan^{-1}(\omega L/R)\). Current is continuous for α &lt; φ and just touches zero at α = φ.</p>
+<p>For α &gt; φ, current ends at β before the next firing. <button class="tip" type="button" data-fund="beta" aria-haspopup="dialog">Extinction angle</button></p>
+<div class="eq">\[V_o=\frac{V_m}{\pi}(\cos\alpha-\cos\beta)\]</div>
+<p>With a DC source E, check the actual conduction interval. For periodic current, \(V_o=E+RI_o\). <button class="tip" type="button" data-fund="balance" aria-haspopup="dialog">Inductor voltage</button></p></article>
+<article><h3>04 &nbsp; Recall RMS and ratings</h3>
+<p>R load, with α in radians</p>
+<div class="eq">\[V_{o,\mathrm{rms}}=V_s\sqrt{\frac{\pi-\alpha+\sin(2\alpha)/2}{\pi}}\]</div>
+<p>Continuous current gives \(V_{o,\mathrm{rms}}=V_s\). For constant load current, \(I_{T,\mathrm{avg}}=I_o/2\), \(I_{T,\mathrm{rms}}=I_o/\sqrt{2}\) and signed \(\mathrm{PF}\approx0.9003\cos\alpha\). Rate each SCR for the full supply peak in the ideal bridge. <button class="tip" type="button" data-fund="duty" aria-haspopup="dialog">SCR duty cycle</button> <button class="tip" type="button" data-fund="pf" aria-haspopup="dialog">True power factor</button></p></article>
+</div>
+<div class="note"><b>Before submitting</b> · Label both axes and the gate pulses. State the load, show the bounds and check α = 0. A negative average with sustained positive current requires a DC energy source. <button class="tip" type="button" data-fund="inv" aria-haspopup="dialog">Power direction</button></div>
+<div class="goStudy"><a href="#written">Practise a written answer →</a><a href="#check">Take the concept quiz →</a></div>
+</div></section>
+<section data-view="check" class="band studyPage" id="check"><div class="wrap">
+<p class="kicker">Self-assessment</p><h2>Concept quiz</h2>
+<p class="lead">Choose an answer and check your reasoning. Each explanation links back to a fundamental. Your answers stay in this browser.</p>
+<div class="quizHead"><strong id="mcStatus" aria-live="polite"></strong><progress id="mcProgress" max="10" value="0"></progress></div>
+<div id="mcItems"><form class="answerCard mc" data-answer="1"><fieldset><legend><span class="kicker">Question 1 of 10</span>An SCR has latched and its current is above the holding current. What happens when the gate pulse ends?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>It switches off immediately.</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>It continues conducting.</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>The load current reverses.</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>The supply voltage becomes zero.</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>The gate triggers the SCR. Once it latches, continued conduction depends on the main current.</p><button class="tip" type="button" data-fund="gate" aria-haspopup="dialog">SCR triggering</button></div></form>
+<form class="answerCard mc" data-answer="3"><fieldset><legend><span class="kicker">Question 2 of 10</span>T₁ and T₂ fire at 40°. When should the other diagonal pair fire?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>90°</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>140°</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>180°</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>220°</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>The pairs fire half a supply cycle apart. Add 180° to 40°.</p><button class="tip" type="button" data-fund="angle" aria-haspopup="dialog">Firing angle</button></div></form>
+<form class="answerCard mc" data-answer="0"><fieldset><legend><span class="kicker">Question 3 of 10</span>For an R load with α = 60°, which interval contributes to the first positive output pulse?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>60° to 180°</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>0° to 180°</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>60° to 240°</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>180° to 240°</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>The resistor current follows voltage. It reaches zero at 180° and the next pair has not yet fired.</p><button class="tip" type="button" data-fund="period" aria-haspopup="dialog">Averaging interval</button></div></form>
+<form class="answerCard mc" data-answer="2"><fieldset><legend><span class="kicker">Question 4 of 10</span>The load current stays positive after the supply crosses zero at π. What does the output voltage do before the next firing?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>It stays at the supply peak.</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>It becomes zero.</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>It follows the now negative supply.</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>It becomes a positive constant.</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>The outgoing SCR pair is still conducting. The inductor releases energy while its current decreases.</p><button class="tip" type="button" data-fund="energy" aria-haspopup="dialog">Inductor current</button></div></form>
+<form class="answerCard mc" data-answer="1"><fieldset><legend><span class="kicker">Question 5 of 10</span>Evaluate the integral of sin θ from α to π + α. Which expression remains?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>1 + cos α</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>2 cos α</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>0</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>2 sin α</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>The upper term is −cos(π + α) = cos α. Subtracting the lower term adds another cos α.</p><button class="tip" type="button" data-fund="shift" aria-haspopup="dialog">Cosine identity</button></div></form>
+<form class="answerCard mc" data-answer="3"><fieldset><legend><span class="kicker">Question 6 of 10</span>For α = 60°, how large is the average output of an ideal full bridge in continuous conduction relative to Vₘ?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>0.637 Vₘ</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>0.478 Vₘ</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>0.707 Vₘ</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>0.318 Vₘ</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>Multiply 2/π by cos 60° = 0.5. The value 0.478 Vₘ belongs to the resistive case.</p><button class="tip" type="button" data-fund="integrate" aria-haspopup="dialog">Integrating sine</button></div></form>
+<form class="answerCard mc" data-answer="0"><fieldset><legend><span class="kicker">Question 7 of 10</span>A passive R–L load has φ = 55° and α = 75°. What happens in steady state?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>The current is discontinuous.</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>The current is constant.</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>The bridge supplies power back to the mains indefinitely.</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>The two SCR pairs conduct together.</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>Since α exceeds φ, current reaches zero before the next firing. This test applies to a passive R–L load with E = 0.</p><button class="tip" type="button" data-fund="beta" aria-haspopup="dialog">Extinction angle</button></div></form>
+<form class="answerCard mc" data-answer="2"><fieldset><legend><span class="kicker">Question 8 of 10</span>A 230 V RMS supply feeds an ideal converter with continuous load current at α = 60°. What is the RMS output voltage?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>103.54 V</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>155.30 V</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>230 V</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>325.27 V</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>At every instant the output is either the supply or its negative. Squaring removes the sign, so the two RMS values match.</p><button class="tip" type="button" data-fund="rms" aria-haspopup="dialog">RMS and sin²</button></div></form>
+<form class="answerCard mc" data-answer="1"><fieldset><legend><span class="kicker">Question 9 of 10</span>A ripple-free load carries 12 A. What is the RMS current through one SCR?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>6 A</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>8.49 A</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>12 A</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>16.97 A</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>An SCR carries 12 A for half the cycle and zero for the other half. Its RMS is 12/√2. Its average is 6 A.</p><button class="tip" type="button" data-fund="duty" aria-haspopup="dialog">SCR duty cycle</button></div></form>
+<form class="answerCard mc" data-answer="3"><fieldset><legend><span class="kicker">Question 10 of 10</span>Which condition allows sustained inversion in an ideal single-phase full converter?</legend>
+ <label><input type="radio" name="choice" value="0" required><span>An R load with α = 120°</span></label>
+ <label><input type="radio" name="choice" value="1" required><span>A passive inductor alone at α = 150°</span></label>
+ <label><input type="radio" name="choice" value="2" required><span>Any load at α = 90°</span></label>
+ <label><input type="radio" name="choice" value="3" required><span>A DC source sustaining positive current with α above 90° and adequate turn-off time</span></label>
+</fieldset><button class="pri" type="submit">Check answer</button>
+ <div class="feedback" hidden><strong></strong><p>In inversion the average DC voltage is negative while current remains positive. A DC source must supply energy and commutation must succeed.</p><button class="tip" type="button" data-fund="inv" aria-haspopup="dialog">Power direction</button></div></form></div><div class="quizActions"><button id="mcBack">← Previous question</button><button id="mcNext" class="pri">Next question →</button></div>
+<div id="mcResults" class="answerCard" hidden><h3 id="mcTotal"></h3><p id="mcAdvice"></p><div id="mcMissed"></div>
+<div class="quizActions"><button id="mcReview">Review answers</button><button id="mcRetry" class="pri">Try quiz again</button></div></div>
+<p class="further">Ready for calculations? <a href="#test">Open extra practice with numericals and past questions →</a></p>
+</div></section>
+<section data-view="test" id="test" class="band">
 <div class="wrap">
-<h2>Practice test with a personal study plan</h2>
+<h2>Extra practice and study plan</h2>
 <p class="lead">Part A uses new numbers every time. Part B checks the ideas, and Part C has real previous-year questions from APPSC and UPSC ESE. Check each answer as you go. Wrong answers are matched against the usual slips, and your study plan at the end shows what to revise and which simulator case to try.</p>
 <div class="qbar">
  <button id="qNew">New numbers</button>
@@ -712,9 +898,9 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
-<section id="glossary" class="band alt">
+<section data-view="glossary" id="glossary" class="band alt">
 <div class="wrap">
-<h2>Glossary</h2>
+<h2>Glossary</h2><p>Open a refresher for a worked example and a recall question.</p><div class="fundList"><button class="tip" type="button" data-fund="gate" aria-haspopup="dialog">SCR triggering</button><button class="tip" type="button" data-fund="angle" aria-haspopup="dialog">Firing angle</button><button class="tip" type="button" data-fund="energy" aria-haspopup="dialog">Inductor current</button><button class="tip" type="button" data-fund="peak" aria-haspopup="dialog">Peak and RMS</button><button class="tip" type="button" data-fund="period" aria-haspopup="dialog">Averaging interval</button><button class="tip" type="button" data-fund="integrate" aria-haspopup="dialog">Integrating sine</button><button class="tip" type="button" data-fund="shift" aria-haspopup="dialog">Cosine identity</button><button class="tip" type="button" data-fund="rms" aria-haspopup="dialog">RMS and sin²</button><button class="tip" type="button" data-fund="balance" aria-haspopup="dialog">Inductor voltage</button><button class="tip" type="button" data-fund="phase" aria-haspopup="dialog">R–L impedance</button><button class="tip" type="button" data-fund="natural" aria-haspopup="dialog">Natural response</button><button class="tip" type="button" data-fund="beta" aria-haspopup="dialog">Extinction angle</button><button class="tip" type="button" data-fund="inv" aria-haspopup="dialog">Power direction</button><button class="tip" type="button" data-fund="pf" aria-haspopup="dialog">True power factor</button><button class="tip" type="button" data-fund="duty" aria-haspopup="dialog">SCR duty cycle</button></div><h3>Symbols and terms</h3>
 <dl class="gl">
 <dt>Circuit turn-off time (ωt<sub>c</sub>)</dt><dd>How long the circuit reverse-biases an SCR after it turns off: π − α in continuous conduction, π for an R load.</dd>
 <dt>Conduction angle (γ)</dt><dd>How long, as an angle, each SCR carries current in one cycle: π (180°) in continuous conduction, β − α in discontinuous.</dd>
@@ -736,11 +922,96 @@ button.pri{background:#d63220;border-color:#d63220;color:white}
 </div>
 </section>
 
+<nav class="pageEnds" aria-label="Lesson navigation">
+ <a id="previous" href="/courses">← Library</a><button id="mark" type="button" aria-pressed="false">Mark complete</button><a id="next" href="#ideas">Theory →</a>
+</nav>
+</main></div>
+<dialog id="refresher" aria-labelledby="refTitle">
+ <div class="dialogTop"><span class="kicker">Fundamentals</span><button type="button" class="closeRef" aria-label="Close fundamentals" autofocus>×</button></div>
+ <div id="refBody"></div>
+ <button type="button" class="closeRef pri">Back to lesson</button>
+</dialog>
+<div id="referenceSource" hidden>
+ <article id="fund-gate">
+  <h2>What keeps a thyristor on?</h2><p>A forward-biased SCR can turn on when its gate receives a pulse. Once its anode current exceeds the latching current, removing the gate signal leaves it conducting. To turn off, current must fall below the holding current and the device must recover.</p>
+  <div class="sample"><h3>Example</h3><p>In a resistive bridge the current reaches zero at \(\pi\). With continuous current the next pair takes over at \(\pi+\alpha\).</p></div>
+  <details class="recall"><summary>Can removing the gate pulse stop a latched SCR?</summary><p>No. The main current must fall sufficiently and the SCR must recover.</p></details>
+ </article>
+ <article id="fund-angle">
+  <h2>What does α measure?</h2><p>Write \(\theta=\omega t\), where \(\omega=2\pi f\). Measure α from the start of each supply half-cycle. The second pair receives its pulse half a cycle after the first.</p>
+  <div class="sample"><h3>Example</h3><p>At 50 Hz the period is 20 ms. A delay of 60° is \(20\times60/360=3.33\) ms. The next pair fires at 240°.</p></div>
+  <details class="recall"><summary>If α is 30°, when does the other pair fire?</summary><p>At 180° + 30° = 210°.</p></details>
+ </article>
+ <article id="fund-energy">
+  <h2>How can voltage reverse while current stays positive?</h2><p>For an ideal inductor, \(v_L=L\,di/dt\). Voltage sets the slope of current. A finite voltage cannot produce an instantaneous jump in current.</p>
+  <div class="sample"><h3>Example</h3><p>With \(L=0.1\) H and \(v_L=-10\) V, current falls at 100 A/s. In 1 ms it falls from 2 A to 1.9 A. It is still positive.</p></div>
+  <details class="recall"><summary>What happens to stored energy as this positive current falls?</summary><p>It decreases because \(W_L=Li^2/2\).</p></details>
+ </article>
+ <article id="fund-peak">
+  <h2>Why multiply the supply rating by √2?</h2><p>The supply rating \(V_s\) is the RMS value. The sine in the integral uses its peak \(V_m\). Since the average of \(\sin^2\theta\) over a cycle is 1/2, \(V_s=V_m/\sqrt{2}\).</p>
+  <div class="sample"><h3>Example</h3><p>A 230 V sinusoidal supply has \(V_m=\sqrt{2}\times230=325.27\) V. Use 325.27 in the integral or 230 in the shortcut with 0.9003.</p></div>
+  <details class="recall"><summary>What is the peak for 100 V RMS?</summary><p>141.42 V. The √2 conversion here assumes a sine wave.</p></details>
+ </article>
+ <article id="fund-period">
+  <h2>Why divide by π instead of 2π?</h2><p>The average equals signed area divided by the full repeat interval. The bridge produces two identical output pulses in one \(2\pi\) supply cycle. For a symmetric steady state, \(v_o(\theta+\pi)=v_o(\theta)\).</p>
+  <div class="sample"><h3>Example</h3><p>At α = 60° with R, conduction lasts 120° and the zero interval lasts 60°. Use all 180° in the denominator. The zero interval contributes no area.</p></div>
+  <details class="recall"><summary>Could you integrate over 2π?</summary><p>Yes. Include both pulses and divide by \(2\pi\). The area and interval both double.</p></details>
+ </article>
+ <article id="fund-integrate">
+  <h2>Where did the minus sign come from?</h2><p>Because \(d(\cos\theta)/d\theta=-\sin\theta\), an antiderivative of \(\sin\theta\) is \(-\cos\theta\). Evaluate the upper value minus the lower value.</p>
+  <div class="sample"><h3>Example</h3><p>\(\displaystyle\int_{\pi/3}^{\pi}\sin\theta\,d\theta\) gives \(-\cos\pi+\cos(\pi/3)=1+0.5=1.5\).</p></div>
+  <details class="recall"><summary>What is the integral from 0 to π/2?</summary><p>\(-\cos(\pi/2)+\cos0=1\).</p></details>
+ </article>
+ <article id="fund-shift">
+  <h2>Why is cos(π + α) negative cos α?</h2><p>Adding π rotates a point on the unit circle through half a turn. Its horizontal coordinate changes sign. Equivalently, \(\cos(\pi+\alpha)=\cos\pi\cos\alpha-\sin\pi\sin\alpha=-\cos\alpha\).</p>
+  <div class="sample"><h3>Example</h3><p>At 60°, \(\cos240^\circ=-0.5\). The integral gives \(-(-0.5)+0.5=1\).</p></div>
+  <details class="recall"><summary>How does sin(2π + 2α) simplify?</summary><p>A full turn brings the point back, so \(\sin(2\pi+2\alpha)=\sin2\alpha\).</p></details>
+ </article>
+ <article id="fund-rms">
+  <h2>Why square before averaging?</h2><p>Heating in a resistor depends on \(v^2/R\). RMS is the DC voltage producing equal heating. Square the waveform, take its mean and then take the square root.</p>
+  <div class="sample"><h3>Example</h3><p>Use \(\sin^2\theta=(1-\cos2\theta)/2\). Its integral is \(\theta/2-\sin(2\theta)/4\). In continuous conduction \(v_o=\pm v_s\), so their squares match.</p></div>
+  <details class="recall"><summary>Can a sine have zero mean and nonzero RMS?</summary><p>Yes. Positive and negative areas cancel in the mean. Both contribute to heating.</p></details>
+ </article>
+ <article id="fund-balance">
+  <h2>Why does L disappear from the average equation?</h2><p>Over one period \(T\), the inductor voltage averages to \(L[i(T)-i(0)]/T\). In periodic steady state the initial and final currents are equal. The instantaneous voltage can still be large.</p>
+  <div class="sample"><h3>Example</h3><p>If \(V_o=100\) V, \(E=80\) V and \(R=4\,\Omega\), then \(I_o=(100-80)/4=5\) A.</p></div>
+  <details class="recall"><summary>Does this mean the inductor has no effect?</summary><p>No. It affects ripple and whether the current stays continuous.</p></details>
+ </article>
+ <article id="fund-phase">
+  <h2>How do we obtain the load angle φ?</h2><p>For a sinusoidal source, \(Z=R+j\omega L\). Resistance is the horizontal component and inductive reactance is vertical. Thus \(\tan\phi=\omega L/R\). The sinusoidal current lags by φ.</p>
+  <div class="sample"><h3>Example</h3><p>For 50 Hz, 100 mH and 10 Ω, \(X_L=2\pi(50)(0.1)=31.42\,\Omega\). Thus \(\phi=\tan^{-1}(3.142)=72.34^\circ\).</p></div>
+  <details class="recall"><summary>What is φ if resistance equals reactance?</summary><p>45°. The firing delay α is set by the controller. The angle φ depends on R, L and f.</p></details>
+ </article>
+ <article id="fund-natural">
+  <h2>Why add an exponential to the phasor solution?</h2><p>The sinusoidal particular solution need not have the correct current at switching. The homogeneous equation \(L\,di/dt+Ri=0\) gives \(i_n=Ce^{-t/\tau}\), with \(\tau=L/R\). Choose C to enforce continuity of inductor current.</p>
+  <div class="sample"><h3>Example</h3><p>If a discontinuous pulse starts at \(t_0\) with zero current but \(i_f(t_0)=2\) A, add \(-2e^{-(t-t_0)/\tau}\) A. The sum starts at zero.</p></div>
+  <details class="recall"><summary>When does the natural term vanish?</summary><p>When the forced solution already matches the initial current. At the R–L boundary, α = φ and the forced current starts at zero.</p></details>
+ </article>
+ <article id="fund-beta">
+  <h2>Why can β be greater than π?</h2><p>β is the angle where the conducting current first returns to zero after a positive pulse. For a passive R–L load the inductor can maintain current past the supply zero crossing. If the next firing occurs first, the current transfers to the incoming pair.</p>
+  <div class="sample"><h3>Example</h3><p>For a discontinuous R–L pulse with α = 110° and β = 230°, the conduction angle is 120°. The next firing is at 290°, so the gap is 60°.</p></div>
+  <details class="recall"><summary>What value of β applies to a purely resistive pulse?</summary><p>β = π, because the current is proportional to the voltage while the pair conducts.</p></details>
+ </article>
+ <article id="fund-inv">
+  <h2>When can the bridge return power?</h2><p>With positive continuous current and an ideal supply, the sign of \(V_oI_o\) for ripple-free current gives the average power direction. Beyond 90°, \(\cos\alpha\) is negative. A DC source must sustain current and supply energy for inversion.</p>
+  <div class="sample"><h3>Example</h3><p>For \(V_o=-50\) V and \(I_o=4\) A, \(P=-200\) W. The DC side delivers 200 W to the ideal AC side.</p></div>
+  <details class="recall"><summary>Is α above 90° enough with a passive R–L load?</summary><p>No. An inductor cannot supply net energy indefinitely. Check the source polarity, current continuity and commutation margin.</p></details>
+ </article>
+ <article id="fund-pf">
+  <h2>Why is PF different from cos α?</h2><p>With a sinusoidal supply only the fundamental current transfers average power. The full RMS current still counts in apparent power. Thus \(\mathrm{PF}=(I_{s1}/I_s)\cos\phi_1\) with the signed power convention.</p>
+  <div class="sample"><h3>Example</h3><p>For a square supply current, \(I_{s1}/I_s=2\sqrt{2}/\pi\). With α = 60°, the signed PF is \(0.9003\times0.5=0.4502\).</p></div>
+  <details class="recall"><summary>What is the PF at α = 0 in the ripple-free model?</summary><p>About 0.9003. The fundamental is in phase, but harmonic current still increases the RMS current.</p></details>
+ </article>
+ <article id="fund-duty">
+  <h2>Why do average and RMS SCR currents differ?</h2><p>An individual SCR carries the constant load current for π and zero for π. The duty ratio is \(D=1/2\). Averaging gives \(DI_o\). Averaging the square and taking its root gives \(\sqrt D I_o\).</p>
+  <div class="sample"><h3>Example</h3><p>For a ripple-free 10 A load, one SCR carries 5 A average and \(10/\sqrt2=7.07\) A RMS.</p></div>
+  <details class="recall"><summary>Which value is relevant for resistive heating?</summary><p>The RMS current. Heating is proportional to the average of the square of current.</p></details>
+ </article></div>
 <footer class="band foot">
 <div class="wrap">
 <p><b>Firing Angle · Lesson 2.1.</b> Next in Unit 2, in the same format: the single-phase semiconverter, the three-phase full converter, the effect of source inductance and the dual converter.</p>
 <p>Designed by Dr M V Srikanth, EEE, VWU.</p>
-<nav aria-label="Footer"><a href="/">Course home</a><a href="/#lessons">All lessons</a><a href="#sim">Back to the simulator</a></nav>
+<nav aria-label="Footer"><a href="/">Course home</a><a href="/courses">Course library</a><a href="#sim">Back to the simulator</a></nav>
 </div>
 </footer>
 
@@ -925,6 +1196,7 @@ function paint(){
 }
 
 function loop(ts){
+ if($('sim').hidden){last=ts;requestAnimationFrame(loop);return}
  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
  if(playing&&!drag)th=(th+spd*dt)%720;
  if(!RM.matches&&S){const t=((th%720)+720)%720,i=S.io[Math.floor(t*4)%S.N];dash-=dt*(18+70*(S.Imax>0?i/S.Imax:0));
@@ -933,8 +1205,13 @@ function loop(ts){
 }
 
 function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play';$('play').setAttribute('aria-pressed',String(v))}
-function update(){S=simulate(P);syncUI();figs();drawWave(true);drawChar(true);table();save()}
-function applyP(o,scroll){Object.assign(P,o);if(o.th!=null){th=o.th;setPlay(false)}update();if(scroll)$('sim').scrollIntoView({behavior:RM.matches?'auto':'smooth'})}
+function update(){
+ try {
+  const {a,load,Vs,f,R,L,E}=P;
+  localStorage.setItem('firing-angle:l2.1:settings',JSON.stringify({a,load,Vs,f,R,L,E}));
+ } catch {}
+ S=simulate(P);syncUI();figs();drawWave(true);drawChar(true);table();save()}
+function applyP(o,scroll){Object.assign(P,o);if(o.th!=null){th=o.th;setPlay(false)}update();if(scroll)location.hash='sim'}
 
 const stepTh=k=>[P.a/2,P.a+12,180+P.a/2,180+P.a+12][k];
 function showStep(k){stepOn=k;th=stepTh(k);setPlay(false)}
@@ -1125,6 +1402,15 @@ function save(){if(hot)return;try{localStorage.setItem(LS,JSON.stringify({res:QZ
 const stored=()=>{try{const q=JSON.parse(localStorage.getItem(LS)||'null');return q&&typeof q.seed==='number'?{QZ:q}:{}}catch(e){return{}}};
 hot?.snapshot?.(()=>({P:{...P},th,QZ}));
 function start(d){
+ try {
+  const p=JSON.parse(localStorage.getItem('firing-angle:l2.1:settings'));
+  if(p && ['R','RL','RLE','LL'].includes(p.load) && [50,60].includes(p.f)){
+   P.load=p.load; P.f=p.f;
+   for(const k of ['a','Vs','R','L','E']){
+    if(Number.isFinite(p[k]) && p[k]>=+$(k).min && p[k]<=+$(k).max)P[k]=p[k];
+   }
+  }
+ }catch{}
  if(d&&d.P)Object.assign(P,d.P);
  if(d&&typeof d.th==='number')th=d.th;
  if(d&&d.QZ)Object.assign(QZ,d.QZ);
@@ -1135,6 +1421,7 @@ function start(d){
 hot?.ready?hot.ready(start):start(hot?.data??stored());
 }
 </script>
+<script src="/assets/lesson.js"></script>
 <script src="/assets/theme.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
