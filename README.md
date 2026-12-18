@@ -30,7 +30,7 @@ It is a static site with no build step. Lessons load KaTeX and the Figtree font 
 ## Adding a lesson
 
 1. Create `lessons/<lesson-slug>/index.html`. Copy the site bar and footer links from `lessons/single-phase-full-converter/index.html`.
-2. In `index.html`, change that lesson's card in the course map from `lesson soon` to `lesson live`, link its title to `/lessons/<lesson-slug>`, and update the "lessons open" count and bar.
+2. In `index.html`, move the new lesson out of the upcoming list and add a link to `/lessons/<lesson-slug>` in the corresponding unit. Update the available count, total and unit summary as needed.
 3. Commit and push. Vercel redeploys the site automatically.
 
 ## Run locally

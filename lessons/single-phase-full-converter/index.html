@@ -248,6 +248,76 @@ html{scroll-padding-top:72px}
 .theme button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 @media (hover:hover) and (pointer:fine){.theme button:hover{color:var(--ink)}}
 @media (max-width:1180px){.theme span{display:none}.theme button{padding:6px 8px}}
+/* Lesson navigation and simulator */
+:root{--ink:light-dark(#121b2e,#f4f6fb);--mute:light-dark(#4b586c,#b7c2d4);--panel:light-dark(#f6f8fb,#151b26);--line:light-dark(#dfe4eb,#343d4d);--accent:light-dark(#cb301d,#ff846e)}
+.sitebar{background:var(--bg)}
+.sitebar .in{max-width:1200px;width:90%;height:68px;padding:0}
+.sitebar .brand{font-size:22px;letter-spacing:-.04em}
+.sitebar .brand svg{width:33px;height:33px}
+.sitebar .theme{border-radius:10px}
+.theme button{padding:6px 8px;border-radius:7px}
+.theme button span{display:none}
+.theme button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #14203f24}
+.wrap{max-width:1200px}
+header.band{padding-block:38px 0}
+.hd{align-items:center;gap:10px 54px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,3.6vw,46px);margin-block:14px;max-width:24ch}
+h2{font-size:clamp(26px,2.8vw,36px);max-width:42ch;margin-bottom:18px}
+.crumb{font-weight:700;font-size:14px;color:var(--accent)}
+.crumb a{border:none}
+.credit,.hd .lead{margin-bottom:0;color:var(--mute)}
+.credit{font-size:15px;font-weight:500}
+.metro{margin-top:30px;padding-bottom:0;gap:24px;border-top:1px solid var(--line)}
+.metro a{color:var(--mute);flex:1 0 auto;white-space:nowrap;padding:16px 0 13px;border-bottom:3px solid transparent}
+.metro a:before,.metro a:after{display:none}
+.metro a:hover,.metro a:focus-visible,.metro a:first-child{color:var(--accent);border-color:currentColor}
+.metro a:focus-visible{outline-offset:-3px}
+.alt{border-block:1px solid var(--line)}
+#sim{padding-top:24px}
+.ctl{align-items:center;background:var(--bg);padding:12px 20px;border:1px solid var(--line);border-radius:14px;grid-template-columns:minmax(0,1fr) auto}
+.alpha output{font:700 24px ui-monospace,monospace;color:var(--accent)}
+.seg{gap:4px}
+.seg label{font-size:14px;min-height:40px;padding:0 12px;border-radius:8px}
+.card,.exc,.walk .txt{border:1px solid var(--line);box-shadow:0 4px 10px -6px #14203f1c}
+.sim .card{padding:16px}
+.card-title{margin:0 0 10px;padding:0 0 12px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;letter-spacing:-.015em;display:flex;gap:9px;align-items:center}
+.card-title svg{width:20px;height:20px;color:var(--accent)}
+.walk{margin-top:32px}
+.walk h3,.ideas h3{font-size:22px}
+.walk .txt{padding:18px}
+button:not(.pri):not([data-theme-set]){border-color:var(--line)}
+button.pri{background:#d63220;border-color:#d63220;color:white}
+.res{background:light-dark(#fff4da,#342e23);color:var(--ink);border-left:4px solid var(--amber);border-radius:6px}
+.st li{padding-block:14px}
+.big3{border-color:var(--line);border-width:1px}
+.q{max-width:860px;padding-block:26px}
+.qn{color:var(--accent)}
+.opts label:has(input:checked):not(.ok,.no){background:var(--blueT);border-color:var(--blue)}
+.foot nav a{color:inherit}
+@media(max-width:960px){
+ .ctl{grid-template-columns:1fr}
+ .metro{margin-top:22px}
+ header.band{padding-top:26px}
+}
+@media(max-width:640px){
+ .sitebar .in{height:62px;gap:6px}
+ .sitebar .brand{font-size:18px;gap:6px}
+ .sitebar .brand svg{width:28px;height:28px}
+ .sitebar nav a{padding:6px 3px;font-size:14px}
+ .theme button{padding:6px}
+ .hd .lead{font-size:15px}
+ .ctl{padding:12px;gap:12px}
+ .seg label{font-size:13px;padding-inline:7px}
+ .alpha{gap:8px}
+ .alpha b{font-size:15px}
+ .alpha output{font-size:20px}
+ .sim .card{padding:10px}
+ .sim .card-title{font-size:16px;padding:4px 2px 10px}
+}
+@media(min-width:380px){.sitebar .brand .bt{display:inline}}
+@media(max-width:370px){.seg{display:grid;grid-template-columns:auto auto auto}.seg label{justify-content:center}.seg label:last-child{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -266,10 +336,10 @@ html{scroll-padding-top:72px}
 <header class="band">
 <div class="wrap">
 <div class="hd">
-<div><p class="crumb"><a href="/">Power electronics</a> · <a href="/#lessons">Unit 2: Phase-controlled rectifiers</a> · Lesson 2.1</p>
+<div><p class="crumb"><a href="/">Power electronics</a> · <a href="/#lessons">Phase-controlled rectifiers</a> · Lesson 2.1</p>
 <h1>Single-phase fully controlled bridge rectifier</h1>
 <p class="credit">Designed by Dr M V Srikanth, EEE, VWU</p></div>
-<p class="lead">Four SCRs take turns in pairs: T1 and T2 in the positive half-cycle, T3 and T4 in the negative. Firing them late, by the angle α, lowers the average DC voltage, and with an inductive load and a DC source on the DC side (a battery, or a motor's back EMF) it can even send power back to the supply. Move α below and watch the circuit, the waveforms and the formulas change together. Red marks T1, T2 and their current, blue marks T3, T4, and amber marks gate pulses and energy flowing back to the supply.</p>
+<p class="lead">Change the firing angle α to see how the two SCR pairs control the average output voltage. Switch loads to explore continuous conduction and see when a DC source can send power back to the AC supply.</p>
 </div>
 <nav class="metro" aria-label="Lesson sections">
 <a href="#sim">Simulator</a><a href="#ideas">Key ideas</a><a href="#intervals">Intervals</a><a href="#derive">Derivations</a><a href="#cond">Continuity</a><a href="#supply">Supply side</a><a href="#ratings">SCR ratings</a><a href="#compare">Compare</a><a href="#examples">Numericals</a><a href="#test">Practice test</a><a href="#glossary">Glossary</a>
@@ -292,6 +362,7 @@ html{scroll-padding-top:72px}
 <div class="sim">
  <div>
   <div class="card">
+<h2 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v5M12 16v6M6 7h12l-6 9zM6 16h12M14 15l5 5"/></svg>Bridge circuit</h2>
 <svg id="cir" class="cir" viewBox="0 0 620 372" role="img" aria-label="Circuit: the ac supply sits between two legs. Left leg: T1 above, T4 below. Right leg: T3 above, T2 below. The load R, L and E connects the top rail to the bottom rail. Coloured paths show which pair conducts.">
 <g id="gA" class="gl a"><path d="M192 200H110V50H490V350H330V200H192"/></g>
 <g id="gB" class="gl b"><path d="M248 200H330V50H490V350H110V200H248"/></g>
@@ -342,6 +413,7 @@ html{scroll-padding-top:72px}
  </div>
  <div>
   <div class="card">
+   <h2 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12h5l3-9 5 18 3-9h6"/></svg>Live waveforms</h2>
    <svg id="wave" class="wv" tabindex="0" role="img" aria-label="Waveforms over two supply cycles: supply and output voltage, load current, supply current and the voltage across T1. Drag or use the arrow keys to move the time cursor."></svg>
   </div>
   <p class="hint">Drag across the graphs, or focus them and use ← →, to move through the cycle. The top strip shows which pair conducts; dashed amber lines are the gate pulses.</p>

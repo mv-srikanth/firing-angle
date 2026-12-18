@@ -1,98 +1,121 @@
-// Hero oscilloscope: output voltage of a single-phase full converter with a
-// large inductive load (continuous current), redrawn as the firing angle moves.
+// Course navigation. All lesson lists remain in the HTML without JavaScript.
 (() => {
-  const svg = document.getElementById('heroWave');
-  if (!svg) return;
-  const $ = (id) => document.getElementById(id);
-  const W = 560, H = 230, L = 34, R = 10, MID = 112, A = 86;
-  const X = (t) => L + (t / 720) * (W - L - R);
-  const Y = (v) => MID - v * A;
-  const D = Math.PI / 180;
-  const slider = $('heroA'), out = $('heroVal'), mode = $('heroMode'), play = $('heroPlay');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let alpha = 60, playing = !reduce.matches, t0 = null, raf = 0;
+  const units = [...document.querySelectorAll('.unit-list button')];
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('nav');
+  function select(unit) {
+    for (const button of units) {
+      button.setAttribute('aria-pressed', String(button === unit));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== unit;
+    }
+  }
+  units.forEach(button => button.addEventListener('click', () => select(button)));
+  select(units.find(button => button.getAttribute('aria-pressed') === 'true'));
+  document.querySelector('.course').classList.add('enhanced');
 
-  // static parts: axes, supply sine, tick labels
-  const sup = [];
-  for (let t = 0; t <= 720; t += 4) sup.push(`${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(Math.sin(t * D)).toFixed(1)}`);
+  function toggle(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin', e => {
+    if (!menu.contains(e.target) && !nav.contains(e.target)) toggle(false);
+  });
+  const links = [...nav.querySelectorAll('a')];
+  function highlight() {
+    const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < 135).pop();
+    const bottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    for (const a of links) {
+      if (a === (bottom ? links.at(-1) : active)) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+})();
+
+// Ideal single-phase bridge with continuous current. Angles are in degrees.
+(() => {
+  const $ = id => document.getElementById(id);
+  const svg = $('heroWave'), slider = $('heroA'), play = $('heroPlay');
+  const rad = Math.PI / 180;
+  const x = deg => +(48 + deg * 494 / 720).toFixed(2);
+  const y = value => +(96 - value * 79).toFixed(2);
+  const path = (a, b, sign) => {
+    const point = t => x(t) + ',' + y(sign * Math.sin(t * rad));
+    let line = 'M' + point(a);
+    for (let t = a + 3; t < b; t += 3) line += 'L' + point(t);
+    return line + 'L' + point(b);
+  };
+
   svg.innerHTML = `
-    <line class="ax" x1="${L}" x2="${W - R}" y1="${MID}" y2="${MID}"/>
-    <path class="sup" d="${sup.join('')}"/>
-    <g id="hwNeg"></g><g id="hwGate"></g>
-    <path class="p1" id="hwP1"/><path class="p2" id="hwP2"/>
-    <line class="avg" id="hwAvg" x1="${L}" x2="${W - R}"/>
-    <text x="${L - 6}" y="${Y(1) + 5}" text-anchor="end">+V<tspan dy="3" font-size="10">m</tspan></text>
-    <text x="${L - 6}" y="${MID + 5}" text-anchor="end">0</text>
-    <text x="${L - 6}" y="${Y(-1) + 5}" text-anchor="end">−V<tspan dy="3" font-size="10">m</tspan></text>
-    ${[180, 360, 540, 720].map((t) => `<text x="${X(t)}" y="${H - 4}" text-anchor="middle">${t}°</text>`).join('')}`;
+    <defs>
+      <pattern id="grid" x="48" y="17" width="30.875" height="19.75" patternUnits="userSpaceOnUse">
+        <path d="M30.875 0H0V19.75" fill="none" stroke="#304058" stroke-width="1.1"/>
+      </pattern>
+    </defs>
+    <rect x="48" y="17" width="494" height="158" fill="url(#grid)" stroke="#34435b"/>
+    <path d="M48 96H542" stroke="#6c7c94"/>
+    <path d="${path(0,720,1)}" fill="none" stroke="#8a9bb4" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <g text-anchor="end">
+      <text x="38" y="22">+Vₘ</text><text x="38" y="101">0</text><text x="38" y="180">−Vₘ</text>
+    </g>
+    ${[0,180,360,540,720].map(t => `
+      <path d="M${x(t)} 17V175" stroke="#394961"/>
+      <text x="${x(t)}" y="205" text-anchor="middle">${t}°</text>`).join('')}
+    <g id="traces"></g>
+    <path id="mean" stroke="#f7cd76" stroke-width="1.6" stroke-dasharray="7 5"/>`;
 
-  function draw(a) {
-    // which pair conducts at angle t: T1,T2 from a to a+180, then T3,T4
-    const p1 = [], p2 = [], neg = [];
-    let cur = null, seg = [], negRun = null;
-    const flush = () => { if (seg.length) (cur === 1 ? p1 : p2).push('M' + seg.join('L')); seg = []; };
-    // samples every 2°, plus the exact gate angles so each jump lands on its pulse
-    const ts = [];
-    for (let i = 0; i <= 720; i += 2) ts.push(i);
-    for (let k = 0; k < 4; k++) { const g = a + 180 * k; if (g > 0 && g < 720) ts.push(g); }
-    ts.sort((x, y) => x - y);
-    for (const t of ts) {
-      const ph = (((t - a) % 360) + 360 + 1e-9) % 360;
-      const pair = ph < 180 ? 1 : 2;
-      const v = pair === 1 ? Math.sin(t * D) : -Math.sin(t * D);
-      if (pair !== cur) {
-        if (cur !== null) {
-          // close the segment with a vertical jump at the gate pulse
-          seg.push(`${X(t).toFixed(1)} ${Y(pair === 1 ? -Math.sin(t * D) : Math.sin(t * D)).toFixed(1)}`);
-        }
-        flush(); cur = pair;
-      }
-      seg.push(`${X(t).toFixed(1)} ${Y(v).toFixed(1)}`);
-      if (v < 0) { (negRun ??= [`${X(t).toFixed(1)} ${MID}`]).push(`${X(t).toFixed(1)} ${Y(v).toFixed(1)}`); }
-      else if (negRun) { negRun.push(`${X(t).toFixed(1)} ${MID}`); neg.push('M' + negRun.join('L') + 'Z'); negRun = null; }
+  function draw() {
+    const angle = Number(slider.value);
+    const average = 2 / Math.PI * Math.cos(angle * rad);
+    let traces = '';
+    // Include the tail of the preceding half-cycle, then four firing instants.
+    for (let k = -1; k < 4; k++) {
+      const start = Math.max(0, angle + 180 * k);
+      const end = Math.min(720, angle + 180 * (k + 1));
+      if (end <= start) continue;
+      const sign = k % 2 === 0 ? 1 : -1;
+      const color = sign === 1 ? '#ff7259' : '#52c7ff';
+      const line = path(start, end, sign);
+      const jump = start ? 'M' + x(start) + ',' + y(-Math.sin(angle * rad)) + 'V' + y(Math.sin(angle * rad)) : '';
+      traces += `
+        <path d="${line}V96H${x(start)}Z" fill="${color}" opacity=".13"/>
+        <path d="${jump}${line}" stroke="${color}" fill="none" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (start) traces += `<circle cx="${x(start)}" cy="${y(Math.sin(angle*rad))}" r="4.1" fill="${color}" stroke="#101b2e" stroke-width="1.5"/>`;
     }
-    flush();
-    if (negRun) { negRun.push(`${X(720).toFixed(1)} ${MID}`); neg.push('M' + negRun.join('L') + 'Z'); }
-    $('hwP1').setAttribute('d', p1.join(''));
-    $('hwP2').setAttribute('d', p2.join(''));
-    $('hwNeg').innerHTML = neg.map((d) => `<path class="neg" d="${d}"/>`).join('');
-    const gates = [];
-    for (let k = 0; k < 4; k++) { const t = a + 180 * k; if (t <= 720) gates.push(`<line class="gate" x1="${X(t)}" x2="${X(t)}" y1="${Y(1.12)}" y2="${Y(-1.12)}"/>`); }
-    $('hwGate').innerHTML = gates.join('');
-    const vo = (2 / Math.PI) * Math.cos(a * D);
-    const avg = $('hwAvg'); avg.setAttribute('y1', Y(vo)); avg.setAttribute('y2', Y(vo));
-    out.innerHTML = `${vo < 0 ? "−" : ""}${Math.abs(vo).toFixed(3)} V<sub>m</sub>`;
-    const inv = a > 90;
-    mode.textContent = a === 90 ? 'Vo = 0' : inv ? 'Inverter: power to the supply' : 'Rectifier: power to the load';
-    mode.classList.toggle('inv', inv);
-    slider.value = Math.round(a);
-    $('heroAlpha').textContent = Math.round(a) + '°';
+    $('traces').innerHTML = traces;
+    $('mean').setAttribute('d', 'M48 ' + y(average) + 'H542');
+    $('heroVal').innerHTML = average.toFixed(3).replace('-', '−') + ' V<sub>m</sub>';
+    $('heroMode').textContent = angle === 90 ? 'Zero mean' : angle > 90 ? 'Inverter' : 'Rectifier';
+    $('heroMode').classList.toggle('inv', angle > 90);
+    $('heroAlpha').value = angle + '°';
+    slider.style.setProperty('--fill', angle / 1.8 + '%');
+    slider.setAttribute('aria-valuetext', angle + ' degrees');
   }
-
-  function loop(ts) {
-    if (!playing) return;
-    t0 ??= ts;
-    // sweep α between 10° and 150° over 14 s
-    alpha = 80 - 70 * Math.cos(((ts - t0) / 14000) * 2 * Math.PI);
-    draw(alpha);
-    raf = requestAnimationFrame(loop);
+  let timer, direction = 1;
+  function setPlaying(playing) {
+    clearInterval(timer);
+    play.setAttribute('aria-pressed', String(playing));
+    play.title = playing ? 'Pause animation' : 'Animate firing angle';
+    play.setAttribute('aria-label', play.title);
+    if (playing) timer = setInterval(() => {
+      if (+slider.value >= 180) direction = -1;
+      if (+slider.value <= 0) direction = 1;
+      slider.value = +slider.value + direction;
+      draw();
+    }, 50);
   }
-  function setPlaying(v) {
-    playing = v;
-    play.textContent = v ? 'Pause' : 'Play';
-    play.setAttribute('aria-pressed', String(v));
-    cancelAnimationFrame(raf);
-    if (v) {
-      // resume from the current α: find the phase of the sweep that gives it
-      const c = Math.min(1, Math.max(-1, (80 - alpha) / 70));
-      t0 = performance.now() - (Math.acos(c) / (2 * Math.PI)) * 14000;
-      raf = requestAnimationFrame(loop);
-    }
-  }
-  slider.addEventListener('input', () => { setPlaying(false); alpha = +slider.value; draw(alpha); });
-  play.addEventListener('click', () => setPlaying(!playing));
-  // pause when the card is off screen, to save battery
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && playing) { cancelAnimationFrame(raf); raf = 0; } else if (e.isIntersecting && playing && !raf) setPlaying(true); }).observe(svg);
-  draw(alpha);
-  setPlaying(playing);
+  slider.addEventListener('input', () => { setPlaying(false); draw(); });
+  play.addEventListener('click', () => setPlaying(play.getAttribute('aria-pressed') !== 'true'));
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) setPlaying(false); }).observe(svg);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setPlaying(false); });
+  draw();
 })();
