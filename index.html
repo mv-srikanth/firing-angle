@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firing Angle · Interactive power electronics</title>
+<meta name="description" content="Interactive power electronics lessons for EEE students and GATE, ESE and APPSC aspirants: animated circuits, live waveforms, step-by-step derivations, worked numericals and a practice test with a personal study plan.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Firing Angle">
+<meta property="og:title" content="Firing Angle · Interactive power electronics">
+<meta property="og:description" content="Watch the converter work, then derive it. Animated circuits, live waveforms, derivations and exam practice.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="/" aria-label="Firing Angle home">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e6261f"/><path d="M32 7v14M32 43v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 21h26L32 41z" fill="#fff"/><path d="M19 43h26" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M37 41l10 10" stroke="#ffb400" stroke-width="4.5" stroke-linecap="round"/></svg>
+   Firing Angle
+  </a>
+  <nav aria-label="Site">
+   <a href="#lessons">Lessons</a>
+   <a href="#inside">Inside a lesson</a>
+   <a href="#study">How to study</a>
+   <a href="#about">About</a>
+  </nav>
+  <a class="btn pri" href="/lessons/single-phase-full-converter">Start learning</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow">Interactive power electronics</p>
+   <h1>Watch the converter work. Then derive it.</h1>
+   <p class="lead">Move the firing angle and see which thyristors conduct, where the current flows and how every waveform changes. Then follow the derivation one named step at a time, and test yourself with exam questions that tell you exactly what to fix.</p>
+   <div class="cta">
+    <a class="btn pri" href="/lessons/single-phase-full-converter">Start the first lesson <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+    <a class="btn" href="#lessons">See the course map</a>
+   </div>
+   <p class="who">For B.Tech EEE students, and for GATE EE, ESE and APPSC aspirants.</p>
+  </div>
+
+  <figure class="scope" style="margin:0">
+   <div class="hdr">
+    <div><b>Average output V<sub>o</sub></b><div class="val" id="heroVal">0.318 Vm</div></div>
+    <span class="mode" id="heroMode">Rectifier: power to the load</span>
+   </div>
+   <svg class="wv" id="heroWave" viewBox="0 0 560 230" role="img" aria-label="Output voltage of a single-phase full converter with a large inductive load, redrawn as the firing angle changes"></svg>
+   <div class="ctl">
+    <label for="heroA">α = <span id="heroAlpha">60°</span></label>
+    <input type="range" id="heroA" min="0" max="180" step="1" value="60" aria-label="Firing angle in degrees">
+    <button class="play" id="heroPlay" type="button" aria-pressed="true">Pause</button>
+   </div>
+   <figcaption class="legend">
+    <span><i style="background:var(--red)"></i>T1, T2 conduct</span>
+    <span><i style="background:var(--blue)"></i>T3, T4 conduct</span>
+    <span><i style="background:var(--amber)"></i>Energy back to the supply</span>
+    <span><i style="background:var(--ink);height:2px"></i><em>V<sub>o</sub> = 0.637 V<sub>m</sub> cos α</em></span>
+   </figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band alt" id="inside">
+ <div class="wrap">
+  <div class="sechd">
+   <p class="eyebrow">Inside a lesson</p>
+   <h2>Everything a topic needs, on one page</h2>
+   <p>Each lesson takes one converter from first idea to exam answer. The simulator, the derivations and the practice test all use the same circuit and the same numbers, so what you see, what you derive and what you are tested on always agree.</p>
+  </div>
+  <div class="feat">
+   <article class="fcard">
+    <div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M12 16v6M6 7h12l-6 9zM6 16h12M14 15l4 4"/></svg></div>
+    <h3>Animated circuit</h3>
+    <p>The conducting pair lights up and the current path flows in its colour, in step with the waveforms.</p>
+   </article>
+   <article class="fcard">
+    <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-8 5.5-8 8 0s5.5 8 8 0 2.5-4 4-4"/><path d="M2 21h20" opacity=".5"/></svg></div>
+    <h3>Live waveforms</h3>
+    <p>v<sub>s</sub>, v<sub>o</sub>, i<sub>o</sub>, i<sub>s</sub> and the SCR voltage over two cycles. Drag across them to move through time.</p>
+   </article>
+   <article class="fcard">
+    <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3c-2.5 0-3 2-3 4v10c0 2-.5 4-3 4"/><path d="M17 9h4M17 14h4"/></svg></div>
+    <h3>Derivations with every step named</h3>
+    <p>No skipped lines. Each step says which rule or identity it uses, and ends with a check on real numbers.</p>
+   </article>
+   <article class="fcard">
+    <div class="ic b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></div>
+    <h3>Worked numericals</h3>
+    <p>Solved step by step. Every answer opens in the simulator with one click, so you can see the number you just calculated.</p>
+   </article>
+   <article class="fcard">
+    <div class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg></div>
+    <h3>Previous-year questions</h3>
+    <p>Real UPSC ESE and APPSC questions with their official keys, and a note wherever a key quietly relies on an assumption.</p>
+   </article>
+   <article class="fcard">
+    <div class="ic a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+    <h3>Practice test with a study plan</h3>
+    <p>Fresh numbers on every attempt. Wrong answers are matched to the usual slips, and you get a plan of exactly what to revise.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lessons">
+ <div class="wrap">
+  <div class="sechd">
+   <p class="eyebrow">Course map</p>
+   <h2>Five units, one format</h2>
+   <p>Lessons open as they are built. Every lesson follows the same layout, so once you have worked through one you know your way around all of them.</p>
+   <div class="progress"><i><u style="width:6.25%"></u></i>1 of 16 lessons open</div>
+  </div>
+
+  <a class="feature" href="/lessons/single-phase-full-converter">
+   <div>
+    <span class="chip">Open now · Lesson 2.1</span>
+    <h3>Single-phase fully controlled bridge rectifier</h3>
+    <p>Four SCRs fired in pairs. See why an inductive load pulls V<sub>o</sub> down to 0.9 V<sub>s</sub> cos α, when the current turns discontinuous, and how the converter becomes an inverter past 90°.</p>
+    <span class="go">Start the lesson <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+   </div>
+   <dl>
+    <div><dt>Load types</dt><dd>4</dd></div>
+    <div><dt>Worked numericals</dt><dd>4</dd></div>
+    <div><dt>Practice questions</dt><dd>16</dd></div>
+    <div><dt>From past papers</dt><dd>6</dd></div>
+   </dl>
+  </a>
+
+  <div class="units">
+   <section class="unit" aria-labelledby="u1">
+    <div class="uh"><small>Unit 1</small><h3 id="u1">Power semiconductor devices</h3><p>How an SCR turns on, and how it is made to turn off.</p></div>
+    <ol class="lessons">
+     <li class="lesson soon"><span class="n">1.1</span><h4>SCR characteristics and triggering</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">1.2</span><h4>Commutation and protection</h4><span class="chip">Coming soon</span></li>
+    </ol>
+   </section>
+
+   <section class="unit" aria-labelledby="u2">
+    <div class="uh"><small>Unit 2</small><h3 id="u2">Phase-controlled rectifiers</h3><p>AC to adjustable DC by delaying the gate pulse.</p></div>
+    <ol class="lessons">
+     <li class="lesson live">
+      <span class="n">2.1</span>
+      <h4><a href="/lessons/single-phase-full-converter">Single-phase full converter</a></h4>
+      <p>Four SCRs with R, R-L, R-L-E and large-L loads, in rectifier and inverter mode.</p>
+      <span class="chip">Open now</span>
+      <span class="go" aria-hidden="true">Start lesson <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
+     </li>
+     <li class="lesson soon"><span class="n">2.2</span><h4>Single-phase semiconverter</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">2.3</span><h4>Three-phase full converter</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">2.4</span><h4>Effect of source inductance</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">2.5</span><h4>Dual converter</h4><span class="chip">Coming soon</span></li>
+    </ol>
+   </section>
+
+   <section class="unit" aria-labelledby="u3">
+    <div class="uh"><small>Unit 3</small><h3 id="u3">DC-DC converters</h3><p>Choppers that step a DC voltage down or up.</p></div>
+    <ol class="lessons">
+     <li class="lesson soon"><span class="n">3.1</span><h4>Step-down (buck) chopper</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">3.2</span><h4>Step-up (boost) chopper</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">3.3</span><h4>Buck-boost converter</h4><span class="chip">Coming soon</span></li>
+    </ol>
+   </section>
+
+   <section class="unit" aria-labelledby="u4">
+    <div class="uh"><small>Unit 4</small><h3 id="u4">Inverters</h3><p>DC to AC, and how PWM shapes the output.</p></div>
+    <ol class="lessons">
+     <li class="lesson soon"><span class="n">4.1</span><h4>Single-phase voltage source inverter</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">4.2</span><h4>PWM techniques</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">4.3</span><h4>Three-phase inverter</h4><span class="chip">Coming soon</span></li>
+    </ol>
+   </section>
+
+   <section class="unit" aria-labelledby="u5">
+    <div class="uh"><small>Unit 5</small><h3 id="u5">AC-AC converters</h3><p>Controlling AC directly, at the same or a new frequency.</p></div>
+    <ol class="lessons">
+     <li class="lesson soon"><span class="n">5.1</span><h4>AC voltage controller</h4><span class="chip">Coming soon</span></li>
+     <li class="lesson soon"><span class="n">5.2</span><h4>Cycloconverter</h4><span class="chip">Coming soon</span></li>
+    </ol>
+   </section>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="study">
+ <div class="wrap">
+  <div class="sechd">
+   <p class="eyebrow">How to study a lesson</p>
+   <h2>Four passes through one page</h2>
+   <p>About an hour per lesson. Each pass uses a different part of the page, in the order they appear.</p>
+  </div>
+  <ol class="steps">
+   <li><span class="dot">1</span><h3>Play</h3><p>Watch one full cycle in the simulator. Follow the colours: red for T1, T2 and blue for T3, T4.</p></li>
+   <li><span class="dot">2</span><h3>Pause</h3><p>Click each walk-through step and read what happens at that moment. Change α and the load, and predict before you look.</p></li>
+   <li><span class="dot">3</span><h3>Derive</h3><p>Work through the derivations on paper, then check your result against the simulator's numbers.</p></li>
+   <li><span class="dot">4</span><h3>Test</h3><p>Take the practice test, follow your study plan, then try a fresh set of numbers.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <p class="eyebrow">About</p>
+   <h2>Built for understanding, not memorising</h2>
+   <div class="txt" style="margin-top:22px">
+    <p>Power electronics is usually taught with a fixed waveform on a slide. Here the waveform is alive: change the firing angle or the load and the circuit, the waveforms and the formulas update together, so the reason behind each result is in front of you.</p>
+    <p><b>Designed by Dr M V Srikanth, EEE, VWU.</b></p>
+   </div>
+  </div>
+  <dl class="facts">
+   <div><dt>For</dt><dd>B.Tech EEE, GATE EE, UPSC ESE, APPSC</dd></div>
+   <div><dt>Assumptions</dt><dd>Ideal SCRs and supply, steady state, unless a lesson says otherwise</dd></div>
+   <div><dt>Your progress</dt><dd>Practice answers are saved in your own browser only</dd></div>
+   <div><dt>Works on</dt><dd>Phone, tablet and laptop, light or dark mode</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e6261f"/><path d="M32 7v14M32 43v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 21h26L32 41z" fill="#fff"/><path d="M19 43h26" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M37 41l10 10" stroke="#ffb400" stroke-width="4.5" stroke-linecap="round"/></svg>Firing Angle</a>
+  <nav aria-label="Footer">
+   <a href="#lessons">Lessons</a>
+   <a href="/lessons/single-phase-full-converter">Lesson 2.1</a>
+   <a href="https://github.com/mv-srikanth/firing-angle">Source on GitHub</a>
+  </nav>
+  <p>Designed by Dr M V Srikanth, EEE, VWU</p>
+ </div>
+</footer>
+
+<script src="/assets/hero.js" defer></script>
+</body>
+</html>

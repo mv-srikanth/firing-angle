@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-phase full converter · Firing Angle</title>
+<meta name="description" content="Interactive lesson on the single-phase fully controlled bridge rectifier: animated SCR conduction and current flow, live waveforms, step-by-step derivations, worked numericals, UPSC ESE and APPSC questions, and a practice test with a personal study plan.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Firing Angle">
+<meta property="og:title" content="Single-phase full converter · Firing Angle">
+<meta property="og:description" content="Move the firing angle and watch which SCRs conduct, then derive Vo step by step and test yourself.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#e8ecf2);--mute:light-dark(#566070,#9ba6b5);--line:light-dark(#e0e4ea,#29303b);--panel:light-dark(#f1f3f6,#161b23);--red:light-dark(#e6261f,#ff5d55);--blue:light-dark(#0a5cff,#5e97ff);--amber:#ffb400;--amk:light-dark(#8a5a00,#ffc94a);--off:light-dark(#a3abb7,#5a6479);--blueT:light-dark(#e4edff,#14244a);--ok:light-dark(#00804a,#3ccf8a);--okT:light-dark(#e2f6ec,#0f2a1d);--redT:light-dark(#fde5e4,#3a1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:800;margin:8px 0 12px;letter-spacing:-.01em;max-width:20ch}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 12px;max-width:30ch}
+h3{font-size:20px;line-height:1.25;margin:0 0 10px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:17px;max-width:68ch}
+.mute{color:var(--mute)}
+.crumb{font-size:15px;color:var(--mute);margin:0}
+.credit{font-size:16px;font-weight:700;margin:0 0 14px}
+.hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4px 48px;align-items:end}
+.hd .lead{margin:0 0 14px;font-size:16px}
+@media(max-width:900px){.hd{grid-template-columns:minmax(0,1fr)}}
+header.band{padding-bottom:18px}
+#sim{padding-top:clamp(20px,2.5vw,32px)}
+a{color:var(--blue);text-underline-offset:2px}
+sub{font-size:.75em}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.metro{display:flex;margin-top:26px;padding-bottom:6px;overflow-x:auto;scrollbar-width:thin}
+.metro a{flex:1 0 auto;position:relative;padding:32px 20px 6px 0;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.metro a::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;background:var(--ink)}
+.metro a:last-child::before{right:auto;width:20px}
+.metro a::after{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.metro a:focus-visible::after{background:var(--red);border-color:var(--red)}
+@media (hover:hover) and (pointer:fine){.metro a:hover::after{background:var(--red);border-color:var(--red)}button:hover{background:var(--panel)}button.pri:hover{background:var(--ink);opacity:.88}}
+button{font:700 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color .15s ease,transform .12s ease}
+button:active{transform:scale(.97)}
+button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--red);width:100%;background:none}
+input:disabled,select:disabled{opacity:.5}
+label.fld{display:grid;grid-template-rows:auto 44px;align-items:center;gap:4px;font-weight:700;font-size:15px}
+label.fld>span{white-space:nowrap;align-self:end}
+label.fld small{font-weight:500;color:var(--mute);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700;background:var(--bg)}
+.seg input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 28px;align-items:end;margin:0 0 16px}
+.alpha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.alpha b{font-size:17px}
+.alpha output{font-size:34px;font-weight:800;min-width:2.8em;text-align:right;line-height:1}
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px}
+.card{background:var(--bg);border-radius:16px;padding:14px}
+.cir{width:100%;height:auto;display:block}
+.cir .w{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cir .bt{stroke-width:5;stroke-linecap:butt}
+.cir .mk{fill:var(--bg)}
+.cir .nd{fill:var(--ink)}
+.cir .src{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}
+.cir .gl path{fill:none;stroke-width:15;stroke-linejoin:round;opacity:.2}
+.cir .a path{stroke:var(--red)}.cir .b path{stroke:var(--blue)}
+.cir .dt path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 14}
+.cir .dt.a polygon{fill:var(--red)}.cir .dt.b polygon{fill:var(--blue)}
+#gA,#gB,#dA,#dB{transition:opacity .12s ease}
+.scr polygon{fill:var(--bg);stroke:var(--off);stroke-width:2.2;transition:fill .12s ease,stroke .12s ease}
+.scr path{stroke:var(--off);stroke-width:3}
+.scr polyline{fill:none;stroke:var(--off);stroke-width:1.6}
+.scr circle{fill:var(--off)}
+#T1.on polygon,#T2.on polygon{fill:var(--red);stroke:var(--red)}#T1.on path,#T2.on path{stroke:var(--red)}
+#T3.on polygon,#T4.on polygon{fill:var(--blue);stroke:var(--blue)}#T3.on path,#T4.on path{stroke:var(--blue)}
+.scr.g polyline{stroke:var(--amber);stroke-width:3.5}.scr.g circle{fill:var(--amber)}
+.cir text{fill:var(--ink);font:700 16px Figtree,system-ui,sans-serif}
+.cir .sb{font-size:13px}
+.cir .val{fill:var(--mute);font-weight:600;font-size:15px}
+.cir .pol{font-size:22px;font-weight:800}
+.cir .big{font-size:18px;font-weight:800}
+.cir .tm{fill:var(--mute);font-weight:600}
+.now{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:52px;padding:8px 2px 4px;font-size:16px}
+.chip{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
+.chip.a{background:#e6261f}.chip.b{background:#0a5cff}.chip.n{background:var(--line);color:var(--ink)}
+.tr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tr select{min-width:7em}
+.wv{width:100%;display:block;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.wv text{fill:var(--ink);font:600 13px Figtree,system-ui,sans-serif}
+.wv .lab{font-size:16px;font-weight:800}
+.wv .sc{fill:var(--mute);font-weight:500}
+.wv .gt{fill:var(--amk);font-weight:800}
+.wv .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.wv .g{stroke:var(--line);stroke-width:1}
+.wv .z{stroke:var(--off);stroke-width:1}
+.wv .vs{fill:none;stroke:var(--mute);stroke-width:1.4;stroke-dasharray:4 3}
+.wv .vo{fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linejoin:round}
+.wv .vt{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.wv .fa{fill:var(--ink);opacity:.07}
+.wv .fn{fill:var(--amber);opacity:.55}
+.wv .tr{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.wv .s1{stroke:var(--red)}.wv .s2{stroke:var(--blue)}.wv .s0{stroke:var(--off)}
+.wv .avg{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:7 4}
+.wv .el{stroke:var(--amk);stroke-width:1.4;stroke-dasharray:2 3}
+.wv .gate{stroke:var(--amber);stroke-width:2;stroke-dasharray:3 3}
+.wv .st1{fill:var(--red)}.wv .st2{fill:var(--blue)}.wv .st0{fill:var(--line)}
+.wv .stt{fill:#fff;font-weight:800}.wv .stn{fill:var(--mute);font-weight:700}
+.wv .cur{stroke:var(--ink);stroke-width:1.4}
+.wv circle{stroke:var(--bg);stroke-width:2}
+.hint{font-size:14px;color:var(--mute);margin:6px 2px 0}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;margin-top:16px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pre b{margin-right:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:20px;border-top:3px solid var(--ink)}
+.fig{padding:12px 16px 4px 0}
+.fig span{display:block;font-size:15px;font-weight:700}
+.fig b{display:block;font-size:clamp(26px,3vw,32px);font-weight:800;line-height:1.15}
+.fig small{display:block;color:var(--mute);font-size:14px}
+.walk{margin-top:18px}
+.walk .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.walk .stp button{text-align:left;padding:8px 12px;line-height:1.25;border-color:var(--line)}
+.walk .stp button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.walk .stp button.live{box-shadow:inset 0 -4px 0 var(--amber)}
+.walk .hint{margin:-4px 0 10px;color:var(--mute);font-size:15px}
+.walk .txt{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:8px;min-height:90px;font-size:16px}
+.walk .txt p{margin:0;max-width:80ch}
+#walk[data-m=cont] .d,#walk[data-m=disc] .c,#walk[data-m=none] .c,#walk[data-m=none] .d{display:none}
+#walk:not([data-m=none]) .x{display:none}
+.walk .txt>div{display:none}.walk .txt>div.on{display:block}
+@media(max-width:960px){.sim,.ctl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.walk .stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:20px}
+.ideas p{max-width:60ch}
+.ideas h3{font-size:21px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:36px}
+.pt{background:var(--blueT);padding:12px 16px;border-radius:12px;margin:0 0 14px}
+.st{list-style:none;padding:0;margin:0 0 4px}
+.st li{padding:10px 0;border-top:1px solid var(--line)}
+.st .m{display:block;overflow-x:auto;overflow-y:hidden;padding:4px 0;font-size:17px}
+.st .w{display:block;color:var(--mute);font-size:15px}
+.res{background:var(--amber);color:#14171c;padding:14px 18px;border-radius:12px;margin:14px 0;font-size:18px;overflow-x:auto}
+.note{background:var(--panel);padding:12px 16px;border-radius:12px;margin:14px 0}
+.alt .note{background:var(--bg)}
+.sub{font-size:17px;font-weight:800;margin:22px 0 6px}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:800}
+.hb{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.hb i{display:block;height:20px;background:var(--blue);border-radius:4px}
+.hb:first-child i{background:var(--ink)}
+.big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border-top:3px solid var(--ink);margin:6px 0 18px}
+.big3 div{padding:12px 14px 6px 0}
+.big3 b{display:block;font-size:28px;font-weight:800;line-height:1.15}
+.big3 span{display:block;font-size:15px;color:var(--mute)}
+.chr{width:100%;display:block}
+.chr text{fill:var(--ink);font:600 13px Figtree,system-ui,sans-serif}
+.chr .g{stroke:var(--line)}.chr .z{stroke:var(--off)}
+.chr .cr{fill:none;stroke:var(--ink);stroke-width:2.5}
+.chr .cl{fill:none;stroke:var(--red);stroke-width:2.5}
+.chr .invr{fill:var(--amber);opacity:.18}
+.chr .invt{fill:var(--amk);font-weight:800}
+.chr .mk{stroke:var(--mute);stroke-dasharray:3 3}
+.chr .ring{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.chr .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.trap{background:var(--redT);padding:14px 18px;border-radius:12px;margin:16px 0}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.exc{background:var(--bg);border-radius:16px;padding:18px 20px}
+.exc ol{padding-left:22px;margin:8px 0 12px}
+.exc li{margin:4px 0}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.qh{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.qn{font-weight:800;font-size:18px}
+.tag{font-size:14px;font-weight:700;color:var(--mute)}
+.src{font-size:14px;font-weight:800;color:var(--amk)}
+.opts{display:grid;gap:6px;margin:10px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opts input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.opts label.ok{border-color:var(--ok);background:var(--okT)}
+.opts label.no{border-color:var(--red);background:var(--redT)}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.ansrow input{width:9em}
+.fb{margin-top:10px;padding:14px 16px;border-radius:12px;background:var(--panel)}
+.alt .fb{background:var(--bg)}
+.fb .r{font-weight:800;font-size:17px}
+.fb.ok .r{color:var(--ok)}.fb.no .r{color:var(--red)}
+.dg{background:var(--blueT);padding:8px 12px;border-radius:8px}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-top:22px;padding-top:18px;border-top:3px solid var(--ink)}
+@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
+.score{font-size:52px;font-weight:800;line-height:1}
+.tb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.tb i{display:block;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.tb i u{display:block;height:100%;background:var(--ok);text-decoration:none}
+.tb.low i u{background:var(--red)}
+.plan{padding-left:22px;margin:8px 0}
+.plan li{margin:0 0 14px}
+.plan p{margin:4px 0}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.parthd{font-size:20px;font-weight:800;margin:28px 0 4px}
+dl.gl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 22px;margin:10px 0}
+dl.gl dt{font-weight:800}dl.gl dd{margin:0}
+@media(max-width:600px){dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dd{margin-bottom:8px}}
+.foot{background:var(--ink);color:var(--bg)}
+.foot p{max-width:80ch}
+.katex{font-size:1.06em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* site bar shared with the Firing Angle home page */
+.sitebar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.sitebar .in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px);height:58px;display:flex;align-items:center;gap:18px}
+.sitebar .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.sitebar .brand svg{width:28px;height:28px}
+.sitebar nav{margin-left:auto;display:flex;gap:4px}
+.sitebar nav a{font-weight:700;font-size:15px;text-decoration:none;color:var(--mute);padding:7px 11px;border-radius:9px;white-space:nowrap}
+.sitebar nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.sitebar nav a:hover{color:var(--ink);background:var(--panel)}}
+@media (max-width:520px){.sitebar nav a.opt{display:none}}
+html{scroll-padding-top:72px}
+.crumb a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.foot nav a{font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="sitebar">
+ <div class="in">
+  <a class="brand" href="/" aria-label="Firing Angle home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#e6261f"/><path d="M32 7v14M32 43v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M19 21h26L32 41z" fill="#fff"/><path d="M19 43h26" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M37 41l10 10" stroke="#ffb400" stroke-width="4.5" stroke-linecap="round"/></svg>Firing Angle</a>
+  <nav aria-label="Site">
+   <a href="/#lessons">All lessons</a>
+   <a class="opt" href="#test">Practice test</a>
+  </nav>
+ </div>
+</div>
+
+<header class="band">
+<div class="wrap">
+<div class="hd">
+<div><p class="crumb"><a href="/">Power electronics</a> · <a href="/#lessons">Unit 2: Phase-controlled rectifiers</a> · Lesson 2.1</p>
+<h1>Single-phase fully controlled bridge rectifier</h1>
+<p class="credit">Designed by Dr M V Srikanth, EEE, VWU</p></div>
+<p class="lead">Four SCRs take turns in pairs: T1 and T2 in the positive half-cycle, T3 and T4 in the negative. Firing them late, by the angle α, lowers the average DC voltage, and with an inductive load and a DC source on the DC side (a battery, or a motor's back EMF) it can even send power back to the supply. Move α below and watch the circuit, the waveforms and the formulas change together. Red marks T1, T2 and their current, blue marks T3, T4, and amber marks gate pulses and energy flowing back to the supply.</p>
+</div>
+<nav class="metro" aria-label="Lesson sections">
+<a href="#sim">Simulator</a><a href="#ideas">Key ideas</a><a href="#intervals">Intervals</a><a href="#derive">Derivations</a><a href="#cond">Continuity</a><a href="#supply">Supply side</a><a href="#ratings">SCR ratings</a><a href="#compare">Compare</a><a href="#examples">Numericals</a><a href="#test">Practice test</a><a href="#glossary">Glossary</a>
+</nav>
+</div>
+</header>
+
+<section id="sim" class="band alt">
+<div class="wrap">
+<div class="ctl">
+ <div class="alpha"><b><label for="a">Firing angle α</label></b><input type="range" id="a" min="0" max="180" step="1" value="45"><output id="aOut" for="a">45°</output></div>
+ <div class="seg" role="radiogroup" aria-label="Load type">
+  <input type="radio" name="load" id="ld-R" value="R"><label for="ld-R">R</label>
+  <input type="radio" name="load" id="ld-RL" value="RL"><label for="ld-RL">R-L</label>
+  <input type="radio" name="load" id="ld-RLE" value="RLE"><label for="ld-RLE">R-L-E</label>
+  <input type="radio" name="load" id="ld-LL" value="LL"><label for="ld-LL">Large L (ripple-free)</label>
+ </div>
+</div>
+
+<div class="sim">
+ <div>
+  <div class="card">
+<svg id="cir" class="cir" viewBox="0 0 620 372" role="img" aria-label="Circuit: the ac supply sits between two legs. Left leg: T1 above, T4 below. Right leg: T3 above, T2 below. The load R, L and E connects the top rail to the bottom rail. Coloured paths show which pair conducts.">
+<g id="gA" class="gl a"><path d="M192 200H110V50H490V350H330V200H192"/></g>
+<g id="gB" class="gl b"><path d="M248 200H330V50H490V350H110V200H248"/></g>
+<g class="w">
+ <path d="M110 50H490M110 350H490"/>
+ <path d="M110 50V113M110 137V263M110 287V350"/>
+ <path d="M330 50V113M330 137V263M330 287V350"/>
+ <path d="M110 200H192M248 200H330"/>
+ <path d="M490 50V78M490 140V160M490 236V272M490 286V350"/>
+ <path id="wL" d="M490 160V236"/>
+ <path id="wE" d="M490 272V286"/>
+</g>
+<g id="dA" class="dt a"><path d="M192 200H110V50H490V350H330V200H192"/><polygon points="143,200 155,194 155,206"/><polygon points="110,163 104,175 116,175"/><polygon points="417,50 405,44 405,56"/><polygon points="490,71 484,59 496,59"/><polygon points="403,350 415,344 415,356"/><polygon points="330,311 324,323 336,323"/><polygon points="283,200 295,194 295,206"/></g>
+<g id="dB" class="dt b"><path d="M248 200H330V50H490V350H110V200H248"/><polygon points="297,200 285,194 285,206"/><polygon points="330,163 324,175 336,175"/><polygon points="417,50 405,44 405,56"/><polygon points="490,71 484,59 496,59"/><polygon points="213,350 225,344 225,356"/><polygon points="110,311 104,323 116,323"/><polygon points="157,200 145,194 145,206"/></g>
+<g id="T1" class="scr"><polygon points="95,137 125,137 110,113"/><path d="M95 113H125"/><polyline points="115,121 130,109 140,109"/><circle cx="140" cy="109" r="4"/></g>
+<g id="T4" class="scr"><polygon points="95,287 125,287 110,263"/><path d="M95 263H125"/><polyline points="115,271 130,259 140,259"/><circle cx="140" cy="259" r="4"/></g>
+<g id="T3" class="scr"><polygon points="315,137 345,137 330,113"/><path d="M315 113H345"/><polyline points="335,121 350,109 360,109"/><circle cx="360" cy="109" r="4"/></g>
+<g id="T2" class="scr"><polygon points="315,287 345,287 330,263"/><path d="M315 263H345"/><polyline points="335,271 350,259 360,259"/><circle cx="360" cy="259" r="4"/></g>
+<text x="86" y="131" text-anchor="end">T1</text><text x="86" y="281" text-anchor="end">T4</text><text x="306" y="131" text-anchor="end">T3</text><text x="306" y="281" text-anchor="end">T2</text>
+<circle class="nd" cx="110" cy="50" r="4"/><circle class="nd" cx="330" cy="50" r="4"/><circle class="nd" cx="110" cy="350" r="4"/><circle class="nd" cx="330" cy="350" r="4"/><circle class="nd" cx="110" cy="200" r="4"/><circle class="nd" cx="330" cy="200" r="4"/>
+<circle class="src" cx="220" cy="200" r="28"/>
+<path class="w" d="M204 200q8-15 16 0t16 0"/>
+<text x="220" y="162" text-anchor="middle">v<tspan class="sb" dy="4">s</tspan></text>
+<text id="vsv" class="val" x="220" y="252" text-anchor="middle">0 V</text>
+<text id="pa" class="pol" x="176" y="192" text-anchor="middle">+</text><text id="pb" class="pol" x="264" y="192" text-anchor="middle">−</text>
+<text class="tm" x="168" y="222" text-anchor="middle">a</text><text class="tm" x="272" y="222" text-anchor="middle">b</text>
+<rect class="mk" x="476" y="78" width="28" height="62"/>
+<polyline class="w" points="490,78 500,82 480,90 500,98 480,106 500,114 480,122 500,130 490,140"/>
+<g id="cL"><rect class="mk" x="477" y="160" width="28" height="76"/><path class="w" d="M490 160a9.5 9.5 0 0 1 0 19a9.5 9.5 0 0 1 0 19a9.5 9.5 0 0 1 0 19a9.5 9.5 0 0 1 0 19"/></g>
+<g id="cE"><rect class="mk" x="474" y="274" width="32" height="10"/><path class="w" d="M470 272H510"/><path class="w bt" d="M480 286H500"/><text class="tm" x="462" y="278" text-anchor="end">+</text></g>
+<text x="522" y="115">R</text><text id="tL" x="522" y="204">L</text><text id="tE" x="522" y="284">E</text><text id="tEv" class="val" x="522" y="304"></text>
+<text id="vop" class="pol" x="590" y="70" text-anchor="middle">+</text>
+<text x="590" y="198" text-anchor="middle">v<tspan class="sb" dy="4">o</tspan></text>
+<text id="vov" class="val" x="590" y="222" text-anchor="middle">0 V</text>
+<text id="von" class="pol" x="590" y="346" text-anchor="middle">−</text>
+<text x="410" y="34" text-anchor="middle">i<tspan class="sb" dy="4">o</tspan><tspan dy="-4"> = </tspan><tspan id="iov">0 A</tspan></text>
+<text id="wt" class="big" x="14" y="26">ωt = 0°</text>
+</svg>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="tr">
+   <button id="play" class="pri" aria-pressed="true">Pause</button>
+   <button id="back" aria-label="Step back 5 degrees">−5°</button>
+   <button id="fwd" aria-label="Step forward 5 degrees">+5°</button>
+   <label for="spd" class="mute">Speed</label>
+   <select id="spd"><option value="45">Slow</option><option value="90" selected>Normal</option><option value="180">Fast</option></select>
+  </div>
+ </div>
+ <div>
+  <div class="card">
+   <svg id="wave" class="wv" tabindex="0" role="img" aria-label="Waveforms over two supply cycles: supply and output voltage, load current, supply current and the voltage across T1. Drag or use the arrow keys to move the time cursor."></svg>
+  </div>
+  <p class="hint">Drag across the graphs, or focus them and use ← →, to move through the cycle. The top strip shows which pair conducts; dashed amber lines are the gate pulses.</p>
+ </div>
+</div>
+
+<div class="walk" id="how">
+ <h3>Walk through one cycle</h3>
+ <p class="hint">The amber bar follows the animation. Click a step, or pause, to read what is happening at that moment.</p>
+ <div class="stp" role="group" aria-label="Walk-through steps">
+  <button data-step="0" aria-pressed="false">Before α</button>
+  <button data-step="1" aria-pressed="false">At α: fire T1, T2</button>
+  <button data-step="2" aria-pressed="false">After π: v<sub>s</sub> reverses</button>
+  <button data-step="3" aria-pressed="false">At π + α: fire T3, T4</button>
+ </div>
+ <div class="txt" id="walk" data-m="cont">
+  <div data-s="-1" class="on"><p>One cycle has four moments: T1, T2 are fired at α, v<sub>s</sub> reverses at π, T3, T4 are fired at π + α, and v<sub>s</sub> reverses again at 2π. At each gate pulse the current passes from one pair to the other, unless it has already died out.</p></div>
+  <div data-s="0"><p><span class="c">T3 and T4 are still on from the previous half-cycle. v<sub>s</sub> is already positive, so v<sub>o</sub> = −v<sub>s</sub> is negative. T1 and T2 see +v<sub>s</sub> across them (forward-biased) but stay off until their gate pulse.</span><span class="d">No SCR conducts: the current died out in the previous half-cycle, so i<sub>o</sub> = 0 and v<sub>o</sub> = E (0 without a battery). T1 and T2 become forward-biased once v<sub>s</sub> exceeds E, and wait for their gate pulse.</span><span class="x">With these values no current can flow. Either the SCRs are not forward-biased when the gate pulse arrives (v<sub>s</sub> is below E, or α = 180°), or, in the ripple-free model, 0.9 V<sub>s</sub> cos α ≤ E, so no steady current can flow against E. Lower α or E: an inverter needs E negative. With a finite L the current would be discontinuous instead: try the R-L-E load.</span></p></div>
+  <div data-s="1"><p>A gate pulse turns T1 and T2 on. The load is connected straight across the supply: v<sub>o</sub> = +v<sub>s</sub>, and current flows a → T1 → load → T2 → b (red path), so i<sub>s</sub> = +i<sub>o</sub>.<span class="c"> T3 and T4 now see −v<sub>s</sub> and switch off: this is natural (line) commutation.</span></p></div>
+  <div data-s="2"><p><span class="c">v<sub>s</sub> has reversed, but the inductance keeps i<sub>o</sub> flowing like a flywheel. T1 and T2 stay on, so v<sub>o</sub> follows v<sub>s</sub> below zero, and stored energy flows back to the supply (amber area on the graph).</span><span class="d">When α &gt; φ (or E is large) the current falls to zero at β, before the next gate pulse (at exactly π for a pure R load). T1 and T2 turn off by themselves, and v<sub>o</sub> stays at E (or 0) until the next gate pulse.</span></p></div>
+  <div data-s="3"><p>T3 and T4 get their gate pulse. Now current flows b → T3 → load → T4 → a (blue path). The load sees −v<sub>s</sub>, which is positive, so i<sub>o</sub> <span class="c">still flows</span><span class="d">flows again</span> down through the load, while i<sub>s</sub> = −i<sub>o</sub>.<span class="c"> T1 and T2 are reverse-biased by v<sub>s</sub> &lt; 0 and switch off. They stay reverse-biased for π − α, which is the circuit turn-off time ωt<sub>c</sub>.</span></p></div>
+ </div>
+</div>
+
+<div class="params">
+ <label class="fld" for="Vs"><span>Supply V<sub>s</sub> (rms, V)</span><input type="number" id="Vs" min="10" max="1000" step="1" value="230"></label>
+ <label class="fld" for="f"><span>Frequency</span><select id="f"><option value="50">50 Hz</option><option value="60">60 Hz</option></select></label>
+ <label class="fld" for="R"><span>R (Ω)</span><input type="number" id="R" min="0.1" max="1000" step="0.1" value="10"></label>
+ <label class="fld" for="L"><span>L <small id="Lout">100 mH</small></span><input type="range" id="L" min="0" max="1000" step="5" value="100"></label>
+ <label class="fld" for="E"><span>E <small id="Eout">0 V</small></span><input type="range" id="E" min="-400" max="400" step="1" value="0"></label>
+</div>
+<div class="pre"><b>Try:</b>
+ <button data-p='{"a":60,"load":"R","Vs":230,"f":50,"R":10,"L":0,"E":0}'>R load, α 60°</button>
+ <button data-p='{"a":45,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>R-L continuous</button>
+ <button data-p='{"a":110,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>R-L discontinuous</button>
+ <button data-p='{"a":30,"load":"LL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>Large L, α 30°</button>
+ <button data-p='{"a":150,"load":"LL","Vs":230,"f":50,"R":2,"L":100,"E":-199}'>Inverter, α 150°</button>
+</div>
+<div class="figs">
+ <div class="fig"><span>Average output V<sub>o</sub></span><b id="fVo">—</b><small id="fVoF"></small></div>
+ <div class="fig"><span>RMS output V<sub>or</sub></span><b id="fVor">—</b><small id="fVorS"></small></div>
+ <div class="fig"><span>Average current I<sub>o</sub></span><b id="fIo">—</b><small id="fIor"></small></div>
+ <div class="fig"><span>Input power factor</span><b id="fPF">—</b><small id="fPFs"></small></div>
+ <div class="fig"><span>Conduction</span><b id="fMode">—</b><small id="fModeS"></small></div>
+</div>
+<p class="hint">Ideal SCRs and supply (no source inductance, no device drop); steady state. The numbers are computed from the waveforms; the small line shows the textbook formula for the same case.</p>
+</div>
+</section>
+
+<section id="ideas" class="band">
+<div class="wrap">
+<h2>Three ideas explain the whole converter</h2>
+<div class="ideas">
+ <div><h3>An SCR is a one-way door that opens on a gate pulse</h3><p>It turns on only when it is forward-biased and receives a gate pulse. It turns off only when its current falls to zero and it then stays reverse-biased long enough to recover (its turn-off time t<sub>q</sub>); the gate cannot switch it off. In this circuit that happens either because the current dies out (R load) or because the incoming pair puts negative supply voltage across it (line commutation).</p></div>
+ <div><h3>The pairs take turns, and α decides when</h3><p>T1, T2 connect the load straight across the supply (v<sub>o</sub> = +v<sub>s</sub>). T3, T4 connect it crossed (v<sub>o</sub> = −v<sub>s</sub>). Each pair is fired α after its supply half-cycle begins. A later α hands over later and cuts more off each pulse, so the average falls.</p></div>
+ <div><h3>Inductance is a flywheel for current</h3><p>An inductor resists any change in current, so i<sub>o</sub> keeps flowing after v<sub>s</sub> reverses. The load then briefly sees negative voltage, which lowers V<sub>o</sub> to 0.9 V<sub>s</sub> cos α. With a DC source on the load side, α &gt; 90° makes V<sub>o</sub> negative and power flows back to the AC supply: the converter becomes an inverter.</p></div>
+</div>
+</div>
+</section>
+
+<section id="intervals" class="band alt">
+<div class="wrap">
+<h2>What conducts when</h2>
+<p class="lead">One full cycle, starting at the gate pulse of T1, T2. This table is built from the simulator, so it changes with α and the load. <span id="gam"></span></p>
+<div class="tbl"><table class="stack" id="ctab"><thead><tr><th>ωt</th><th>SCRs on</th><th>v<sub>o</sub></th><th>i<sub>s</sub></th><th>v<sub>T1</sub></th><th>Energy</th><th>What happens</th></tr></thead><tbody></tbody></table></div>
+</div>
+</section>
+
+<section id="derive" class="band">
+<div class="wrap">
+<h2>Derivations: the same integral with a different end point</h2>
+<p class="lead">Both cases average one output pulse over π, because v<sub>o</sub> repeats twice per supply cycle. The only difference is where the pulse ends: at π when the current dies (R load), or at π + α when the inductor keeps it going.</p>
+<div class="two">
+<article id="rload">
+<h3>R load: the current stops at π</h3>
+<p class="pt"><b>Point.</b> \(V_o=\dfrac{V_m}{\pi}(1+\cos\alpha)\). It runs from \(2V_m/\pi\) at α = 0 down to 0 at α = 180°, and is never negative.</p>
+<p>With only R, \(i_o=v_o/R\). When \(v_s\) reaches zero at π, the current reaches zero too, so T1 and T2 turn off. From π to π + α nothing conducts and \(v_o=0\).</p>
+<p class="sub">Average output voltage</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">Average over one pulse (π). The interval π to π + α adds nothing because v<sub>o</sub> = 0 there.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\Big[-\cos\omega t\Big]_{\alpha}^{\pi}\)</span><span class="w">V<sub>m</sub> is a constant, so take it outside. The integral of sin is −cos.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big(-\cos\pi+\cos\alpha\big)\)</span><span class="w">Upper limit minus lower limit: (−cos π) − (−cos α).</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big(1+\cos\alpha\big)\)</span><span class="w">cos π = −1.</span></li>
+</ol>
+<div class="res">\(\displaystyle V_o=\frac{V_m}{\pi}(1+\cos\alpha)=0.45\,V_s(1+\cos\alpha),\qquad I_o=\frac{V_o}{R}\)</div>
+<p><b>Check.</b> α = 0 gives \(2V_m/\pi=0.637V_m\), the diode bridge. α = 180° gives 0. For 230 V at α = 60°: 103.536 × 1.5 = 155.30 V. <button data-p='{"a":60,"load":"R","Vs":230,"f":50,"R":10,"L":0,"E":0}'>See it in the simulator</button></p>
+<p class="sub">RMS output voltage</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle V_{or}^2=\frac{1}{\pi}\int_{\alpha}^{\pi}V_m^2\sin^2\omega t\;d(\omega t)\)</span><span class="w">rms means: square, average over π, then take the root.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\int_{\alpha}^{\pi}\big(1-\cos2\omega t\big)\,d(\omega t)\)</span><span class="w">Identity sin²x = (1 − cos 2x)/2; the ½ joins the constant in front.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[\omega t-\frac{\sin2\omega t}{2}\Big]_{\alpha}^{\pi}\)</span><span class="w">Integrate term by term: ∫1 = ωt and ∫cos 2ωt = (sin 2ωt)/2.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[(\pi-\alpha)+\frac{\sin2\alpha}{2}\Big]\)</span><span class="w">sin 2π = 0. Subtracting the lower limit turns −(sin 2α)/2 into +(sin 2α)/2.</span></li>
+<li><span class="m">\(\displaystyle V_{or}=\frac{V_m}{\sqrt{2\pi}}\Big[(\pi-\alpha)+\tfrac12\sin2\alpha\Big]^{1/2}\)</span><span class="w">Take the square root: √(V<sub>m</sub>²/2π) = V<sub>m</sub>/√(2π).</span></li>
+</ol>
+<p><b>Check.</b> α = 0 gives \(\frac{V_m}{\sqrt{2\pi}}\sqrt{\pi}=\frac{V_m}{\sqrt2}=V_s\): the full sine, as it should be.</p>
+</article>
+
+<article id="lload">
+<h3>Large L: the current never stops</h3>
+<p class="pt"><b>Point.</b> \(V_o=\dfrac{2V_m}{\pi}\cos\alpha\). It is positive for α &lt; 90° (rectifier) and negative for α &gt; 90° (inverter).</p>
+<p>After π, \(v_s\) is negative, but the inductor keeps \(i_o\) flowing, so T1 and T2 stay on until T3 and T4 are fired at π + α. Each pair conducts for exactly π, and \(v_o\) follows \(v_s\) below zero for α of every pulse.</p>
+<p class="sub">Average output voltage</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle V_o=\frac{1}{\pi}\int_{\alpha}^{\pi+\alpha}V_m\sin\omega t\;d(\omega t)\)</span><span class="w">T1 and T2 conduct from α to π + α, and that window repeats every π.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\Big[-\cos\omega t\Big]_{\alpha}^{\pi+\alpha}\)</span><span class="w">Same antiderivative as before; only the upper limit has changed.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[-\cos(\pi+\alpha)+\cos\alpha\big]\)</span><span class="w">Upper limit minus lower limit.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m}{\pi}\big[\cos\alpha+\cos\alpha\big]\)</span><span class="w">cos(π + α) = −cos α.</span></li>
+<li><span class="m">\(\displaystyle =\frac{2V_m}{\pi}\cos\alpha\)</span><span class="w">Collect the two equal terms.</span></li>
+</ol>
+<div class="res">\(\displaystyle V_o=\frac{2V_m}{\pi}\cos\alpha=0.9\,V_s\cos\alpha,\qquad I_o=\frac{V_o-E}{R}\)</div>
+<p><b>Why L drops out of I<sub>o</sub>.</b> In steady state the inductor current ends each period where it started, so the average voltage across L is zero. Taking averages round the load gives \(V_o=E+I_oR\).</p>
+<p class="sub">RMS output voltage</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle V_{or}^2=\frac{V_m^2}{2\pi}\Big[\omega t-\frac{\sin2\omega t}{2}\Big]_{\alpha}^{\pi+\alpha}\)</span><span class="w">Same two moves as the R-load case: the sin² identity, then integrate term by term.</span></li>
+<li><span class="m">\(\displaystyle =\frac{V_m^2}{2\pi}\Big[\pi-\frac{\sin(2\pi+2\alpha)-\sin2\alpha}{2}\Big]=\frac{V_m^2}{2}\)</span><span class="w">sin(2π + 2α) = sin 2α, so the sine terms cancel.</span></li>
+<li><span class="m">\(\displaystyle V_{or}=\frac{V_m}{\sqrt2}=V_s\)</span><span class="w">This does not depend on α: v<sub>o</sub> is the supply sine with some pieces flipped, so v<sub>o</sub>² = v<sub>s</sub>² at every instant.</span></li>
+</ol>
+<div class="note"><b>Inverter mode.</b> For α &gt; 90°, V<sub>o</sub> &lt; 0 while i<sub>o</sub> &gt; 0, so the average power V<sub>o</sub>I<sub>o</sub> is negative: energy flows from the DC side to the AC supply. That needs a DC source on the load side (a battery, or a DC motor in regenerative braking) with E negative for the polarity marked on the circuit. In practice α stays a margin below 180° so that the outgoing SCRs get enough reverse-bias time to turn off. <button data-p='{"a":150,"load":"LL","Vs":230,"f":50,"R":2,"L":100,"E":-199}'>Inverter preset</button></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="cond" class="band alt">
+<div class="wrap">
+<h2>R-L load: continuous only while α ≤ φ</h2>
+<div class="two">
+<div>
+<p class="pt"><b>Point.</b> With R and a finite L (no battery), the current is continuous for α ≤ φ = tan⁻¹(ωL/R) and discontinuous for α &gt; φ.</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle L\frac{di_o}{dt}+Ri_o=V_m\sin\omega t\)</span><span class="w">KVL while T1, T2 conduct: the load sees v<sub>o</sub> = v<sub>s</sub>.</span></li>
+<li><span class="m">\(\displaystyle i_f=\frac{V_m}{Z}\sin(\omega t-\phi),\quad Z=\sqrt{R^2+(\omega L)^2},\ \ \phi=\tan^{-1}\frac{\omega L}{R}\)</span><span class="w">Forced part: the ordinary AC answer, with amplitude V<sub>m</sub>/Z, lagging by φ.</span></li>
+<li><span class="m">\(\displaystyle i_n=A\,e^{-(R/L)t}=A\,e^{-\omega t/\tan\phi}\)</span><span class="w">Natural part: the solution of L di/dt + Ri = 0. Since tan φ = ωL/R, R/L = ω/tan φ.</span></li>
+<li><span class="m">\(\displaystyle 0=\frac{V_m}{Z}\sin(\alpha-\phi)+A\,e^{-\alpha/\tan\phi}\)</span><span class="w">Start of a discontinuous pulse: i<sub>o</sub>(α) = 0. Solve this for A.</span></li>
+<li><span class="m">\(\displaystyle i_o=\frac{V_m}{Z}\Big[\sin(\omega t-\phi)-\sin(\alpha-\phi)\,e^{-(\omega t-\alpha)/\tan\phi}\Big]\)</span><span class="w">Substitute A back into i<sub>f</sub> + i<sub>n</sub>.</span></li>
+<li><span class="m">\(\displaystyle \alpha=\phi\ \Rightarrow\ i_o=\frac{V_m}{Z}\sin(\omega t-\phi)\)</span><span class="w">At α = φ the exponential term vanishes. This current reaches zero at ωt = π + φ = π + α: exactly when T3, T4 are fired. That is the boundary.</span></li>
+</ol>
+<div class="res">α ≤ φ: continuous, \(V_o=\dfrac{2V_m}{\pi}\cos\alpha\), γ = π.<br>α &gt; φ: current dies at β &lt; π + α, \(V_o=\dfrac{V_m}{\pi}(\cos\alpha-\cos\beta)\), γ = β − α.</div>
+</div>
+<div>
+<p class="sub">Try it: R = 10 Ω, L = 100 mH, 50 Hz</p>
+<p>ωL = 2π × 50 × 0.1 = 31.42 Ω, so φ = tan⁻¹(31.42/10) = <b>72.3°</b>. Below 72° the top strip on the graph has no grey gaps; above it, grey "none" intervals appear and β shows in the Conduction figure.</p>
+<div class="pre">
+ <button data-p='{"a":45,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 45° (continuous)</button>
+ <button data-p='{"a":72,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 72° (boundary)</button>
+ <button data-p='{"a":110,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>α = 110° (discontinuous)</button>
+</div>
+<div class="note"><b>With a battery (R-L-E)</b> the boundary moves: E opposes the current, so the current dies sooner and discontinuous conduction comes earlier. The SCRs also need v<sub>s</sub> &gt; E at the gate pulse to turn on at all. Exam questions with "large L" or "ripple-free current" mean continuous conduction; use \(V_o=E+I_oR\) with \(V_o=0.9V_s\cos\alpha\).</div>
+<p class="sub">Discontinuous V<sub>o</sub> in one line</p>
+<p>Same integral as before, with upper limit β: \(V_o=\frac{1}{\pi}\int_\alpha^\beta V_m\sin\omega t\,d(\omega t)=\frac{V_m}{\pi}(\cos\alpha-\cos\beta)\). With a battery, add the interval where v<sub>o</sub> = E: \(V_o=\frac{1}{\pi}\big[V_m(\cos\alpha-\cos\beta)+E(\pi+\alpha-\beta)\big]\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="supply" class="band">
+<div class="wrap">
+<h2>The supply sees a square wave: PF = 0.9 cos α</h2>
+<div class="two">
+<div>
+<p class="pt"><b>Point.</b> With a ripple-free I<sub>o</sub>, \(i_s=+I_o\) while T1, T2 conduct and \(-I_o\) while T3, T4 conduct: a square wave that lags \(v_s\) by α.</p>
+<ol class="st">
+<li><span class="m">\(\displaystyle i_s(\omega t)=\sum_{n=1,3,5,\dots}\frac{4I_o}{n\pi}\sin n(\omega t-\alpha)\)</span><span class="w">A square wave of height I<sub>o</sub> has only odd harmonics (half-wave symmetry), with peaks 4I<sub>o</sub>/nπ, all shifted by α.</span></li>
+<li><span class="m">\(\displaystyle I_{s1}=\frac{4I_o}{\pi\sqrt2}=\frac{2\sqrt2}{\pi}I_o=0.9\,I_o\)</span><span class="w">rms of the fundamental: its peak divided by √2.</span></li>
+<li><span class="m">\(\displaystyle I_s=I_o\)</span><span class="w">Total rms: i<sub>s</sub>² = I<sub>o</sub>² at every instant.</span></li>
+<li><span class="m">\(\displaystyle g=\frac{I_{s1}}{I_s}=\frac{2\sqrt2}{\pi}=0.9,\qquad \cos\phi_1=\cos\alpha\)</span><span class="w">Current distortion factor g, and displacement factor (the fundamental lags v<sub>s</sub> by α).</span></li>
+<li><span class="m">\(\displaystyle \mathrm{PF}=g\cos\phi_1=\frac{2\sqrt2}{\pi}\cos\alpha=0.9\cos\alpha\)</span><span class="w">Power factor = distortion factor × displacement factor.</span></li>
+</ol>
+<div class="res">\(\displaystyle \mathrm{PF}=0.9\cos\alpha\ \text{(lagging)},\qquad \mathrm{THD}=\sqrt{\frac{\pi^2}{8}-1}=48.3\%\)</div>
+<p><b>Check by power balance.</b> \(V_sI_s\,\mathrm{PF}=V_oI_o\) gives \(\mathrm{PF}=\frac{(2\sqrt2/\pi)V_s\cos\alpha\cdot I_o}{V_s\,I_o}=\frac{2\sqrt2}{\pi}\cos\alpha\), the same result. <span id="pfLive"></span></p>
+</div>
+<div>
+<p class="sub">Harmonics in i<sub>s</sub>, as % of the fundamental (1/n)</p>
+<div id="harm"></div>
+<p class="mute">The lowest harmonic is the 3rd (150 Hz on a 50 Hz supply), which is why phase-controlled rectifiers need line filters. The reactive power \(Q=V_sI_{s1}\sin\alpha\) grows with α: a late-fired converter draws lagging VArs from the supply although the DC side uses only real power. Firing late is what delays the current, not any inductance on the AC side.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ratings" class="band alt">
+<div class="wrap">
+<h2>Each SCR carries half the current but blocks the full peak voltage</h2>
+<div class="big3">
+ <div><b>V<sub>m</sub></b><span>Peak inverse voltage (2V<sub>m</sub> in a midpoint converter)</span></div>
+ <div><b>I<sub>o</sub>/2</b><span>Average SCR current</span></div>
+ <div><b>I<sub>o</sub>/√2</b><span>RMS SCR current</span></div>
+ <div><b>π − α</b><span>Turn-off time ωt<sub>c</sub>, continuous (π for R load)</span></div>
+ <div><b>2f</b><span>Output ripple frequency (100 Hz on 50 Hz)</span></div>
+</div>
+<div class="two">
+<div>
+<ol class="st">
+<li><span class="m">\(\displaystyle I_{T,avg}=\frac{1}{2\pi}\int_{\alpha}^{\pi+\alpha}I_o\,d(\omega t)=\frac{I_o\,\pi}{2\pi}=\frac{I_o}{2}\)</span><span class="w">Each SCR conducts for π out of every 2π.</span></li>
+<li><span class="m">\(\displaystyle I_{T,rms}=\sqrt{\frac{1}{2\pi}\int_{\alpha}^{\pi+\alpha}I_o^2\,d(\omega t)}=\sqrt{\frac{I_o^2}{2}}=\frac{I_o}{\sqrt2}\)</span><span class="w">Same window; square, average, root.</span></li>
+</ol>
+</div>
+<div>
+<p><b>Why PIV = V<sub>m</sub>.</b> While T3 and T4 conduct, T1 sits directly across the supply: v<sub>T1</sub> = v<sub>s</sub>. Look at the v<sub>T1</sub> trace: for α ≤ 90° its most negative value is −V<sub>m</sub>. For α &gt; 90° the reverse peak is only V<sub>m</sub> sin α, but T1 still sees +V<sub>m</sub> in the forward direction while it waits, so the SCR is rated for V<sub>m</sub> both ways.</p>
+<p><b>Why ωt<sub>c</sub> = π − α.</b> T1 is switched off at π + α and stays reverse-biased only until v<sub>s</sub> turns positive at 2π. As α approaches 180° this time shrinks to zero, so inverter operation needs a margin below 180°.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="compare" class="band">
+<div class="wrap">
+<h2>R load or large L: decide the load before you pick the formula</h2>
+<div class="two">
+<div>
+<p class="sub">Control characteristic: V<sub>o</sub>/V<sub>m</sub> against α</p>
+<svg id="chr" class="chr" role="img" aria-label="Average output voltage against firing angle: R-load curve from 0.637 to 0, large-L curve from +0.637 to −0.637, with the simulator's current point marked."></svg>
+<p class="hint">The ring is your simulator circuit. It sits on the R curve for an R load and on the red curve when conduction is continuous; discontinuous R-L loads fall between the two. With a battery (R-L-E) the off intervals sit at E instead of 0, so the ring can lie above both curves.</p>
+</div>
+<div>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Quantity</th><th>R load</th><th>Large L (continuous)</th></tr></thead>
+<tbody>
+<tr><td>Each pair conducts</td><td>α to π (γ = π − α)</td><td>α to π + α (γ = π)</td></tr>
+<tr><td>v<sub>o</sub> from π to π + α</td><td>0</td><td>follows v<sub>s</sub>, negative</td></tr>
+<tr><td>V<sub>o</sub></td><td>(V<sub>m</sub>/π)(1 + cos α)</td><td>(2V<sub>m</sub>/π) cos α</td></tr>
+<tr><td>Range of V<sub>o</sub></td><td>0 to 0.637 V<sub>m</sub></td><td>−0.637 V<sub>m</sub> to +0.637 V<sub>m</sub></td></tr>
+<tr><td>V<sub>or</sub></td><td>(V<sub>m</sub>/√(2π))[(π − α) + ½ sin 2α]<sup>½</sup></td><td>V<sub>s</sub></td></tr>
+<tr><td>Quadrants</td><td>one (v<sub>o</sub> &gt; 0, i<sub>o</sub> &gt; 0)</td><td>two (v<sub>o</sub> ±, i<sub>o</sub> &gt; 0)</td></tr>
+<tr><td>Input PF</td><td>V<sub>or</sub>/V<sub>s</sub></td><td>0.9 cos α</td></tr>
+</tbody></table></div>
+<div class="trap"><b>Exam trap: no load named.</b> Both values usually appear in the options. APPSC SQT 2018 (250 V, α = 30°): 210 V for R (keyed) against 195 V for large L. UPSC ESE 2016 (α = π/3): 0.48 V<sub>m</sub> for R (keyed) against 0.32 V<sub>m</sub> for large L. When the load is not stated, these keys used the R-load formula.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="examples" class="band alt">
+<div class="wrap">
+<h2>Worked numericals</h2>
+<p class="lead">Every answer below can be checked in the simulator with one click.</p>
+<div class="ex">
+<div class="exc">
+<h3>1. R load: 230 V, 50 Hz, R = 10 Ω, α = 30°</h3>
+<p>Find V<sub>o</sub>, I<sub>o</sub>, V<sub>or</sub>, I<sub>or</sub> and the input power factor.</p>
+<ol>
+<li>\(V_m=\sqrt2\times230=325.27\) V; \(V_m/\pi=103.54\) V.</li>
+<li>\(V_o=103.536\,(1+\cos30^\circ)=103.536\times1.8660=\mathbf{193.20}\) V, so \(I_o=19.32\) A.</li>
+<li>\(V_{or}=\frac{325.27}{\sqrt{2\pi}}\big[(\pi-\pi/6)+\tfrac12\sin60^\circ\big]^{1/2}=129.764\times\sqrt{3.0510}=\mathbf{226.66}\) V, so \(I_{or}=22.67\) A.</li>
+<li>With R only, \(I_s=I_{or}\) and \(P=I_{or}^2R\), so \(\mathrm{PF}=\frac{I_{or}^2R}{V_sI_{or}}=\frac{V_{or}}{V_s}=\mathbf{0.986}\).</li>
+</ol>
+<button data-p='{"a":30,"load":"R","Vs":230,"f":50,"R":10,"L":0,"E":0}'>Check in simulator</button>
+</div>
+<div class="exc">
+<h3>2. Large L: same supply, R = 10 Ω, α = 30°</h3>
+<p>Find V<sub>o</sub>, I<sub>o</sub>, I<sub>s1</sub>, PF, THD and the SCR ratings.</p>
+<ol>
+<li>\(V_o=0.9003\times230\times\cos30^\circ=\mathbf{179.33}\) V; \(I_o=17.93\) A (ripple-free).</li>
+<li>\(I_{s1}=0.9003\times17.933=16.15\) A; \(\mathrm{PF}=0.9003\times0.866=\mathbf{0.780}\) lagging; THD = 48.3%.</li>
+<li>SCR: \(I_{T,avg}=8.97\) A, \(I_{T,rms}=12.68\) A, PIV = \(V_m=325.3\) V.</li>
+<li>Compare with example 1: the same α gives a lower V<sub>o</sub>, because v<sub>o</sub> now goes negative from π to π + α.</li>
+</ol>
+<button data-p='{"a":30,"load":"LL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>Check in simulator</button>
+</div>
+<div class="exc">
+<h3>3. Inverter: 230 V, α = 150°, I<sub>o</sub> = 10 A, R = 2 Ω</h3>
+<p>Find the source E that keeps this current, and where the power goes.</p>
+<ol>
+<li>\(V_o=0.9003\times230\times\cos150^\circ=\mathbf{-179.33}\) V (negative: inverter).</li>
+<li>\(V_o=E+I_oR\Rightarrow E=-179.33-10\times2=\mathbf{-199.33}\) V.</li>
+<li>The source delivers \(|E|I_o=1993.3\) W; R dissipates \(I_o^2R=200\) W; the AC supply receives \(|V_o|I_o=1793.3\) W.</li>
+</ol>
+<button data-p='{"a":150,"load":"LL","Vs":230,"f":50,"R":2,"L":100,"E":-199}'>Check in simulator</button>
+</div>
+<div class="exc">
+<h3>4. Is the current continuous? R = 10 Ω, L = 100 mH, α = 45°</h3>
+<p>Supply 230 V, 50 Hz, no battery. Decide the mode first, then find V<sub>o</sub>.</p>
+<ol>
+<li>\(\omega L=31.42\ \Omega\), \(\phi=\tan^{-1}(31.42/10)=72.3^\circ\).</li>
+<li>α = 45° ≤ φ, so the current is continuous.</li>
+<li>\(V_o=0.9003\times230\times\cos45^\circ=\mathbf{146.42}\) V; \(I_o=V_o/R=14.64\) A.</li>
+<li>At α = 110° (&gt; φ) the formula no longer holds: the simulator shows β and a higher V<sub>o</sub> than 0.9 V<sub>s</sub> cos α.</li>
+</ol>
+<button data-p='{"a":45,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>Check at 45°</button> <button data-p='{"a":110,"load":"RL","Vs":230,"f":50,"R":10,"L":100,"E":0}'>Check at 110°</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="test" class="band">
+<div class="wrap">
+<h2>Practice test with a personal study plan</h2>
+<p class="lead">Part A uses new numbers every time. Part B checks the ideas, and Part C has real previous-year questions from APPSC and UPSC ESE. Check each answer as you go. Wrong answers are matched against the usual slips, and your study plan at the end shows what to revise and which simulator case to try.</p>
+<div class="qbar">
+ <button id="qNew">New numbers</button>
+ <button id="qFocus" disabled>Practise my weak spots</button>
+ <button id="qReset">Clear all answers</button>
+</div>
+<div id="quiz"></div>
+<div class="rep" id="report" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="glossary" class="band alt">
+<div class="wrap">
+<h2>Glossary</h2>
+<dl class="gl">
+<dt>Circuit turn-off time (ωt<sub>c</sub>)</dt><dd>How long the circuit reverse-biases an SCR after it turns off: π − α in continuous conduction, π for an R load.</dd>
+<dt>Conduction angle (γ)</dt><dd>How long, as an angle, each SCR carries current in one cycle: π (180°) in continuous conduction, β − α in discontinuous.</dd>
+<dt>Continuous conduction</dt><dd>The load current never reaches zero; one pair is always on.</dd>
+<dt>Current distortion factor (g)</dt><dd>I<sub>s1</sub>/I<sub>s</sub>; 0.9 for the square-wave supply current.</dd>
+<dt>Discontinuous conduction</dt><dd>The load current falls to zero before the next gate pulse, leaving intervals with no SCR on.</dd>
+<dt>Displacement factor</dt><dd>Cosine of the angle between v<sub>s</sub> and the fundamental of i<sub>s</sub>; cos α for ripple-free current. With an R load the angle is smaller than α.</dd>
+<dt>Extinction angle (β)</dt><dd>The angle at which the load current falls to zero.</dd>
+<dt>Firing angle (α)</dt><dd>Delay from the positive-going zero crossing of v<sub>s</sub> to the gate pulse of T1, T2 (T3, T4 are fired π later). Without a battery this is where the SCR first becomes forward-biased.</dd>
+<dt>Full converter</dt><dd>A bridge of four SCRs; two-quadrant (v<sub>o</sub> ±, i<sub>o</sub> +). Also called a fully controlled bridge or B-2 converter.</dd>
+<dt>Inversion mode</dt><dd>α &gt; 90° with a DC source on the load side: average power flows from DC to AC.</dd>
+<dt>Line (natural) commutation</dt><dd>Turn-off of the conducting SCRs by the reverse supply voltage applied when the incoming pair is fired.</dd>
+<dt>Load angle (φ)</dt><dd>tan⁻¹(ωL/R); with an R-L load and no battery the current is continuous for α ≤ φ.</dd>
+<dt>Peak inverse voltage (PIV)</dt><dd>The largest reverse voltage across an off SCR: V<sub>m</sub> in the bridge.</dd>
+<dt>Power factor (input)</dt><dd>P/(V<sub>s</sub>I<sub>s</sub>) = g × displacement factor = 0.9 cos α for ripple-free current.</dd>
+<dt>Ripple frequency</dt><dd>The lowest frequency in the output ripple: 2f, because v<sub>o</sub> repeats every π.</dd>
+<dt>V<sub>o</sub>, V<sub>or</sub>, I<sub>o</sub></dt><dd>Average output voltage (also written V<sub>dc</sub>), rms output voltage and average load current.</dd>
+</dl>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<p><b>Firing Angle · Lesson 2.1.</b> Next in Unit 2, in the same format: the single-phase semiconverter, the three-phase full converter, the effect of source inductance and the dual converter.</p>
+<p>Designed by Dr M V Srikanth, EEE, VWU.</p>
+<nav aria-label="Footer"><a href="/">Course home</a><a href="/#lessons">All lessons</a><a href="#sim">Back to the simulator</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const D=Math.PI/180,$=i=>document.getElementById(i),K=2*Math.SQRT2/Math.PI,RM=matchMedia('(prefers-reduced-motion: reduce)');
+const P={a:45,load:'RL',Vs:230,f:50,R:10,L:100,E:0};
+let th=0,playing=!RM.matches,spd=90,S=null,G=null,dash=0,last=0,lastW=0,lastCW=0,lastMsg='',stepOn=-1,liveK=-1,walkK=-2,drag=false;
+const nf=(v,d)=>{if(!isFinite(v))return'—';if(Math.abs(v)<Math.pow(10,-d)/2)v=0;return(v<0?'−':'')+Math.abs(v).toFixed(d)};
+const fx=(v,u)=>{const a=Math.abs(v);return nf(v,a>=100?1:a>=10?2:3)+(u?' '+u:'')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasL=()=>P.load==='RL'||P.load==='RLE',hasE=()=>P.load==='RLE'||P.load==='LL';
+
+function simulate(p){
+ const Vm=Math.SQRT2*p.Vs,w=2*Math.PI*p.f,a=p.a*D,R=Math.max(p.R,.1),L=(p.load==='RL'||p.load==='RLE')?p.L/1000:0,E=(p.load==='RLE'||p.load==='LL')?p.E:0;
+ const H=720,h=Math.PI/H,hi=new Float64Array(H+1),on=new Uint8Array(H+1);
+ let mode='none',bn=null;
+ if(p.load==='LL'){const Id=(2*Vm/Math.PI*Math.cos(a)-E)/R;if(Id>1e-9){hi.fill(Id);on.fill(1);mode='cont'}}
+ else{
+  const k=L>0?Math.exp(-h*R/(w*L)):0;
+  const run=(i0,cl)=>{const I=new Float64Array(H+1),O=new Uint8Array(H+1);let x=i0,c=!cl||i0>0||Vm*Math.sin(a+h)>E,b=null;
+   if(c){I[0]=x;O[0]=1}
+   for(let n=1;n<=H&&c;n++){const xp=x;x=x*k+(Vm*Math.sin(a+(n-.5)*h)-E)/R*(1-k);if(cl&&x<=0){c=false;b=Math.max(0,n-1+xp/(xp-x)-(k?0:.5));break}I[n]=x;O[n]=1}
+   return{I,O,b}};
+  const x0=run(0,false).I[H]/(1-Math.pow(k,H)),c=run(x0,false);
+  let mn=Infinity;for(const v of c.I)mn=Math.min(mn,v);
+  if(x0>0&&mn>-1e-9*Vm/R){for(let n=0;n<=H;n++)hi[n]=Math.max(c.I[n],0);on.fill(1);mode='cont'}
+  else{const d=run(0,true);hi.set(d.I);on.set(d.O);bn=d.b;mode=d.O[0]?'disc':'none'}
+ }
+ const N=1440,vs=new Float64Array(N),vo=new Float64Array(N),io=new Float64Array(N),is=new Float64Array(N),vt=new Float64Array(N),st=new Uint8Array(N);
+ const at=t=>{const ph=((t-p.a)%360+360)%360,B=ph>=180,x=Math.max(0,(B?ph-180:ph)*4),n=Math.min(H,Math.floor(x+1e-9)),f=Math.min(1,Math.max(0,x-n)),m=Math.min(H,n+1),s=on[n]&&(f<.5||on[m])?(B?2:1):0;return[s,Vm*Math.sin(t*D),s?hi[n]+(hi[m]-hi[n])*f:0]};
+ let s1=0,s2=0,s3=0,s4=0,s5=0,Imax=0;
+ for(let j=0;j<N;j++){const [s,v,i]=at(j/4);
+  vs[j]=v;st[j]=s;io[j]=i;vo[j]=s===1?v:s===2?-v:E;is[j]=s===1?i:s===2?-i:0;vt[j]=s===1?0:s===2?v:(v-E)/2;if(i>Imax)Imax=i;
+  const [sm,vm,im]=at((j+.5)/4),om=sm===1?vm:sm===2?-vm:E;
+  s1+=om;s2+=om*om;s3+=im;s4+=im*im;s5+=vm*(sm===1?im:sm===2?-im:0)}
+ const Vdc=s1/N,Vrms=Math.sqrt(s2/N),Idc=s3/N,Irms=Math.sqrt(s4/N),PF=Irms>1e-9?(s5/N)/(p.Vs*Irms):NaN;
+ const beta=bn!=null?p.a+bn/4:null,ca=Math.cos(a);
+ let ft,fv;
+ if(mode==='cont'){ft='(2V<sub>m</sub>/π) cos α';fv=2*Vm/Math.PI*ca}
+ else if(mode==='none'){ft=E?'E (no current)':'0 (no current)';fv=E}
+ else{const b=(beta??p.a+180)*D;
+  if(!E&&!L){ft='(V<sub>m</sub>/π)(1 + cos α)';fv=Vm/Math.PI*(1+ca)}
+  else if(!E){ft='(V<sub>m</sub>/π)(cos α − cos β)';fv=Vm/Math.PI*(ca-Math.cos(b))}
+  else{ft='[V<sub>m</sub>(cos α − cos β) + E(π + α − β)]/π';fv=(Vm*(ca-Math.cos(b))+E*(Math.PI+a-b))/Math.PI}}
+ return{Vm,E,L,N,vs,vo,io,is,vt,st,mode,beta,Vdc,Vrms,Idc,Irms,PF,Imax,ft,fv,phi:L?Math.atan(w*L/R)/D:null};
+}
+
+function syncUI(){
+ $('a').value=P.a;$('aOut').textContent=P.a+'°';
+ for(const l of['R','RL','RLE','LL'])$('ld-'+l).checked=P.load===l;
+ $('Vs').value=P.Vs;$('f').value=P.f;$('R').value=P.R;$('L').value=P.L;$('E').value=P.E;
+ $('L').disabled=!hasL();$('E').disabled=!hasE();
+ $('Lout').textContent=P.load==='LL'?'very large (ripple-free)':P.load==='R'?'none':P.L+' mH';
+ $('Eout').textContent=hasE()?P.E+' V':'none';
+ $('cL').style.display=P.load==='R'?'none':'';$('wL').style.display=P.load==='R'?'':'none';
+ $('cE').style.display=hasE()?'':'none';$('wE').style.display=hasE()?'none':'';
+ $('tL').textContent=P.load==='R'?'':P.load==='LL'?'L → ∞':'L';
+ $('tE').textContent=hasE()?'E':'';$('tEv').textContent=hasE()?nf(P.E,0)+' V':'';
+ $('walk').dataset.m=S.mode;
+}
+
+function figs(){
+ $('fVo').textContent=fx(S.Vdc,'V');
+ $('fVoF').innerHTML='Formula '+S.ft+' = '+fx(S.fv,'V');
+ $('fVor').textContent=fx(S.Vrms,'V');
+ $('fVorS').innerHTML=S.mode==='cont'?'= V<sub>s</sub> in continuous conduction':S.mode==='none'?(S.E?'v<sub>o</sub> = E throughout':'no output'):S.E?'parts of v<sub>o</sub> sit at E instead of the sine':'below V<sub>s</sub>: parts of the sine are missing';
+ $('fIo').textContent=fx(S.Idc,'A');
+ $('fIor').innerHTML='RMS I<sub>or</sub> = '+fx(S.Irms,'A');
+ $('fPF').textContent=isFinite(S.PF)?nf(S.PF,3):'—';
+ $('fPFs').textContent=!isFinite(S.PF)?'no current':S.PF<0?'negative: power flows to the supply':P.load==='LL'?'lagging; matches 0.9 cos α':S.mode==='cont'?'lagging; ripple-free value 0.9 cos α = '+nf(K*Math.cos(P.a*D),3):'lagging';
+ $('fMode').textContent=S.mode==='cont'?'Continuous':S.mode==='disc'?'Discontinuous':'None';
+ const ph=S.phi!=null?' · φ = '+nf(S.phi,1)+'°':'';
+ $('fModeS').innerHTML=S.mode==='cont'?'γ = 180°, one pair always on'+ph:S.mode==='disc'?'β = '+nf(S.beta,1)+'°, γ = '+nf(S.beta-P.a,1)+'°'+ph:P.load==='LL'?'ripple-free model: needs E &lt; 0.9 V<sub>s</sub> cos α':S.E?'v<sub>s</sub> &lt; E at the gate pulse':'fired as v<sub>s</sub> reaches zero: no current';
+ $('pfLive').textContent='At the simulator’s α = '+P.a+'°: PF = 0.9 cos α = '+nf(K*Math.cos(P.a*D),3)+'.';
+ $('gam').textContent=S.mode==='cont'?'Each SCR conducts for 180°.':S.mode==='disc'?'Each SCR conducts for γ = β − α = '+nf(S.beta-P.a,1)+'°.':'';
+}
+
+function drawWave(force){
+ const svg=$('wave'),W=Math.round(svg.clientWidth||640);if(!force&&W===lastW)return;lastW=W;
+ const ml=58,mr=12,top=36,ph=72,gp=14,bot=top+3*(ph+gp)+ph,Ht=bot+26,N=S.N;
+ svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.setAttribute('height',Ht);
+ const X=t=>Math.round((ml+t/720*(W-ml-mr))*10)/10;
+ const Vr=Math.max(S.Vm,Math.abs(S.E))*1.08,Ir=Math.max(S.Imax,1e-6)*1.15;
+ const pan=[[-Vr,Vr],[-Ir*.08,Ir],[-Ir,Ir],[-Vr,Vr]].map(([lo,hi],k)=>{const y0=top+k*(ph+gp);return{y0,Y:v=>Math.round((y0+ph*(hi-v)/(hi-lo))*10)/10}});
+ let h='';
+ for(let t=0;t<=720;t+=90)h+=`<line class="g" x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${bot}"/>`;
+ pan.forEach(p=>h+=`<line class="z" x1="${ml}" x2="${W-mr}" y1="${p.Y(0)}" y2="${p.Y(0)}"/>`);
+ // state strip
+ let s0=S.st[0],q0=0;
+ for(let q=1;q<=1440;q++){const s=q<1440?S.st[(q*2)%N]:-1;if(s!==s0){const x0=X(q0/2),x1=X(q/2),wd=x1-x0;h+=`<rect class="st${s0}" x="${x0}" y="6" width="${Math.max(wd,0)}" height="22"/>`;if(wd>52)h+=`<text class="${s0?'stt':'stn'}" x="${(x0+x1)/2}" y="22" text-anchor="middle">${s0===1?'T1 T2':s0===2?'T3 T4':'none'}</text>`;s0=s;q0=q}}
+ const series=(arr,Y)=>{let d='';for(let q=0;q<=1440;q++){const j=(q*2)%N;d+=(q?'L':'M')+X(q/2)+' '+Y(arr[j])}return d};
+ const coloured=(arr,Y)=>{const d=['','',''];let pv=-1,px=0,py=0;for(let q=0;q<=1440;q++){const j=(q*2)%N,s=S.st[j],x=X(q/2),y=Y(arr[j]);if(s!==pv)d[s]+=pv<0?`M${x} ${y}`:`M${px} ${py}L${x} ${y}`;else d[s]+=`L${x} ${y}`;pv=s;px=x;py=y}return d.map((p,s)=>p?`<path class="tr s${s}" d="${p}"/>`:'').join('')};
+ const Y0=pan[0].Y;
+ let fa=`M${X(0)} ${Y0(0)}`,fn='',open=false;
+ for(let q=0;q<=1440;q++){const j=(q*2)%N,x=X(q/2),y=Y0(S.vo[j]),neg=S.st[j]&&S.vo[j]<0;fa+=`L${x} ${y}`;
+  if(neg&&!open){fn+=`M${x} ${Y0(0)}L${x} ${y}`;open=true}else if(neg)fn+=`L${x} ${y}`;else if(open){fn+=`L${x} ${y}L${x} ${Y0(0)}Z`;open=false}}
+ if(open)fn+=`L${X(720)} ${Y0(0)}Z`;
+ fa+=`L${X(720)} ${Y0(0)}Z`;
+ h+=`<path class="fa" d="${fa}"/>`+(fn?`<path class="fn" d="${fn}"/>`:'');
+ h+=`<path class="vs" d="${series(S.vs,Y0)}"/><path class="vo" d="${series(S.vo,Y0)}"/>`;
+ if(S.E)h+=`<line class="el" x1="${ml}" x2="${W-mr}" y1="${Y0(S.E)}" y2="${Y0(S.E)}"/><text class="halo gt" x="${ml+4}" y="${Y0(S.E)-4}">E</text>`;
+ h+=`<line class="avg" x1="${ml}" x2="${W-mr}" y1="${Y0(S.Vdc)}" y2="${Y0(S.Vdc)}"/><text class="halo" x="${W-mr-2}" y="${Y0(S.Vdc)-5}" text-anchor="end">V<tspan dy="3" font-size="13">o</tspan><tspan dy="-3"> = ${fx(S.Vdc,'V')}</tspan></text>`;
+ h+=coloured(S.io,pan[1].Y);
+ if(S.Imax>0)h+=`<line class="avg" x1="${ml}" x2="${W-mr}" y1="${pan[1].Y(S.Idc)}" y2="${pan[1].Y(S.Idc)}"/><text class="halo" x="${W-mr-2}" y="${pan[1].Y(S.Idc)-5}" text-anchor="end">I<tspan dy="3" font-size="13">o</tspan><tspan dy="-3"> = ${fx(S.Idc,'A')}</tspan></text>`;
+ h+=coloured(S.is,pan[2].Y);
+ h+=`<path class="vt" d="${series(S.vt,pan[3].Y)}"/>`;
+ for(let k=0;k<4;k++){const t=P.a+180*k;if(t>720)break;h+=`<line class="gate" x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${bot}"/>`;if(W>460||k%2===0)h+=`<text class="halo gt" x="${X(t)+3}" y="${top+ph-4}">${['α','π+α','2π+α','3π+α'][k]}</text>`}
+ const sb=t=>`<tspan dy="4" font-size="13">${t}</tspan>`;
+ const labs=[`v${sb('s')}<tspan dy="-4">, v</tspan>${sb('o')}`,`i${sb('o')}`,`i${sb('s')}`,`v${sb('T1')}`];
+ pan.forEach((p,k)=>h+=`<text class="lab" x="2" y="${p.y0+16}">${labs[k]}</text>`);
+ const sc=[nf(S.Vm,0)+' V',nf(S.Imax,1)+' A',nf(S.Imax,1)+' A',nf(S.Vm,0)+' V'];
+ pan.forEach((p,k)=>h+=`<text class="sc" x="2" y="${p.y0+38}">${k===1?'':'±'}${sc[k]}</text>`);
+ const step=W<520?180:90;
+ for(let t=0;t<=720;t+=step)h+=`<text class="sc" x="${X(t)}" y="${bot+18}" text-anchor="${t===0?'start':t===720?'end':'middle'}">${t?t+'°':'0'}</text>`;
+ h+=`<g id="cg"><line id="cl" class="cur" y1="4" y2="${bot}"/><circle id="c0" r="5" fill="currentColor"/><circle id="c1" r="5"/><circle id="c2" r="5"/><circle id="c3" r="5" fill="currentColor"/></g>`;
+ svg.innerHTML=h;
+ G={X,pan};
+ paint();
+}
+
+function drawChar(force){
+ const svg=$('chr'),W=Math.round(svg.clientWidth||560);if(!force&&W===lastCW)return;lastCW=W;
+ const H=280,ml=70,mr=14,tp=26,bt=34,X=a=>Math.round((ml+a/180*(W-ml-mr))*10)/10,Y=v=>Math.round((tp+(0.72-v)/1.44*(H-tp-bt))*10)/10;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ let h=`<rect class="invr" x="${X(90)}" y="${Y(0)}" width="${X(180)-X(90)}" height="${Y(-0.72)-Y(0)}"/>`;
+ for(let a=0;a<=180;a+=30)h+=`<line class="g" x1="${X(a)}" x2="${X(a)}" y1="${tp}" y2="${H-bt}"/><text x="${X(a)}" y="${H-12}" text-anchor="${a===0?'start':a===180?'end':'middle'}">${a}°</text>`;
+ const m=2/Math.PI;
+ for(const [v,t] of[[m,'+0.637'],[0,'0'],[-m,'−0.637']])h+=`<line class="${v?'g':'z'}" x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${t}</text>`;
+ let r='',c='';for(let a=0;a<=180;a+=2){r+=(a?'L':'M')+X(a)+' '+Y((1+Math.cos(a*D))/Math.PI);c+=(a?'L':'M')+X(a)+' '+Y(m*Math.cos(a*D))}
+ h+=`<path class="cr" d="${r}"/><path class="cl" d="${c}"/>`;
+ h+=`<text class="halo" x="${X(112)}" y="${Y((1+Math.cos(112*D))/Math.PI)-10}">R load</text>`;
+ h+=`<text class="halo" x="${X(118)}" y="${Y(m*Math.cos(118*D))+22}" text-anchor="end" style="fill:var(--red)">large L</text>`;
+ h+=`<text class="invt halo" x="${X(116)}" y="${Y(-0.6)}" text-anchor="middle">inverter (needs E &lt; 0)</text>`;
+ h+=`<text x="4" y="14" font-size="13">V<tspan dy="3">o</tspan><tspan dy="-3">/V</tspan><tspan dy="3">m</tspan></text>`;
+ const yv=Math.max(-0.7,Math.min(0.7,S.Vdc/S.Vm)),xa=X(P.a);
+ h+=`<line class="mk" x1="${xa}" x2="${xa}" y1="${tp}" y2="${H-bt}"/><circle class="ring" cx="${xa}" cy="${Y(yv)}" r="8"/>`;
+ h+=`<text class="halo" x="${P.a>120?xa-12:xa+12}" y="${Y(yv)+(yv>0.5?18:-10)}" text-anchor="${P.a>120?'end':'start'}">your circuit: ${nf(S.Vdc/S.Vm,3)} V<tspan dy="3" font-size="13">m</tspan></text>`;
+ svg.innerHTML=h;
+}
+
+function table(){
+ const rows=[];let cur=null,pj=0;
+ const edge=(t,s,ps,j)=>{if(s===ps){const a=Math.abs(S.vo[pj]),b=Math.abs(S.vo[j]);return t-.25+.25*a/((a+b)||1)}
+  if(s===0&&S.beta!=null){const c=[S.beta,S.beta+180,S.beta+360].reduce((m,x)=>Math.abs(x-t)<Math.abs(m-t)?x:m);if(Math.abs(c-t)<1)return c}return t};
+ for(let q=0;q<1440;q++){const t=P.a+q/4,j=Math.round(t*4)%1440,s=S.st[j],sg=s?(S.vo[j]>=0?1:-1):0,key=s*3+sg+1;
+  if(!cur||cur.key!==key){if(cur){const e=edge(t,s,cur.s,j);cur.t1=e;rows.push(cur);cur={key,s,sg,t0:e}}else cur={key,s,sg,t0:t}}pj=j}
+ cur.t1=P.a+360;rows.push(cur);
+ const R2=[];for(const r of rows){if(R2.length&&r.t1-r.t0<1)R2[R2.length-1].t1=r.t1;else R2.push(r)}
+ const dg=t=>(Math.abs(t-Math.round(t))<.01?Math.round(t):t.toFixed(1))+'°';
+ const who=s=>s===1?'<span class="chip a">T1, T2</span>':s===2?'<span class="chip b">T3, T4</span>':'<span class="chip n">none</span>';
+ $('ctab').tBodies[0].innerHTML=R2.map(r=>{const jm=Math.round((r.t0+r.t1)/2*4)%1440,vm=S.vs[jm],s=r.s,sg=r.sg;
+  const vo=s===1?'+v<sub>s</sub>':s===2?'−v<sub>s</sub>':(S.E?'E':'0');
+  const sgn=s?(sg>0?' (positive)':' (negative)'):'';
+  const is=s===1?'+i<sub>o</sub>':s===2?'−i<sub>o</sub>':'0';
+  const vt=s===1?'0 (T1 on)':s===2?(vm<0?'v<sub>s</sub>, negative: reverse-biased':'v<sub>s</sub>, positive: forward-biased, waiting'):(S.E?'(v<sub>s</sub> − E)/2':'v<sub>s</sub>/2');
+  const en=s?(sg>0?'Supply → load':'Load → supply'):'None';
+  const wh=s===1&&sg>0?'T1, T2 fired at α: the supply drives current through the load.':s===1?'v<sub>s</sub> has reversed, but stored energy keeps i<sub>o</sub> flowing, so T1, T2 stay on.':s===2&&sg>0?'T3, T4 fired at π + α: the load is connected crossed, so v<sub>o</sub> = −v<sub>s</sub> is positive.':s===2?'v<sub>s</sub> is positive again, but T3, T4 stay on until T1, T2 are fired.':S.mode==='none'?'No SCR can turn on with these values, so no current flows (see the walk-through).':P.load==='R'?'v<sub>s</sub> passed zero, so i<sub>o</sub> = v<sub>o</sub>/R fell to zero: every SCR is off.':'The current died out at β: every SCR is off until the next gate pulse.';
+  return `<tr><td>${dg(r.t0)} → ${dg(r.t1)}</td><td>${who(s)}</td><td>${vo}${sgn}</td><td>${is}</td><td>${vt}</td><td>${en}</td><td>${wh}</td></tr>`}).join('');
+}
+
+function paint(){
+ if(!S)return;
+ const t=((th%720)+720)%720,j=Math.min(S.N-1,Math.floor(t*4)%S.N),s=S.st[j],v=S.vs[j],o=S.vo[j],i=S.io[j],ph=(((t-P.a)%360)+360)%360;
+ for(const id of['T1','T2']){const e=$(id);e.classList.toggle('on',s===1);e.classList.toggle('g',ph<14)}
+ for(const id of['T3','T4']){const e=$(id);e.classList.toggle('on',s===2);e.classList.toggle('g',ph>=180&&ph<194)}
+ $('gA').style.opacity=$('dA').style.opacity=s===1?1:0;$('gB').style.opacity=$('dB').style.opacity=s===2?1:0;
+ $('pa').textContent=v>=0?'+':'−';$('pb').textContent=v>=0?'−':'+';
+ $('vsv').textContent=nf(v,0)+' V';
+ $('vop').textContent=o>=0?'+':'−';$('von').textContent=o>=0?'−':'+';$('vov').textContent=nf(o,0)+' V';
+ $('iov').textContent=nf(i,1)+' A';
+ $('wt').textContent='ωt = '+Math.floor(t)+'°';
+ const msg=s===0?`<span class="chip n">No SCR on</span><span>i<sub>o</sub> = 0, v<sub>o</sub> = ${S.E?'E':'0'}. Waiting for the next gate pulse.</span>`:`<span class="chip ${s===1?'a':'b'}">${s===1?'T1, T2':'T3, T4'} on</span><span>v<sub>o</sub> = ${s===1?'+':'−'}v<sub>s</sub> · energy: ${o>=0?'supply → load':'load → supply'}</span>`;
+ if(msg!==lastMsg){$('now').innerHTML=msg;lastMsg=msg}
+ const tt=t%360,k=tt<P.a?0:tt<180?1:tt<180+P.a?2:3,w=S.mode==='none'?0:playing?-1:k;
+ if(k!==liveK){liveK=k;document.querySelectorAll('.stp button').forEach(b=>b.classList.toggle('live',+b.dataset.step===k))}
+ if(w!==walkK){walkK=w;document.querySelectorAll('.stp button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===w)));
+  document.querySelectorAll('#walk>div').forEach(d=>d.classList.toggle('on',+d.dataset.s===w))}
+ if(G){const x=G.X(t);const cl=$('cl');if(!cl)return;cl.setAttribute('x1',x);cl.setAttribute('x2',x);
+  const ys=[G.pan[0].Y(o),G.pan[1].Y(i),G.pan[2].Y(S.is[j]),G.pan[3].Y(S.vt[j])],col=s===1?'var(--red)':s===2?'var(--blue)':'var(--off)';
+  for(let k=0;k<4;k++){const c=$('c'+k);c.setAttribute('cx',x);c.setAttribute('cy',ys[k]);if(k===1||k===2)c.style.fill=col;else c.style.fill='var(--ink)'}}
+}
+
+function loop(ts){
+ const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ if(playing&&!drag)th=(th+spd*dt)%720;
+ if(!RM.matches&&S){const t=((th%720)+720)%720,i=S.io[Math.floor(t*4)%S.N];dash-=dt*(18+70*(S.Imax>0?i/S.Imax:0));
+  for(const id of['dA','dB'])$(id).firstElementChild.setAttribute('stroke-dashoffset',dash.toFixed(1))}
+ paint();requestAnimationFrame(loop);
+}
+
+function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play';$('play').setAttribute('aria-pressed',String(v))}
+function update(){S=simulate(P);syncUI();figs();drawWave(true);drawChar(true);table();save()}
+function applyP(o,scroll){Object.assign(P,o);if(o.th!=null){th=o.th;setPlay(false)}update();if(scroll)$('sim').scrollIntoView({behavior:RM.matches?'auto':'smooth'})}
+
+const stepTh=k=>[P.a/2,P.a+12,180+P.a/2,180+P.a+12][k];
+function showStep(k){stepOn=k;th=stepTh(k);setPlay(false)}
+
+$('a').addEventListener('input',e=>{P.a=+e.target.value;update();if(stepOn>=0)th=stepTh(stepOn)});
+document.querySelectorAll('input[name=load]').forEach(r=>r.addEventListener('change',e=>{P.load=e.target.value;if(P.load==='LL'&&P.E===0&&P.a>89)P.a=60;update()}));
+const num=(id,lo,hi)=>$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(isFinite(v)&&v>=lo&&v<=hi){P[id]=v;update()}});
+num('Vs',10,1000);num('R',.1,1000);
+$('f').addEventListener('change',e=>{P.f=+e.target.value;update()});
+$('L').addEventListener('input',e=>{P.L=+e.target.value;update()});
+$('E').addEventListener('input',e=>{P.E=+e.target.value;update()});
+$('play').addEventListener('click',()=>{setPlay(!playing);stepOn=-1});
+$('back').addEventListener('click',()=>{setPlay(false);th=(th-5+720)%720});
+$('fwd').addEventListener('click',()=>{setPlay(false);th=(th+5)%720});
+$('spd').addEventListener('change',e=>spd=+e.target.value);
+document.querySelectorAll('.stp button').forEach(b=>b.addEventListener('click',()=>showStep(+b.dataset.step)));
+const wv=$('wave');
+const scrub=e=>{if(!G)return;const r=wv.getBoundingClientRect(),W=lastW,x=(e.clientX-r.left)*W/r.width;th=Math.max(0,Math.min(719.75,(x-58)/(W-70)*720))};
+wv.addEventListener('pointerdown',e=>{drag=true;setPlay(false);wv.setPointerCapture(e.pointerId);scrub(e)});
+wv.addEventListener('pointermove',e=>{if(drag)scrub(e)});
+wv.addEventListener('pointerup',()=>drag=false);wv.addEventListener('pointercancel',()=>drag=false);
+wv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPlay(false);th=(th+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1)+720)%720}else if(e.key===' '){e.preventDefault();setPlay(!playing)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){applyP(JSON.parse(b.dataset.p),!b.closest('#sim'))}});
+const ro=new ResizeObserver(()=>{if(S){drawWave(false);drawChar(false)}});ro.observe(wv);ro.observe($('chr'));
+
+$('harm').innerHTML=[1,3,5,7,9,11,13].map(n=>`<div class="hb"><span>n = ${n}</span><i style="width:${100/n}%"></i><span>${(100/n).toFixed(1)}%</span></div>`).join('');
+
+/* ---------- practice test ---------- */
+const QZ={seed:(Date.now()%100000)+1,focus:null,res:{},draft:{}};
+const lcg=s=>()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
+const pk=(r,a)=>a[Math.floor(r()*a.length)];
+const n2=v=>nf(v,2),Kt=nf(K,4);
+const ac=x=>Math.abs(x)<=1?Math.acos(x)/D:NaN;
+const TOP={rload:['R-load output voltage','#rload'],cont:['Inductive load (continuous)','#lload'],cond:['When the current is continuous','#cond'],supply:['Supply side and power factor','#supply'],inv:['Inverter mode','#lload'],rating:['SCR ratings','#ratings'],concept:['How the converter works','#ideas'],trap:['Exam traps','#compare']};
+const TADV={rload:'Re-derive V<sub>o</sub> and V<sub>or</sub> for the R load, then set α = 30°, 60° and 90° in the simulator and read V<sub>o</sub>.',cont:'Follow the large-L derivation, then check V<sub>o</sub> = E + I<sub>o</sub>R with the R-L-E presets.',cond:'Work through the R-L current equation and try α just below and just above φ.',supply:'Read the supply-side derivation and watch the i<sub>s</sub> trace shift right as α grows.',inv:'Load the inverter preset and follow where the energy goes (amber area).',rating:'Read the SCR-rating section and look at the v<sub>T1</sub> trace.',concept:'Use the four-step walk-through under the simulator, one step at a time.',trap:'Read the exam-trap box in the comparison section.'};
+const INV={a:150,load:'LL',Vs:230,f:50,R:2,L:100,E:-199};
+const ADV={
+'vs-not-vm':{t:'Use the peak voltage V<sub>m</sub>',q:'Your number matches using the rms value V<sub>s</sub> where the formula needs the peak V<sub>m</sub> = √2 V<sub>s</sub>.',x:'Every converter formula here is written with V<sub>m</sub> = √2 V<sub>s</sub>. Make V<sub>m</sub> the first line of every numerical, or use the shortcuts 0.45 V<sub>s</sub>(1 + cos α) and 0.9 V<sub>s</sub> cos α.',h:'#rload'},
+'wrong-load-formula':{t:'Choose the formula from the load',q:'Your number matches the formula for the other kind of load.',x:'R load: the current stops at π, so V<sub>o</sub> = (V<sub>m</sub>/π)(1 + cos α). Large L: the current never stops, so V<sub>o</sub> = (2V<sub>m</sub>/π) cos α. Compare the two v<sub>o</sub> waveforms at the same α.',h:'#compare',p:[['R load, α = 60°',{a:60,load:'R',Vs:230,f:50,R:10,L:0,E:0}],['Large L, α = 60°',{a:60,load:'LL',Vs:230,f:50,R:10,L:100,E:0}]]},
+'half-wave':{t:'Two pulses per cycle',q:'Your number is half the right one: that is the half-wave converter formula.',x:'The bridge gives two output pulses per supply cycle, so average over π, not 2π. Half-wave: V<sub>m</sub>/2π; bridge: V<sub>m</sub>/π.',h:'#rload'},
+'alpha-missing':{t:'Keep the cos α factor',q:'Your number is the α = 0 value: the cos α factor is missing.',x:'Phase control works through cos α: V<sub>o</sub> = 0.9 V<sub>s</sub> cos α. Drag α in the simulator and watch V<sub>o</sub> fall.',h:'#lload'},
+'no-ir-drop':{t:'Include the I<sub>o</sub>R drop',q:'Your angle matches V<sub>o</sub> = E, which leaves out the drop across R.',x:'Round an R-L-E load the inductor averages to zero, so V<sub>o</sub> = E + I<sub>o</sub>R. Write this KVL line before solving for α.',h:'#lload'},
+'sign-ir':{t:'Watch the sign of I<sub>o</sub>R',q:'Your number matches using the I<sub>o</sub>R term with the wrong sign.',x:'V<sub>o</sub> = E + I<sub>o</sub>R always, because the current enters the + terminal of E. So E = V<sub>o</sub> − I<sub>o</sub>R, and in inverter mode E is even more negative than V<sub>o</sub>.',h:'#lload',p:[['Inverter preset',INV]]},
+'polarity':{t:'Keep the sign in inverter mode',q:'Your sign is wrong: for α &gt; 90°, cos α is negative, so V<sub>o</sub> and E are both negative.',x:'For α > 90°, V<sub>o</sub> is negative. With the polarity marked on the circuit, E must be negative too, so that it drives current through the converter into the supply.',h:'#lload',p:[['Inverter preset',INV]]},
+'pf-no-g':{t:'Power factor has two factors',q:'cos α is only the displacement factor.',x:'Input PF = distortion factor × displacement factor = 0.9 × cos α. The 0.9 comes from the square-wave supply current (I<sub>s1</sub>/I<sub>s</sub>).',h:'#supply'},
+'pf-only-g':{t:'Power factor falls with α',q:'0.9 is the distortion factor alone, which equals the PF only at α = 0.',x:'The fundamental of i<sub>s</sub> lags v<sub>s</sub> by α, so PF = 0.9 cos α. Watch i<sub>s</sub> shift right as α grows.',h:'#supply'},
+'avg-vs-rms':{t:'Average and rms are different',q:'I<sub>o</sub>/2 is the average SCR current, not the rms.',x:'Each SCR carries I<sub>o</sub> for half the time: average I<sub>o</sub>/2, rms I<sub>o</sub>/√2. Ratings and heating use rms.',h:'#ratings'},
+'rating-full':{t:'Each SCR conducts half the time',q:'That is the load current, but each SCR carries it only half the time.',x:'T1, T2 conduct for π, then T3, T4 for π. So each SCR has I<sub>T,rms</sub> = I<sub>o</sub>/√2.',h:'#ratings'},
+'omega-missing':{t:'Use the reactance ωL',q:'Your angle uses L directly instead of ωL = 2πfL.',x:'φ = tan⁻¹(ωL/R), with ωL = 2πfL in ohms and L in henry.',h:'#cond'},
+'complement':{t:'tan φ = ωL/R, not R/ωL',q:'Your angle is 90° − φ.',x:'The load angle is how far the current lags: tan φ = ωL/R. More inductance gives a larger φ and continuous current over a wider range of α.',h:'#cond',p:[['α just below φ',{a:70,load:'RL',Vs:230,f:50,R:10,L:100,E:0}],['α just above φ',{a:76,load:'RL',Vs:230,f:50,R:10,L:100,E:0}]]},
+'trap-unnamed-load':{t:'No load named? Expect both answers',q:'You assumed a large inductance; the official key assumed an R load.',x:'When a question names no load, these APPSC and ESE keys used the R-load formula. Compute both values: both usually sit in the options.',h:'#compare'},
+'sequence':{t:'Who conducts between π and π + α',q:'T3 and T4 get their gate pulse only at π + α.',x:'With large L, T1 and T2 keep conducting after π until T3 and T4 are fired. Step through the walk-through to see the hand-over.',h:'#how',p:[['Show π to π + α',{a:60,load:'RL',Vs:230,f:50,R:10,L:200,E:0,th:210}]]},
+'gate-off':{t:'The gate only turns an SCR on',q:'An SCR cannot be turned off from its gate.',x:'Here T1 and T2 turn off because firing T3 and T4 puts negative supply voltage across them (line, or natural, commutation).',h:'#ideas'},
+'semi':{t:'No freewheeling in a full converter',q:'Freewheeling belongs to the semiconverter, or to a converter with a freewheeling diode.',x:'The full converter has no path that holds v<sub>o</sub> at zero, so with large L it follows v<sub>s</sub> below zero. That is what makes inversion possible.',h:'#ideas'},
+'rload-habit':{t:'Zero current at π happens only with R load',q:'That is the behaviour with an R load, when nothing conducts.',x:'With R alone the current dies at π and the off SCRs share the voltage. With enough L the current continues and the incoming pair must commutate it.',h:'#compare'},
+'peak':{t:'Average, not peak',q:'That is the peak V<sub>m</sub>, not the average.',x:'V<sub>o</sub> is an average: at most 2V<sub>m</sub>/π = 0.637 V<sub>m</sub>.',h:'#lload'},
+'avg-rms-v':{t:'Average and rms output voltage',q:'0.71 V<sub>m</sub> = V<sub>m</sub>/√2 is the rms output with large L, not the average.',x:'The average V<sub>o</sub> depends on α; the rms V<sub>or</sub> with large L does not (it equals V<sub>s</sub>).',h:'#lload'}
+};
+const GEN={
+A1:r=>{const Vs=pk(r,[200,220,230,240,250]),a=pk(r,[30,45,60,90,120]),c=Math.cos(a*D),Vm=Math.SQRT2*Vs,ans=Vm/Math.PI*(1+c);
+ return{topic:'rload',tl:'Numerical · R load',unit:'V',tol:[.5,.01],ans,
+ q:`A single-phase full converter feeds a <b>resistive</b> load from a ${Vs} V (rms), 50 Hz supply at α = ${a}°. Find the average output voltage V<sub>o</sub>.`,
+ wrong:[[2*Vm/Math.PI*c,'wrong-load-formula'],[Vs/Math.PI*(1+c),'vs-not-vm'],[Vm/(2*Math.PI)*(1+c),'half-wave']],
+ sol:`V<sub>m</sub> = √2 × ${Vs} = ${n2(Vm)} V. With an R load the current stops at π, so V<sub>o</sub> = (V<sub>m</sub>/π)(1 + cos α) = ${nf(Vm/Math.PI,3)} × (1 + cos ${a}°) = ${nf(Vm/Math.PI,3)} × ${nf(1+c,5)} = <b>${n2(ans)} V</b>.`,
+ sim:{a,load:'R',Vs,f:50,R:10,L:0,E:0}}},
+A2:r=>{const Vs=pk(r,[220,230,240]),a=pk(r,[30,45,60]),R=pk(r,[5,10,20]),c=Math.cos(a*D),Vm=Math.SQRT2*Vs,Vo=2*Vm/Math.PI*c,ans=Vo/R;
+ return{topic:'cont',tl:'Numerical · highly inductive load',unit:'A',tol:[.05,.01],ans,
+ q:`A single-phase full converter supplies a highly inductive load (ripple-free current) with R = ${R} Ω from a ${Vs} V, 50 Hz supply at α = ${a}°. Find the average load current I<sub>o</sub>.`,
+ wrong:[[Vm/Math.PI*(1+c)/R,'wrong-load-formula'],[2*Vs/Math.PI*c/R,'vs-not-vm'],[2*Vm/Math.PI/R,'alpha-missing']],
+ sol:`Large L means continuous current: V<sub>o</sub> = (2V<sub>m</sub>/π) cos α = ${nf(K,5)} × ${Vs} × ${nf(c,5)} = ${n2(Vo)} V. The inductor has no average voltage, so I<sub>o</sub> = V<sub>o</sub>/R = ${n2(Vo)}/${R} = <b>${n2(ans)} A</b>.`,
+ sim:{a,load:'LL',Vs,f:50,R,L:100,E:0}}},
+A3:r=>{const Vs=pk(r,[220,230,240]),at=pk(r,[30,40,45,50,60]),R=pk(r,[1,2,3]),Io=pk(r,[10,15,20]),E=Math.round((K*Vs*Math.cos(at*D)-Io*R)*10)/10,Vo=E+Io*R,ans=Math.acos(Vo/(K*Vs))/D;
+ return{topic:'cont',tl:'Numerical · R-L-E load (battery charger)',unit:'°',tol:[1,0],ans,
+ q:`A single-phase full converter charges a battery: E = ${nf(E,1)} V, R = ${R} Ω, with enough inductance to keep I<sub>o</sub> = ${Io} A ripple-free. The supply is ${Vs} V, 50 Hz. Find the firing angle α in degrees.`,
+ wrong:[[ac(E/(K*Vs)),'no-ir-drop'],[ac((E-Io*R)/(K*Vs)),'sign-ir'],[ac(Vo*Math.PI/(2*Vs)),'vs-not-vm'],[ac(Vo*Math.PI/(Math.SQRT2*Vs)-1),'wrong-load-formula']],
+ sol:`Average round the load: V<sub>o</sub> = E + I<sub>o</sub>R = ${nf(E,1)} + ${Io} × ${R} = ${nf(Vo,1)} V. Continuous current: V<sub>o</sub> = ${Kt} V<sub>s</sub> cos α, so cos α = ${nf(Vo,1)}/${n2(K*Vs)} = ${nf(Vo/(K*Vs),4)} and α = <b>${nf(ans,1)}°</b>.`,
+ sim:{a:Math.round(ans),load:'LL',Vs,f:50,R,L:100,E:Math.round(E)}}},
+A4:r=>{const a=pk(r,[30,45,60,75]),c=Math.cos(a*D),ans=K*c;
+ return{topic:'supply',tl:'Numerical · supply power factor',unit:'',tol:[.006,0],ans,
+ q:`A single-phase full converter runs with a ripple-free load current at α = ${a}°. Find the input power factor seen by the supply (3 decimal places).`,
+ wrong:[[c,'pf-no-g'],[K,'pf-only-g']],
+ sol:`i<sub>s</sub> is a square wave, so the distortion factor is g = I<sub>s1</sub>/I<sub>s</sub> = 2√2/π = ${Kt}. Its fundamental lags v<sub>s</sub> by α, so the displacement factor is cos ${a}° = ${nf(c,4)}. PF = g cos α = <b>${nf(ans,3)}</b> lagging.`,
+ sim:{a,load:'LL',Vs:230,f:50,R:10,L:100,E:0}}},
+A5:r=>{const Vs=pk(r,[220,230,240]),a=pk(r,[120,135,150]),Io=pk(r,[5,10,15]),R=pk(r,[1,2]),Vo=K*Vs*Math.cos(a*D),ans=Vo-Io*R;
+ return{topic:'inv',tl:'Numerical · inverter mode',unit:'V',tol:[.5,.01],ans,
+ q:`A DC source E, in series with R = ${R} Ω and a large inductance, feeds energy back to a ${Vs} V, 50 Hz supply through a single-phase full converter at α = ${a}°. The current is I<sub>o</sub> = ${Io} A (ripple-free). Find E in volts, with the polarity marked on the simulator circuit (top terminal of E positive).`,
+ wrong:[[Vo+Io*R,'sign-ir'],[-ans,'polarity'],[-(Vo+Io*R),'polarity'],[2*Vs/Math.PI*Math.cos(a*D)-Io*R,'vs-not-vm']],
+ sol:`V<sub>o</sub> = ${Kt} × ${Vs} × cos ${a}° = ${n2(Vo)} V (negative: inverter). Averaging round the load, V<sub>o</sub> = E + I<sub>o</sub>R, so E = ${n2(Vo)} − ${Io*R} = <b>${n2(ans)} V</b>. The supply receives |V<sub>o</sub>| I<sub>o</sub> = ${nf(-Vo*Io,0)} W, and ${Io*Io*R} W is lost in R.`,
+ sim:{a,load:'LL',Vs,f:50,R,L:100,E:Math.round(ans)}}},
+A6:r=>{const R=pk(r,[5,10,20]),L=pk(r,[20,50,100]),XL=2*Math.PI*50*L/1000,ans=Math.atan(XL/R)/D;
+ return{topic:'cond',tl:'Numerical · continuous or not',unit:'°',tol:[1,0],ans,
+ q:`An R-L load (R = ${R} Ω, L = ${L} mH, no battery) is fed by a single-phase full converter from a 50 Hz supply. Up to what firing angle, in degrees, does the load current stay continuous?`,
+ wrong:[[90-ans,'complement'],[Math.atan(L/1000/R)/D,'omega-missing'],[Math.atan(L/R)/D,'omega-missing']],
+ sol:`ωL = 2π × 50 × ${L/1000} = ${n2(XL)} Ω. The load angle is φ = tan⁻¹(ωL/R) = tan⁻¹(${n2(XL)}/${R}) = <b>${nf(ans,1)}°</b>, and the current is continuous for α ≤ φ.`,
+ sim:{a:Math.round(ans),load:'RL',Vs:230,f:50,R,L,E:0}}},
+A7:r=>{const Io=pk(r,[10,15,20,25,40]),ans=Io/Math.SQRT2;
+ return{topic:'rating',tl:'Numerical · SCR rating',unit:'A',tol:[.05,.01],ans,
+ q:`A single-phase full converter carries a ripple-free load current of ${Io} A. What rms current must each SCR be rated for?`,
+ wrong:[[Io/2,'avg-vs-rms'],[Io,'rating-full']],
+ sol:`Each SCR carries I<sub>o</sub> for π out of every 2π, so I<sub>T,rms</sub> = √(I<sub>o</sub>² π/2π) = I<sub>o</sub>/√2 = <b>${n2(ans)} A</b>. Its average current is I<sub>o</sub>/2 = ${n2(Io/2)} A.`,
+ sim:{a:30,load:'LL',Vs:230,f:50,R:10,L:100,E:0}}}
+};
+const FIXED=[
+{id:'B1',part:'B',topic:'concept',tl:'Concept',q:'With a highly inductive load, why is v<sub>o</sub> negative between π and π + α?',
+ o:[['The inductor keeps i<sub>o</sub> flowing, so T1 and T2 stay on and v<sub>o</sub> follows v<sub>s</sub> below zero.',1],['T3 and T4 are already conducting in that interval.',0,'sequence'],['The gate pulse reverses the SCR current.',0,'gate-off'],['A freewheeling path connects the load to the negative supply.',0,'semi']],
+ sol:'T3, T4 are not fired until π + α, and an SCR cannot be turned off by its gate. The inductor keeps the current flowing, so T1, T2 stay on and connect the load to the now-negative supply.',sim:{a:60,load:'RL',Vs:230,f:50,R:10,L:200,E:0,th:210}},
+{id:'B2',part:'B',topic:'inv',tl:'Concept',q:'In which (v<sub>o</sub>, i<sub>o</sub>) quadrants can a single-phase full converter operate?',
+ o:[['v<sub>o</sub> positive or negative, i<sub>o</sub> positive only (two quadrants)',1],['All four quadrants',0,null,'Four quadrants need two converters connected back to back: a dual converter.'],['Only v<sub>o</sub> positive and i<sub>o</sub> positive',0,'semi'],['v<sub>o</sub> positive only, with i<sub>o</sub> either way',0,null,'SCRs pass current one way only, so i<sub>o</sub> cannot reverse.']],
+ sol:'SCRs pass current one way, so i<sub>o</sub> &gt; 0 always. α &lt; 90° gives V<sub>o</sub> &gt; 0 (rectifier); α &gt; 90° with a DC source gives V<sub>o</sub> &lt; 0 (inverter).',sim:INV},
+{id:'B3',part:'B',topic:'concept',tl:'Concept',q:'In continuous conduction, what is the voltage across T1 just before its gate pulse at α?',
+ o:[['+v<sub>s</sub>: T1 is forward-biased and waiting for its gate pulse',1],['0, because T1 is conducting',0,'sequence','T1 is off until α. Just before α it is T3 and T4 that conduct.'],['−v<sub>s</sub>: T1 is reverse-biased',0,null,'Just before α, T3 ties the top rail to terminal b, so v<sub>T1</sub> = v<sub>a</sub> − v<sub>b</sub> = +v<sub>s</sub>, and v<sub>s</sub> is already positive.'],['v<sub>s</sub>/2',0,'rload-habit']],
+ sol:'T3 conducts, so the top rail is tied to terminal b and v<sub>T1</sub> = v<sub>a</sub> − v<sub>b</sub> = v<sub>s</sub>, which is positive between 0 and α. That forward bias is why T1 turns on the moment its gate pulse arrives. See the v<sub>T1</sub> trace just before each α line.',sim:{a:60,load:'LL',Vs:230,f:50,R:10,L:100,E:0,th:40}},
+{id:'C1',part:'C',topic:'trap',tl:'Previous-year question',src:'APPSC SQT 2018 · Q118',q:'1-Φ full converter is connected across 250 V AC. For 30° firing angle the output voltage will be',
+ o:[['210 V',1],['215 V',0,null,'215 V does not follow from either formula.'],['250 V',0,null,'250 V is the supply rms voltage; a firing delay always gives less than 0.9 V<sub>s</sub>.'],['195 V',0,'trap-unnamed-load']],
+ sol:'V<sub>m</sub> = √2 × 250 = 353.6 V. With an R load (as keyed): (V<sub>m</sub>/π)(1 + cos 30°) = 112.54 × 1.866 = <b>210.0 V</b>. A large inductance would give 0.9003 × 250 × 0.866 = 194.9 V, which is also an option.',sim:{a:30,load:'R',Vs:250,f:50,R:10,L:0,E:0}},
+{id:'C2',part:'C',topic:'trap',tl:'Previous-year question',src:'UPSC ESE 2016 Paper I · Q37',q:'A single-phase full-wave rectifier is constructed using thyristors. If the peak value of the sinusoidal input voltage is V<sub>m</sub> and the delay angle is π/3 radian, then the average value of output voltage is',
+ o:[['0.32 V<sub>m</sub>',0,'trap-unnamed-load'],['0.48 V<sub>m</sub>',1],['0.54 V<sub>m</sub>',0,null,'0.54 V<sub>m</sub> does not follow from either formula.'],['0.71 V<sub>m</sub>',0,'avg-rms-v']],
+ sol:'With an R load (as keyed): (V<sub>m</sub>/π)(1 + cos 60°) = 1.5 V<sub>m</sub>/π = <b>0.477 V<sub>m</sub></b>. A large inductance would give (2/π) cos 60° V<sub>m</sub> = 0.318 V<sub>m</sub>.',sim:{a:60,load:'R',Vs:230,f:50,R:10,L:0,E:0}},
+{id:'C3',part:'C',topic:'cont',tl:'Previous-year question',src:'UPSC ESE 2019 · Q138',q:'A single-phase fully controlled bridge converter is connected with RLE load where R = 5 Ω, L = 4 mH and E = 50 V. This converter circuit is supplied from 220 V, 50 Hz ac supply. When the firing angle is 60°, the average value of the load current will be nearly',
+ o:[['12.2 A',0,null,'(99.0 − 50)/4 = 12.26 A: that divides by 4, the inductance in mH, instead of R = 5 Ω.'],['9.8 A',1],['6.4 A',0,null,'6.4 A does not follow from V<sub>o</sub> = E + I<sub>o</sub>R.'],['4.2 A',0,null,'4.2 A does not follow from V<sub>o</sub> = E + I<sub>o</sub>R. (Using V<sub>s</sub> in place of V<sub>m</sub> would give 4.0 A, which is not this option either.)']],
+ sol:'The key assumes continuous current: V<sub>o</sub> = 0.9003 × 220 × cos 60° = 99.0 V and I<sub>o</sub> = (99.0 − 50)/5 = <b>9.8 A</b>. Now check continuity: φ = tan⁻¹(2π × 50 × 0.004/5) = 14.1°, far below α = 60°, so with only 4 mH the real current is discontinuous and larger. Load it in the simulator to see the actual value.',sim:{a:60,load:'RLE',Vs:220,f:50,R:5,L:4,E:50}},
+{id:'C4',part:'C',topic:'cont',tl:'Previous-year question',src:'APPSC Poly. Lect. 2024 · Q67',q:'A single phase full converter bridge is connected to RLE load. The source voltage is 314 V, 50 Hz. The average load current throughout the working range is 10 A, R = 0.4 Ω and L = 2 mH. Calculate the firing angle delay for E = 196 V.',
+ o:[['15°',0],['30°',0],['45°',1],['60°',0,null,'cos 60° = 0.5 would need V<sub>o</sub> = 141 V, but here V<sub>o</sub> = E + I<sub>o</sub>R = 200 V.']],
+ sol:'V<sub>o</sub> = E + I<sub>o</sub>R = 196 + 10 × 0.4 = 200 V. Taking 314 V as rms: cos α = 200/(0.9003 × 314) = 0.7075, so α = <b>45.0°</b>. (If 314 V were the peak, 2V<sub>m</sub>/π = 199.9 V ≈ 200 V would give α ≈ 0°, which is not an option, so rms is meant.) Note: the key assumes the stated ripple-free 10 A. With only 2 mH and E = 196 V the real current would be discontinuous. The simulator button uses a large L, as the key does.',sim:{a:45,load:'LL',Vs:314,f:50,R:0.4,L:100,E:196}},
+{id:'C5',part:'C',topic:'concept',tl:'Previous-year question',src:'APPSC Poly. Lect. 2025 · Q138',q:'What is the correct condition for turning off the SCR in single-phase full wave converter having line commutation mode of operation?',
+ o:[['SCR turns off due to negative voltage applied to the gate terminal',0,'gate-off'],['SCR turns off by natural reversal of ac supply voltage',1],['SCR turns off due to positive voltage applied to the gate terminal',0,'gate-off'],['SCR turns off due to switching off the power supply',0,null,'The supply stays on: the converter relies on the supply voltage reversing.']],
+ sol:'Line (natural) commutation: when the incoming pair is fired, the supply voltage appears in reverse across the outgoing SCRs, their current falls to zero and they block. Watch v<sub>T1</sub> go negative right after π + α.',sim:{a:45,load:'LL',Vs:230,f:50,R:10,L:100,E:0,th:240}},
+{id:'C6',part:'C',topic:'cont',tl:'Previous-year question',src:'UPSC ESE 2023 · Q112',q:'A single-phase full-wave bridge rectifier circuit is fed from a 220 V, 50 Hz supply. It consists of four diodes, a load resistance 20 Ω and a very large inductance so that the load current is constant. What is the average or dc output voltage?',
+ o:[['78.135 V',0],['140.125 V',0,'vs-not-vm','2 × 220/π = 140.1 V uses V<sub>s</sub> where the formula needs V<sub>m</sub>.'],['198.165 V',1],['311.025 V',0,'peak']],
+ sol:'A diode bridge behaves like the full converter at α = 0: V<sub>o</sub> = 2V<sub>m</sub>/π = 0.9003 × 220 = <b>198.1 V</b>, option (c).',sim:{a:0,load:'LL',Vs:220,f:50,R:20,L:100,E:0}}
+];
+let AQ=[];
+function buildA(){const ids=QZ.focus||Object.keys(GEN);AQ=ids.map((g,k)=>{const q=GEN[g](lcg(QZ.seed+k*7919));q.id=g+'-'+k;q.gen=g;q.part='A';return q})}
+const allQ=()=>[...AQ,...FIXED];
+const ansText=q=>q.o?`(${'abcd'[q.o.findIndex(o=>o[1])]}) ${q.o.find(o=>o[1])[0]}`:`${nf(q.ans,q.unit==='°'?1:q.unit===''?3:2)} ${q.unit}`;
+function fbHTML(q,r){
+ let dg='';
+ if(!r.ok){const opt=q.o?q.o[r.v]:null,why=opt&&opt[3]?opt[3]:r.tag&&ADV[r.tag]?ADV[r.tag].q:'';const alt=(r.alt||[]).filter(t=>ADV[t]).map(t=>` <b>Or:</b> ${ADV[t].q}`).join('');dg=why?`<p class="dg"><b>Likely slip:</b> ${why}${alt}</p>`:q.o?'':'<p class="dg">Your value does not match a common slip. Compare your steps with the solution below.</p>'}
+ const t=TOP[q.topic];
+ return `<div class="fb ${r.ok?'ok':'no'}"><p class="r">${r.ok?'Correct.':'Not quite. Answer: '+ansText(q)}</p>${dg}<p>${q.sol}</p><p class="ansrow">${q.sim?`<button data-p='${JSON.stringify(q.sim)}'>Show in simulator</button>`:''}<a href="${t[1]}">Revise: ${t[0]}</a></p></div>`}
+function qHTML(q,n){
+ const r=QZ.res[q.id];
+ let body;
+ if(q.o)body='<div class="opts">'+q.o.map((o,k)=>{const id=`r-${q.id}-${k}`,ch=r?r.v===k:QZ.draft[q.id]===k,cls=r?(o[1]?'ok':r.v===k?'no':''):'';return `<label class="${cls}" for="${id}"><input type="radio" id="${id}" name="r-${q.id}" value="${k}" ${ch?'checked':''} ${r?'disabled':''}><span>(${'abcd'[k]}) ${o[0]}</span></label>`}).join('')+'</div>'+(r?'':`<div class="ansrow"><button class="pri" data-chk="${q.id}">Check</button></div>`);
+ else body=`<div class="ansrow"><input id="in-${q.id}" inputmode="decimal" autocomplete="off" aria-label="Your answer for question ${n}" value="${esc(r?r.v:QZ.draft[q.id]??'')}" ${r?'disabled':''}><span>${q.unit||'(no unit)'}</span>${r?'':`<button class="pri" data-chk="${q.id}">Check</button>`}</div>`;
+ return `<article class="q" id="q-${q.id}"><div class="qh"><span class="qn">Q${n}</span><span class="tag">${q.tl}</span>${q.src?`<span class="src">${q.src}</span>`:''}</div><p>${q.q}</p>${body}${r?fbHTML(q,r):''}</article>`}
+function renderQuiz(){
+ buildA();let n=0;
+ const part=(p,title,sub)=>{const qs=allQ().filter(q=>q.part===p);return `<p class="parthd">${title}</p><p class="mute">${sub}</p>`+qs.map(q=>qHTML(q,++n)).join('')};
+ $('quiz').innerHTML=part('A','Part A · Numericals',QZ.focus?'Focused on your weak spots, with fresh numbers. Answers are accepted within about 1%.':'Fresh numbers each time. Answers are accepted within about 1% (±1° for angles).')+part('B','Part B · Concepts','Pick one option, then check.')+part('C','Part C · Previous-year exam questions','Answers follow the official keys; the solutions point out where a key rests on an assumption.');
+ report()}
+function grade(id){
+ const q=allQ().find(x=>x.id===id);if(!q)return;
+ let r;
+ if(q.o){const sel=document.querySelector(`input[name="r-${id}"]:checked`);if(!sel)return;const k=+sel.value,o=q.o[k];r={v:k,ok:!!o[1],tag:o[2]||null}}
+ else{const raw=$('in-'+id).value.trim(),v=parseFloat(raw.replace('−','-').replace(',','.'));if(!isFinite(v)){$('in-'+id).focus();$('in-'+id).placeholder='Type a number';return}
+  const near=(x,y)=>isFinite(y)&&Math.abs(x-y)<=Math.max(q.tol[0],q.tol[1]*Math.abs(y));
+  const ok=near(v,q.ans),tags=ok?[]:[...new Set(q.wrong.filter(([w])=>near(v,w)).map(x=>x[1]))];
+  r={v:raw,ok,tag:tags[0]||null,alt:tags.slice(1)}}
+ QZ.res[id]=r;delete QZ.draft[id];
+ const el=$('q-'+id),n=el.querySelector('.qn').textContent.slice(1);
+ el.outerHTML=qHTML(q,+n);report();save()}
+function report(){
+ const qs=allQ();let att=0,ok=0;const tp={},tags={};
+ for(const q of qs){const r=QZ.res[q.id];if(!r)continue;att++;if(r.ok)ok++;const t=tp[q.topic]??={a:0,o:0};t.a++;if(r.ok)t.o++;else{const k=r.tag&&ADV[r.tag]?r.tag:'topic:'+q.topic;tags[k]=(tags[k]||0)+1}}
+ $('qFocus').disabled=!Object.keys(tags).length;
+ if(!att){$('report').innerHTML='<div><p class="score">0 / '+qs.length+'</p><p class="mute">Answer a few questions and your study plan appears here.</p></div><div></div>';return}
+ const pct=ok/att,verdict=pct>=.85?'Exam-ready on this lesson so far. Try a fresh set of numbers to confirm.':pct>=.6?'Nearly there. Fix the items in your plan, then try a fresh set.':'Start with the simulator walk-through and the derivations, then come back to the items in your plan.';
+ const bars=Object.entries(tp).map(([k,t])=>`<div class="tb ${t.o/t.a<.6?'low':''}"><span>${TOP[k][0]}</span><i><u style="width:${100*t.o/t.a}%"></u></i><span>${t.o}/${t.a}</span></div>`).join('');
+ const items=Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,c])=>{
+  if(k.startsWith('topic:')){const t=k.slice(6);return `<li><b>${TOP[t][0]}</b> <span class="mute">(${c} missed)</span><p>${TADV[t]}</p><p class="ansrow"><a href="${TOP[t][1]}">Go to the section</a></p></li>`}
+  const a=ADV[k];return `<li><b>${a.t}</b> <span class="mute">(${c}×)</span><p>${a.x}</p><p class="ansrow"><a href="${a.h}">Go to the section</a>${(a.p||[]).map(([l,p])=>`<button data-p='${JSON.stringify(p)}'>${l}</button>`).join('')}</p></li>`}).join('');
+ $('report').innerHTML=`<div><p class="score">${ok} / ${att}</p><p class="mute">checked, out of ${qs.length} questions</p><p><b>${verdict}</b></p>${bars}</div><div><h3>Your study plan</h3>${items?`<ol class="plan">${items}</ol><p class="mute">"Practise my weak spots" builds a new Part A with two fresh questions for each topic you missed.</p>`:'<p>No gaps found so far. Keep going, or press "New numbers" for another set.</p>'}</div>`}
+const MAPG={rload:['A1'],cont:['A2','A3'],cond:['A6'],supply:['A4'],inv:['A5'],rating:['A7'],concept:['A2','A6'],trap:['A1','A2']};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-chk]');if(b)grade(b.dataset.chk)});
+$('quiz').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('in-')){e.preventDefault();grade(e.target.id.slice(3))}});
+$('quiz').addEventListener('input',e=>{const t=e.target;if(t.id.startsWith('in-'))QZ.draft[t.id.slice(3)]=t.value;else if(t.name&&t.name.startsWith('r-'))QZ.draft[t.name.slice(2)]=+t.value;save()});
+const clearA=()=>{for(const k of Object.keys(QZ.res))if(/^A\d/.test(k))delete QZ.res[k];for(const k of Object.keys(QZ.draft))if(/^A\d/.test(k))delete QZ.draft[k]};
+$('qNew').addEventListener('click',()=>{clearA();QZ.seed=(QZ.seed*31+7)%1000003;QZ.focus=null;renderQuiz();save()});
+$('qFocus').addEventListener('click',()=>{const weak=new Set();for(const q of allQ()){const r=QZ.res[q.id];if(r&&!r.ok)(MAPG[q.topic]||[]).forEach(g=>weak.add(g))}
+ if(!weak.size)return;const list=[];for(const g of weak)list.push(g,g);clearA();QZ.seed=(QZ.seed*31+11)%1000003;QZ.focus=list;renderQuiz();save();$('quiz').scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+$('qReset').addEventListener('click',()=>{QZ.res={};QZ.draft={};QZ.focus=null;renderQuiz();save()});
+
+const hot=window.claude?.hot;
+// On the website, keep the practice-test answers in this browser so a student can come back to them.
+const LS='firing-angle:l2.1:quiz';
+function save(){if(hot)return;try{localStorage.setItem(LS,JSON.stringify({res:QZ.res,draft:QZ.draft,seed:QZ.seed,focus:QZ.focus}))}catch(e){}}
+const stored=()=>{try{const q=JSON.parse(localStorage.getItem(LS)||'null');return q&&typeof q.seed==='number'?{QZ:q}:{}}catch(e){return{}}};
+hot?.snapshot?.(()=>({P:{...P},th,QZ}));
+function start(d){
+ if(d&&d.P)Object.assign(P,d.P);
+ if(d&&typeof d.th==='number')th=d.th;
+ if(d&&d.QZ)Object.assign(QZ,d.QZ);
+ if(!playing)th=th||P.a+20;
+ setPlay(playing);
+ update();renderQuiz();requestAnimationFrame(loop);
+}
+hot?.ready?hot.ready(start):start(hot?.data??stored());
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],ignoredClasses:['wv','cir','chr'],throwOnError:false})}catch(e){}}</script>
+</body>
+</html>
