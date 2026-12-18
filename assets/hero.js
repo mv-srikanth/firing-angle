@@ -28,13 +28,16 @@
   document.addEventListener('focusin', e => {
     if (!menu.contains(e.target) && !nav.contains(e.target)) toggle(false);
   });
-  const links = [...nav.querySelectorAll('a')];
+  // Only track sections on this page. The practice test lives in the lesson.
+  const links = [...nav.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.section);
   function highlight() {
-    const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < 135).pop();
+    const active = links.filter(item => item.section.getBoundingClientRect().top < 135).pop();
     const bottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    for (const a of links) {
-      if (a === (bottom ? links.at(-1) : active)) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+    for (const item of links) {
+      if (item === (bottom ? links.at(-1) : active)) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
     }
   }
   window.addEventListener('scroll', highlight, {passive:true});
